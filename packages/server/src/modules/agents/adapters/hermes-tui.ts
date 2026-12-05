@@ -1202,16 +1202,26 @@ export function skillCommandName(name: string): string {
 }
 
 /** The window Hermes reports with its usage (`context_used` of `context_max`), when it does. */
-function contextOf(
-  usage: Json,
-): { usedTokens: number; windowTokens: number | null; estimated: boolean } | null {
+export function contextOf(usage: Json): {
+  usedTokens: number;
+  windowTokens: number | null;
+  estimated: boolean;
+  cacheWarmUntil?: number;
+} | null {
   const used = usage.context_used;
   if (typeof used !== 'number' || !Number.isFinite(used) || used < 0) return null;
   const max = usage.context_max;
+  // From v0.23.6 (`tui_gateway/contracts/common.py` §Usage): when the prompt cache goes cold,
+  // epoch seconds, a past value (0 included) meaning cold now; absent when Hermes does not
+  // know (decision §158).
+  const warm = usage.cache_warm_until;
   return {
     usedTokens: Math.round(used),
     windowTokens: typeof max === 'number' && max > 0 ? Math.round(max) : null,
     estimated: usage.context_estimated === true,
+    ...(typeof warm === 'number' && Number.isFinite(warm) && warm >= 0
+      ? { cacheWarmUntil: Math.round(warm * 1000) }
+      : {}),
   };
 }
 

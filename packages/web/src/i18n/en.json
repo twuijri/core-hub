@@ -519,6 +519,8 @@
     "wait_for_run": "Wait for the running turn to finish, then compress.",
     "breakdown_title": "What fills it",
     "breakdown_note": "By category, as the agent counts it roughly.",
+    "cache_warm": "Prompt cache warm for {minutes} more min (until {time}): your next message reuses it, so it is cheaper and quicker.",
+    "cache_cold": "Prompt cache cold: with your next message the model reads the conversation afresh, at full price.",
     "category": {
       "system_prompt": "System prompt",
       "tool_definitions": "Tool definitions",

@@ -738,6 +738,7 @@ function OpenSessionBody({ sessionId, title: pageTitle, intro }: OpenSessionProp
                             compressBlocked={slash.compressBlocked}
                             breakdown={breakdown.isError ? null : breakdown.data}
                             onOpenChange={setMeterOpen}
+                            cacheWarmUntil={state.context?.cache_warm_until ?? null}
                           />
                         ),
                       }

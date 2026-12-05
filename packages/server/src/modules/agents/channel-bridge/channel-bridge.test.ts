@@ -119,6 +119,10 @@ describe('the plugin in a Hermes home', () => {
     expect(source).toContain('ctx.register_hook("pre_llm_call"');
     expect(source).toContain('ctx.register_hook("on_session_end"');
     expect(source).toContain('os.environ.get("COREHUB_MCP_ORIGIN") != "gateway"');
+    // A turn's end carries the model it ended on and Hermes's clock (§158).
+    expect(source).toMatch(/def on_turn_end\([^)]*model=None/);
+    expect(source).toContain('"model": _text(model, 200) or None');
+    expect(source).toContain('"at": time.time()');
     if (!python) return;
     const file = path.join(home, 'plugin.py');
     writeFileSync(file, source);

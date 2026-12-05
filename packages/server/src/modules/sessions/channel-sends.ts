@@ -33,6 +33,7 @@ import {
   type SendCheck,
   type SendUnavailable,
 } from './channel-conversations.js';
+import type { ChannelTurnModels } from './channel-turn-models.js';
 
 /** The Hermes sources a message can be written into from the hub (owner, 2026-10-08). */
 export const SENDABLE_SOURCES = ['telegram', 'whatsapp'] as const;
@@ -105,6 +106,10 @@ export interface TurnEvent {
   sender_id?: string | null;
   text?: string | null;
   outcome?: 'completed' | 'failed' | 'interrupted' | null;
+  /** `turn_ended`: the model the turn ended on (§158). */
+  model?: string | null;
+  /** `turn_ended`: Hermes's clock at the end, epoch seconds; absent from an older plugin. */
+  at?: number | null;
 }
 
 export interface ChannelSendsOptions {
@@ -112,6 +117,8 @@ export interface ChannelSendsOptions {
   sender: () => ChannelSender | null;
   /** `channel_conversation.updated` to everyone in a hub profile. */
   emit(profile: string, payload: Record<string, unknown>): void;
+  /** Where the model each turn ended on is kept (§158); absent or `null`: nowhere. */
+  turnModels?: (() => ChannelTurnModels | null) | undefined;
   now?: () => number;
   /** Hermes's gateway takes an item at its next poll; give up after this long. */
   ackTimeoutMs?: number;
@@ -315,6 +322,19 @@ export class ChannelSends {
       }
     } else {
       this.busy.delete(key);
+      const model = typeof event.model === 'string' ? event.model.trim() : '';
+      if (session && model) {
+        // Hermes's clock where the plugin sends it; the hub's, on the same machine, otherwise.
+        const at =
+          typeof event.at === 'number' && Number.isFinite(event.at) && event.at > 0
+            ? event.at * 1000
+            : this.now();
+        try {
+          this.options.turnModels?.()?.record(hermes, session, at, model);
+        } catch {
+          // A reply that says no model is better than a turn the screens do not hear of.
+        }
+      }
       for (const each of this.followed.values()) {
         if (
           each.hermes === hermes &&
