@@ -32,6 +32,7 @@ import {
 import path from 'node:path';
 import { HubError, agentUnavailable } from '../../lib/errors.js';
 import type { AdapterSet } from './adapters/index.js';
+import { SUBAGENT_USAGE_SUFFIX } from './adapters/hermes-tui.js';
 import {
   OneshotUnavailable,
   type AgentEvent,
@@ -102,12 +103,20 @@ interface LiveRun {
   queue: RunnerEvent[];
   waiting: ((result: IteratorResult<RunnerEvent>) => void)[];
   ended: boolean;
+  /** Whether a reader took this run's stream (see `unread`). */
+  read: boolean;
   interruptRequested: boolean;
   decisions: Map<string, DecisionMap>;
   /** Questions the agent asked in this run and still waits on (`question.asked`). */
   questions: Set<string>;
   /** Tools in flight, by id, so an end can be matched to what started. */
   tools: Map<string, { name: string; input: unknown }>;
+  /**
+   * The turn runs on the hub's own models (ADR 0029): the model gateway reports every call it
+   * serves — a subagent's too — to this run, so the agent's own subagent rollup would count them
+   * twice and is left out.
+   */
+  viaGateway?: boolean;
   /** Where files for the person go this turn (`sessions`' output folder), if anywhere. */
   outputDir: string | null;
   /** The copies `handOver` made into `outputDir` this turn, settled as the turn ends. */
@@ -129,6 +138,8 @@ interface LiveRun {
  * turn itself.
  */
 const QUOTA_GRACE_MS = 8_000;
+/** How many ended-but-never-read runs keep their last words (see `AgentRunner.unread`). */
+const UNREAD_RUNS_KEPT = 64;
 
 /** An agent's words for "I have no key or sign-in of my own". */
 const NEEDS_OWN_ACCOUNT =
@@ -145,6 +156,14 @@ export interface AgentRunnerDeps {
 export class AgentRunner implements AgentRunnerPort {
   private readonly sessions = new Map<string, LiveSession>();
   private readonly runs = new Map<string, LiveRun>();
+  /**
+   * What a run still had to say when it ended before anyone read it. A prompt the agent refuses
+   * at once (Hermes is still busy with an earlier turn: `already_running`) fails the run before
+   * the engine starts reading; without this the engine met an empty stream and reported
+   * "stream ended unexpectedly" in place of the reason (owner, 2026-12-01). Read once, and
+   * bounded so a run nobody reads cannot pile up.
+   */
+  private readonly unread = new Map<string, RunnerEvent[]>();
   private readonly subagentListeners = new Set<
     (sessionId: string, signal: RunnerSubagentSignal) => void
   >();
@@ -176,6 +195,7 @@ export class AgentRunner implements AgentRunnerPort {
       queue: [],
       waiting: [],
       ended: false,
+      read: false,
       interruptRequested: false,
       decisions: new Map(),
       questions: new Set(),
@@ -200,6 +220,7 @@ export class AgentRunner implements AgentRunnerPort {
     // choice, and hands back each call's usage for the run's ledger.
     const fallbacks = service.fallbacksFor(request.workspace, selection);
     if (live.gateway && selection.providerId && selection.model) {
+      run.viaGateway = true;
       const workspace = request.workspace;
       live.gateway.setTurn({
         runId: run.runId,
@@ -568,10 +589,24 @@ export class AgentRunner implements AgentRunnerPort {
     return service.loadAgent(agentId);
   }
 
+  /** Whether the run is waiting only on background work its agent started (see the port). */
+  awaitingBackground(runId: string): boolean {
+    const run = this.runs.get(runId);
+    return !!run && !run.ended && run.live.session.awaitingBackground === true;
+  }
+
   stream(runId: string): AsyncIterable<RunnerEvent> {
     const run = this.runs.get(runId);
+    const left = run ? undefined : this.unread.get(runId);
+    if (left) this.unread.delete(runId);
+    if (run) run.read = true;
     const next = (): Promise<IteratorResult<RunnerEvent>> => {
-      if (!run) return Promise.resolve({ value: undefined as never, done: true });
+      if (!run) {
+        const event = left?.shift();
+        return Promise.resolve(
+          event ? { value: event, done: false } : { value: undefined as never, done: true },
+        );
+      }
       const buffered = run.queue.shift();
       if (buffered) return Promise.resolve({ value: buffered, done: false });
       if (run.ended) return Promise.resolve({ value: undefined as never, done: true });
@@ -794,6 +829,13 @@ export class AgentRunner implements AgentRunnerPort {
   }
 
   private translate(run: LiveRun, event: AgentEvent): RunnerEvent[] {
+    if (
+      event.type === 'usage' &&
+      run.viaGateway &&
+      event.modelLabel?.endsWith(SUBAGENT_USAGE_SUFFIX) === true
+    ) {
+      return [];
+    }
     if (event.type === 'file.produced') {
       const copied = handOver(event.path, run.outputDir);
       if (copied.ok) {
@@ -899,6 +941,13 @@ export class AgentRunner implements AgentRunnerPort {
     run.live.gateway?.setTurn(null);
     for (const waiter of run.waiting.splice(0)) waiter({ value: undefined as never, done: true });
     this.runs.delete(run.runId);
+    if (!run.read && run.queue.length > 0) {
+      this.unread.set(run.runId, run.queue.splice(0));
+      // Oldest first out: a Map keeps insertion order.
+      while (this.unread.size > UNREAD_RUNS_KEPT) {
+        this.unread.delete(this.unread.keys().next().value as string);
+      }
+    }
     this.deps.leases?.close(run.runId);
     // A session whose process died is not reusable; forget it so the next turn opens a
     // fresh one (an ACP child, or the Hermes TUI gateway). Hermes's HTTP sessions stay.

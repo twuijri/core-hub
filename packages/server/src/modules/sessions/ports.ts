@@ -335,6 +335,12 @@ export interface AgentRunner {
   /** Ask the agent to stop. The stream ends on its own terms afterwards. */
   interrupt(runId: string): Promise<void>;
   /**
+   * Optional. Whether the run is waiting only on background work its agent started (Hermes's
+   * background delegation: the model's turn has ended, its subagents still run). The engine's
+   * silence timeout does not apply then; the adapter bounds that wait itself.
+   */
+  awaitingBackground?(runId: string): boolean;
+  /**
    * Optional (see `AgentAskRequest`). An adapter that has no one-shot surface simply does
    * not declare it, and the caller falls back to something it can compute itself — a
    * hub that cannot name a session prettily still names it.

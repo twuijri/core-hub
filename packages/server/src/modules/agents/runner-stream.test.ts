@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { capturingLogger } from '../../../tests/unit/helpers.js';
+import { HubError } from '../../lib/errors.js';
 import type { AdapterSet } from './adapters/index.js';
 import { EventQueue } from './adapters/event-queue.js';
 import type { AgentSession } from './adapters/types.js';
@@ -115,6 +116,42 @@ describe('agent runner: one reader per turn', () => {
       .join('');
     expect(said).toBe(TOKENS.join(''));
     expect(second.at(-1)).toMatchObject({ type: 'completed' });
+    await h.runner.closeAll();
+  });
+
+  it('a prompt refused before anyone reads the turn still says why', async () => {
+    // The agent is still busy with an earlier turn and refuses at once; the engine only starts
+    // reading the run a moment later. The refusal must still reach it, not a silent end that
+    // reads as "stream ended unexpectedly".
+    const h = setup([
+      async () => {
+        throw new HubError('already_running', { details: { session: 'session-1' } });
+      },
+    ]);
+    await h.runner.start({
+      runId: 'r1',
+      sessionId: 'S1',
+      workspace: 'w',
+      agentId: 'agent-1',
+      agentSessionRef: null,
+      workingDir: null,
+      model: null,
+      provider: null,
+      reasoningEffort: null,
+      userId: 'u1',
+      prompt: [{ type: 'text' as const, text: 'هلا' }],
+      files: null,
+      allowedTools: [],
+    });
+    await tick();
+    const out: RunnerEvent[] = [];
+    for await (const event of h.runner.stream('r1')) out.push(event);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ type: 'failed', code: 'already_running' });
+    // Read once: a second reader of the same finished run gets nothing.
+    const again: RunnerEvent[] = [];
+    for await (const event of h.runner.stream('r1')) again.push(event);
+    expect(again).toHaveLength(0);
     await h.runner.closeAll();
   });
 
