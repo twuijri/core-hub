@@ -40,7 +40,7 @@ import {
   requireWorkspace,
   type WorkspaceScope,
 } from '../auth/index.js';
-import { auditFor, jobRunnerFor } from '../audit/index.js';
+import { EXTERNAL_USAGE_AGENT_ID, auditFor, jobRunnerFor } from '../audit/index.js';
 import {
   agentRunnerFor,
   hermesDashboardFor,
@@ -73,6 +73,13 @@ import type { SpeechFormat } from './adapters/types.js';
 import { CliproxySupervisor } from './gateway/cliproxy.js';
 import { LocalRuntimeService } from './local-runtime/service.js';
 import { ModelGateway } from './gateway/gateway.js';
+import {
+  DEFAULT_EXTERNAL_RATE_LIMIT,
+  ExternalGatewaySettings,
+  TokenRateLimiter,
+  registerExternalGatewayRoutes,
+} from './gateway/external.js';
+import { newUlid } from '../../db/ids.js';
 import { locateCliproxy } from './gateway/locate.js';
 import type { SessionOpener } from './gemini-desktop/transport.js';
 
@@ -235,6 +242,10 @@ export function modelGatewayFor(app: FastifyInstance): ModelGateway {
       target: (workspace, providerId, model) =>
         contextOf(app).gatewayTarget(workspace, providerId, model),
       modelKeys: (workspace) => contextOf(app).gatewayModelKeys(workspace),
+      modelFacts: (workspace, key) => {
+        const ref = contextOf(app).resolveModelKey(workspace, key);
+        return ref ? contextOf(app).gatewayModelFacts(workspace, ref.provider_id, ref.model) : null;
+      },
       // A call that ended after its turn: added to that run's row (the ledger keeps one row per
       // run and model, so the per-call counts are summed rather than replacing the turn's).
       recordLate: (grant, runId, usage) => {
@@ -255,6 +266,30 @@ export function modelGatewayFor(app: FastifyInstance): ModelGateway {
           ...(usage.costMicroUsd === undefined ? {} : { costMicroUsd: usage.costMicroUsd }),
           costSource: usage.costSource,
           accumulate: true,
+        });
+      },
+      // A call through the external entrance (DECISIONS §156): one ledger row per call, under the
+      // person, with the source `external` and the app token it came with; it has no run,
+      // conversation or agent of the hub's, so those name the entrance and the token instead.
+      recordExternal: (grant, usage) => {
+        if (!grant.userId || !grant.external) return;
+        auditFor(app).recordUsage({
+          workspace: grant.workspace,
+          ownerId: grant.userId,
+          runId: newUlid(),
+          sessionId: grant.external.tokenId,
+          agentId: EXTERNAL_USAGE_AGENT_ID,
+          providerId: usage.providerId,
+          modelLabel: usage.modelLabel,
+          inputTokens: usage.inputTokens,
+          outputTokens: usage.outputTokens,
+          cacheReadTokens: usage.cacheReadTokens,
+          cacheWriteTokens: usage.cacheWriteTokens,
+          reasoningTokens: usage.reasoningTokens,
+          ...(usage.costMicroUsd === undefined ? {} : { costMicroUsd: usage.costMicroUsd }),
+          costSource: usage.costSource,
+          originKind: 'external',
+          originId: grant.external.tokenId,
         });
       },
     },
@@ -962,6 +997,16 @@ export const modelsModule = defineModule({
           ...(query.limit !== undefined ? { limit: query.limit as number } : {}),
         });
       },
+    });
+
+    // ------------------------------------- the gateway's external entrance (DECISIONS §156)
+
+    registerExternalGatewayRoutes(app, deps, {
+      gateway: () => modelGatewayFor(app),
+      settings: new ExternalGatewaySettings(path.join(app.hub.config.dataDir, 'gateway')),
+      limiter: new TokenRateLimiter(
+        app.hub.config.modelGateway?.externalRateLimitPerMinute ?? DEFAULT_EXTERNAL_RATE_LIMIT,
+      ),
     });
 
     // ---------------------------------------------------------------- defaults
