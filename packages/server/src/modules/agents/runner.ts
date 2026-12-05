@@ -1212,6 +1212,9 @@ export function toRunnerEvent(event: AgentEvent, ctx: TranslateContext): RunnerE
         usedTokens: event.usedTokens,
         windowTokens: event.windowTokens ?? null,
         ...(event.estimated ? { estimated: true } : {}),
+        ...(typeof event.cacheWarmUntil === 'number'
+          ? { cacheWarmUntil: event.cacheWarmUntil }
+          : {}),
       };
     case 'compression':
       return { type: 'compression', phase: event.phase };

@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "c2ae60f7-182f-4f0c-b608-854d487cffd7",
+  "id": "cffc2e47-6c57-4c9a-b97f-8cb9cf96320d",
   "prevId": "cb196e65-2593-40bf-83b4-033cfb5c8545",
   "tables": {
     "app_tokens": {
@@ -1951,6 +1951,61 @@
             "conversation_id"
           ],
           "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "channel_turn_models": {
+      "name": "channel_turn_models",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text(26)",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hermes_profile": {
+          "name": "hermes_profile",
+          "type": "text(64)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "conversation_id": {
+          "name": "conversation_id",
+          "type": "text(128)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "model": {
+          "name": "model",
+          "type": "text(200)",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "channel_turn_models_conv_idx": {
+          "name": "channel_turn_models_conv_idx",
+          "columns": [
+            "hermes_profile",
+            "conversation_id",
+            "ended_at"
+          ],
+          "isUnique": false
         }
       },
       "foreignKeys": {},
@@ -8690,7 +8745,7 @@
       "checkConstraints": {
         "device_requests_capability_check": {
           "name": "device_requests_capability_check",
-          "value": "\"device_requests\".\"capability\" in ('location', 'camera', 'microphone', 'notifications', 'clipboard', 'screen', 'files', 'apps', 'calendar', 'reminders', 'health', 'screen_task')"
+          "value": "\"device_requests\".\"capability\" in ('location', 'camera', 'microphone', 'notifications', 'clipboard', 'screen', 'files', 'apps', 'calendar', 'reminders', 'health')"
         },
         "device_requests_status_check": {
           "name": "device_requests_status_check",
@@ -8941,7 +8996,7 @@
       "checkConstraints": {
         "devices_platform_check": {
           "name": "devices_platform_check",
-          "value": "\"devices\".\"platform\" in ('android', 'ios', 'web', 'macos', 'windows', 'linux', 'dsh')"
+          "value": "\"devices\".\"platform\" in ('android', 'ios', 'web', 'macos', 'windows', 'linux')"
         },
         "devices_kind_check": {
           "name": "devices_kind_check",
@@ -11594,7 +11649,7 @@
         },
         "usage_records_origin_kind_check": {
           "name": "usage_records_origin_kind_check",
-          "value": "\"usage_records\".\"origin_kind\" in ('user', 'task', 'schedule', 'workflow', 'room', 'api', 'external')"
+          "value": "\"usage_records\".\"origin_kind\" in ('user', 'task', 'schedule', 'workflow', 'room', 'api')"
         }
       }
     },

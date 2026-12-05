@@ -47,6 +47,7 @@
 import type { FastifyInstance } from 'fastify';
 import { HubError, notFound } from '../../lib/errors.js';
 import { t } from '../../i18n/index.js';
+import { withModels, type ChannelTurnModels } from './channel-turn-models.js';
 
 /**
  * The Hermes sources that are messaging channels (`gateway/config.py` §Platform). The rest —
@@ -263,6 +264,11 @@ export interface ChannelMessage {
   /** `hub`: written from the hub (contract decision §153). */
   origin: 'channel' | 'hub';
   author_name: string | null;
+  /**
+   * A reply: the model that wrote it, as the hub's plugin in Hermes's gateway heard at the end of
+   * its turn (contract decision §158); `null` when that is not known. Absent where not read.
+   */
+  model?: string | null;
 }
 
 export interface ChannelUnavailable {
@@ -543,6 +549,11 @@ interface Cached<T> {
 
 export interface ChannelConversationsOptions {
   now?: () => number;
+  /**
+   * The models a conversation's turns ended on, oldest first (§158, `channel-turn-models.ts`);
+   * absent or `null`: replies say no model.
+   */
+  turnModels?: (() => ChannelTurnModels | null) | undefined;
 }
 
 /** What one hub reads of Hermes's channel conversations, with what it read kept briefly. */
@@ -554,10 +565,13 @@ export class ChannelConversations {
   /** The latest message of each conversation, keyed by what would change it. */
   private readonly latest = new Map<string, { key: string; value: ChannelMessagePreview | null }>();
 
+  private readonly turnModels: (() => ChannelTurnModels | null) | undefined;
+
   constructor(
     private readonly source: () => ChannelSource | null,
     options: ChannelConversationsOptions = {},
   ) {
+    this.turnModels = options.turnModels;
     this.now = options.now ?? Date.now;
   }
 
@@ -692,7 +706,16 @@ export class ChannelConversations {
         : `${profile}&order=latest&limit=${MESSAGES_PAGE}&offset=${String(skip)}`;
     const page = await ask<HermesMessagesPage | null>(`${base}/messages?${pageQuery}`);
     const raw = Array.isArray(page?.messages) ? page.messages : [];
-    const items = toMessages(raw, (name) => (source.picture?.(hermes, name) ?? null) !== null);
+    const turns = this.turnModels?.()?.of(hermes, row.id) ?? [];
+    // Hermes's own time of each message, to the millisecond (`isoOf` keeps whole seconds).
+    const exact = new Map(
+      raw.map((message) => [String(message.id), (message.timestamp ?? NaN) * 1000] as const),
+    );
+    const items = withModels(
+      toMessages(raw, (name) => (source.picture?.(hermes, name) ?? null) !== null),
+      turns,
+      (message) => exact.get(message.id) ?? Date.parse(message.created_at),
+    );
     const limit = page?.pagination?.limit ?? 0;
     const returned = page?.pagination?.returned ?? raw.length;
     const hasMore = limit > 0 && returned >= limit;

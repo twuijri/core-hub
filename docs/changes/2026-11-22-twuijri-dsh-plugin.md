@@ -46,7 +46,7 @@
 - **جهة الهب (⁨feat/dsh-plugin-hub⁩):**
   - العقد: `packages/contracts/openapi.yaml`.
   - الخادم: `models/gateway/external.ts` (جديد)، و`gateway.ts` و`tokens.ts` و`models/index.ts`، و`auth/principal.ts` (`x-api-key` على مسارات البوابة فقط)، و`devices/requests.ts` و`devices/schema.ts`، و`agents/hub-tools/catalog.ts`، و`audit/analytics.ts` و`audit/schema.ts` و`audit/index.ts`، و`app/config.ts` (`COREHUB_EXTERNAL_GATEWAY_RATE_LIMIT`)، و`lib/route.ts` (`bodyLimit`).
-  - الترحيل `drizzle/0035_device_screen_tasks.sql`: ينسخ `devices` و`device_requests` و`usage_records` ليوسّع قيود ⁨CHECK⁩. الترتيب مدروس حتى ما تنحذف الطلبات بالتتابع داخل معاملة المرحِّل.
+  - الترحيل `drizzle/0036_device_screen_tasks.sql`: ينسخ `devices` و`device_requests` و`usage_records` ليوسّع قيود ⁨CHECK⁩. الترتيب مدروس حتى ما تنحذف الطلبات بالتتابع داخل معاملة المرحِّل.
   - الويب: `models/ExternalGatewayCard.tsx` (جديد)، و`ModelsScreen.tsx` و`queries.ts` و`types.ts`، ونصوص `ar`/`en`.
   - نصوص مجموعة «حواسيبك» في iOS وAndroid.
   - الوثائق: `docs/contracts/DECISIONS.md` (§156، §157)، و`docs/STATUS.md`، و`docs/DEPLOY.md`.
@@ -330,3 +330,21 @@ GET /hub-messages → {"posted":["↪ DeepSeek Harness:\n\nWhat did I work on la
 - الاسم المجرد (⁨xAI⁩ وغيرها) ما يفرّق بين صفين من نفس النوع. لو اختلفوا، ما ينعلن `vision`.
 - صفوف ⁨Gemini Desktop⁩ (اللي يمسكها الهب نفسه) ما تغيّرت.
 - **الخطوة التالية:** المالك يبني الصورة، ويحدّث الهب، ويثبّت الإضافة ⁨1.1.10⁩ من جديد. بعدها يعيد إرفاق صورة مع `chatgpt-subscription/gpt-6.2-sol`.
+
+## دمج `main` بعد #276 و#277 (2026-12-05)
+- تعارض رقم الترحيل: #277 أخذ `0035` (`channel_turn_models`)، فانتقل ترحيل هذا الفرع إلى
+  `drizzle/0036_device_screen_tasks.sql` بمحتواه المكتوب باليد كما هو (ترتيب الحذف يمنع حذف الطلبات بالتتابع).
+  `pnpm db:generate` ولّد لقطة `0036` فوق لقطة `0035` من `main`، وجمله هي نفسها جمل الملف المكتوب باليد إلا المفتاح
+  الأجنبي الذي يشير عمدًا إلى `__new_devices`.
+- `DECISIONS.md`: §156 و§157 من هذا الفرع ثم §158 من #277.
+- الفحوص بعد الدمج:
+```
+$ pnpm migrations:guard → OK — 35 migration(s) in v1.1.10, 2 new
+$ pnpm contracts:lint / contracts:compat / contracts:check-clients → OK
+$ pnpm typecheck → 0
+$ vitest run --project unit tests/unit/device-screen-tasks-migration.test.ts src/modules/devices \
+    src/modules/sessions/channel-turn-models.test.ts src/modules/sessions/channel-sends.test.ts \
+    src/modules/models/gateway src/modules/audit
+  Test Files 22 passed | 2 skipped · Tests 173 passed | 14 skipped
+```
+اختبار الترحيل يرحّل الآن حتى `0035` (ومنه جدول #277) ثم يطبّق `0036`.

@@ -5875,3 +5875,42 @@ choices. Additive only (ADR 0027); amends ADR 0025 §11 (screen control was left
   requests table points at `__new_devices`, the old requests table is dropped before the old devices
   table, and renaming `__new_devices` rewrites the reference to `devices` — no request is lost to
   the cascade (`tests/unit/device-screen-tasks-migration.test.ts`).
+
+## 158. Which model wrote a channel reply, and the prompt cache beside the context ring
+
+Status: the owner's requests of 2026-11-28 («ودي تضيف في نفس المحادثة في الكور هاب يبين لي هذه الرسالة
+ردها جت من أي مودل») and 2026-12-05 («شف المميزات الجديدة والي يفيدنا بالهب نبنيله واجهه»), on a reading
+of Hermes's source (MIT) at v2026.9.14, v0.22.5, v0.23.4 and v0.23.6. Additive only: optional fields
+and one new table.
+
+- **Why not Hermes's session row.** Hermes keeps no model per message (`messages` has no such column
+  at v0.23.6). Its session row's `model` is set when the conversation begins and by an explicit model
+  switch; a turn that moves down the fallback chain does not change it. Showing it would name the
+  primary model under a reply the fallback wrote — the case a person looks for when a reply reads
+  differently.
+- **Where the model comes from.** Hermes's `on_session_end` hook carries `model=agent.model` at the
+  end of every turn (`agent/turn_finalizer.py`, the same from v2026.9.14 to v0.23.6). A fallback swaps
+  `agent.model` during the turn and the next turn's start restores the primary
+  (`agent/turn_context.py` §`_restore_primary_runtime`), so at the end it is the model that wrote the
+  turn's replies. The hub's plugin in the messaging gateway (§153, `corehub-bridge` 1.1) adds `model`
+  and `at` (Hermes's `time.time()`) to the `turn_ended` it already reports
+  (`ChannelBridgeEvent.model`, `.at`).
+- **What the hub keeps.** `channel_turn_models` (`hermes_profile`, `conversation_id`, `ended_at`,
+  `model`), one row per turn heard, for a year (pruned per conversation when it gets a new row). A
+  reply's model is its turn's: the first turn that ended at or after the reply's own Hermes
+  timestamp — to the millisecond, because `created_at` is whole seconds and a turn can end in the
+  second the next reply is written — and no more than six hours after it (`ChannelMessage.model`).
+  The person's messages, replies from before this, from a gateway the hub does not run, or from a
+  turn whose end was not heard say `null`; never a guessed model. The model is Hermes's own name for
+  it (the web shows «أجاب <model>» under the reply, the words the hub's own chats use).
+- **The prompt cache.** From v0.23.6 Hermes's turn usage (`message.complete` → `usage`) carries
+  `cache_warm_until`: when the conversation's cached prompt prefix goes cold, epoch seconds, a past
+  value (0 included) meaning cold now (`tui_gateway/contracts/common.py` §Usage). The hub keeps it
+  with the session's context (`ContextUsage.cache_warm_until`, in `Session.context` and
+  `context.updated`). The context ring's details say «warm for N more minutes (until HH:MM)» or
+  «cold», and the ring wears a small dot while it is warm; a Hermes that does not say shows nothing.
+- **Not taken now (2026-12-05).** Hermes v0.23.x also brings group chats (`groups.*` — several bots in
+  one chat, the idea of the hub's rooms), `/undo` with `/rollback`, and `/mute` per chat. Rooms over
+  Hermes's groups and an undo that keeps the hub's own transcript in step are each their own change;
+  `/mute` from the hub would mean writing Hermes's private `.chat_mutes.json`, which the hub does not
+  do.

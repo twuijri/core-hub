@@ -19,7 +19,8 @@
  *   is given an injector when the gateway starts). `True` means accepted for dispatch, not run.
  *   The text is stored as the user's, marked `display_kind: internal_notification`.
  * - Hooks `pre_llm_call` (with `session_id`, `platform`, `sender_id` and the turn's words) and
- *   `on_session_end` (with `session_id`, `platform`, `completed` / `failed` / `interrupted`) run
+ *   `on_session_end` (with `session_id`, `platform`, `completed` / `failed` / `interrupted`, and
+ *   `model` — `agent.model` at the end, the fallback's when the turn moved down the chain) run
  *   once at the start and once at the end of every agent turn, injected ones included, in the
  *   home of the profile whose turn it is — so each profile's copy reports its own turns.
  * - On a Hermes with one gateway per host (`0.21.4` and later, DECISIONS §129) the root home's
@@ -39,7 +40,8 @@
  *
  * So the plugin does two things, and only inside a messaging gateway the hub started (the hub
  * sets `COREHUB_MCP_ORIGIN=gateway` there, decision §79):
- * 1. it reports each channel turn's start and end to the hub (`agents.channelBridgeEvent`);
+ * 1. it reports each channel turn's start and end to the hub (`agents.channelBridgeEvent`), the
+ *    end with the model the turn ended on (decision §158);
  * 2. in the copy whose plugin manager holds the gateway's injector, one thread long-polls the
  *    hub's outbox (`agents.channelBridgeOutbox`), injects each item and acknowledges it
  *    (`agents.channelBridgeAck`).
@@ -78,7 +80,7 @@ function manifest(): string {
   return [
     `# ${MARK}`,
     `name: ${BRIDGE_PLUGIN_ID}`,
-    'version: "1.0"',
+    'version: "1.1"',
     "description: Lets Core Hub write into this Hermes's Telegram and WhatsApp conversations and hear their turns.",
     '',
   ].join('\n');
@@ -211,7 +213,8 @@ def register(ctx):
         })
         return None
 
-    def on_turn_end(session_id=None, platform=None, completed=None, failed=None, interrupted=None, **_):
+    def on_turn_end(session_id=None, platform=None, completed=None, failed=None, interrupted=None,
+                    model=None, **_):
         if str(platform or "") in _NOT_CHANNELS:
             return None
         outcome = "failed" if failed else "interrupted" if interrupted else "completed"
@@ -222,6 +225,9 @@ def register(ctx):
             "sender_id": None,
             "text": None,
             "outcome": outcome,
+            # The model the turn ended on: a fallback turn's own, restored at the next turn's start.
+            "model": _text(model, 200) or None,
+            "at": time.time(),
         })
         return None
 

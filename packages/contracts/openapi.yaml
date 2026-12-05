@@ -8707,7 +8707,9 @@ paths:
         when the event was ignored by the route's filter or was a repeat of a delivery already
         taken. Hermes's refusals come back in the hub's error envelope with Hermes's words:
         `401` a missing or wrong signature, `404` no such route, `413` too large, `429` more than
-        the route's rate. `503` when the profile's listener is not up.
+        the route's rate. From Hermes v0.23.2 a wrong signature is answered `404`, as a route
+        that does not exist is, so a signature cannot probe which routes exist. `503` when the
+        profile's listener is not up.
       security: []
       x-scope: global
       requestBody:
@@ -20954,6 +20956,19 @@ components:
               enum: [completed, failed, interrupted]
             - type: 'null'
           description: '`turn_ended`: how Hermes says the turn ended.'
+        model:
+          type: [string, 'null']
+          maxLength: 200
+          description: >-
+            `turn_ended`: the model the turn ended on, as Hermes names it — the fallback's when
+            the turn moved down the fallback chain (contract decision §158). Absent from an older
+            plugin.
+        at:
+          type: [number, 'null']
+          minimum: 0
+          description: >-
+            `turn_ended`: Hermes's clock when the turn ended, epoch seconds. Absent from an older
+            plugin; the hub's clock stands in.
     HubChannelEventResult:
       type: object
       required: [handled, message]
@@ -21306,6 +21321,15 @@ components:
           description: |
             `true` when the agent counted `used_tokens` roughly rather than taking it from
             the provider's own report of the last request. Absent is `false`.
+        cache_warm_until:
+          type: string
+          format: date-time
+          description: |
+            When the agent's prompt cache for this conversation goes cold, as the agent said after
+            the last turn (contract decision §158). Until then the next message reuses the cached
+            start of the conversation — cheaper and quicker with providers that cache; a time
+            already past means it is cold now. Absent when the agent does not say (Hermes before
+            v0.23.6, or a provider without prompt caching).
     SessionContextCategory:
       type: object
       required: [id, label, tokens]
@@ -21998,6 +22022,15 @@ components:
         author_name:
           type: [string, 'null']
           description: 'With `origin: hub`, who wrote it; `null` otherwise.'
+        model:
+          type: [string, 'null']
+          maxLength: 200
+          description: >-
+            A reply (`role: assistant`): the model that wrote it, as Hermes named it at the end of
+            its turn — the fallback's when the turn moved down the fallback chain (contract
+            decision §158). `null` when it is not known: the person's messages, replies from
+            before the hub kept it, from a messaging gateway the hub does not run, or from a turn
+            whose end the hub did not hear. Absent from an older hub.
     ChannelAttachment:
       type: object
       description: >-

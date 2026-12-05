@@ -1,4 +1,4 @@
-// drizzle/0035_device_screen_tasks.sql copies `devices`, `device_requests` and `usage_records`
+// drizzle/0036_device_screen_tasks.sql copies `devices`, `device_requests` and `usage_records`
 // to widen three CHECKs (ADR 0033: platform `dsh`, capability `screen_task`, usage origin
 // `external`) inside the migrator's transaction, where `PRAGMA foreign_keys=OFF` does nothing —
 // so dropping `devices` first would delete every request that points at it (ON DELETE CASCADE).
@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { migrationsFolder } from '../../src/app/db.js';
 import { newUlid } from '../../src/db/ids.js';
 
-const TAG = '0035_device_screen_tasks';
+const TAG = '0036_device_screen_tasks';
 
 function folderBefore(tag: string): string {
   const dir = mkdtempSync(path.join(tmpdir(), 'corehub-migration-'));
