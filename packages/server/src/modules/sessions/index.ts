@@ -23,6 +23,7 @@ import {
 import { registerSessionRoutes } from './routes.js';
 import { ChannelConversations, channelSourceFor } from './channel-conversations.js';
 import { ChannelSends, channelSenderFor, type TurnEvent } from './channel-sends.js';
+import { ChannelTurnModels } from './channel-turn-models.js';
 import { derivedScopeResolver, type ScopeCaller, type ScopeResolver } from './scope.js';
 import {
   SessionsService,
@@ -85,12 +86,25 @@ export function createSessionsModule(options: SessionsModuleOptions = {}): HubMo
   const scopesFor = (app: FastifyInstance): ScopeResolver =>
     resolvePort(options.scopes ?? derivedScopeResolver, app);
   const services = new WeakMap<SocketServer, SessionsService>();
+  // The model each channel turn ended on (§158), kept in the hub's database: one per app.
+  const turnModelStores = new WeakMap<SocketServer, ChannelTurnModels>();
+  const turnModelsFor = (app: FastifyInstance): ChannelTurnModels | null => {
+    if (app.hub.database.kind !== 'sqlite') return null;
+    let store = turnModelStores.get(app.hub.io);
+    if (!store) {
+      store = new ChannelTurnModels(app.hub.database.db);
+      turnModelStores.set(app.hub.io, store);
+    }
+    return store;
+  };
   // One reader per app: what it read of Hermes is kept per app, never shared between hubs.
   const channelReaders = new WeakMap<SocketServer, ChannelConversations>();
   const readerFor = (app: FastifyInstance): ChannelConversations => {
     let reader = channelReaders.get(app.hub.io);
     if (!reader) {
-      reader = new ChannelConversations(() => channelSourceFor(app));
+      reader = new ChannelConversations(() => channelSourceFor(app), {
+        turnModels: () => turnModelsFor(app),
+      });
       channelReaders.set(app.hub.io, reader);
     }
     return reader;
@@ -103,6 +117,7 @@ export function createSessionsModule(options: SessionsModuleOptions = {}): HubMo
       const created = new ChannelSends({
         reader: () => readerFor(app),
         sender: () => channelSenderFor(app),
+        turnModels: () => turnModelsFor(app),
         emit: (profile, payload) =>
           sessionsRealtimeFor(app.hub.io)?.emitToProfile(
             profile,

@@ -214,6 +214,11 @@ export type AgentEvent =
       windowTokens?: number | null;
       /** The agent counted roughly rather than taking the provider's report. */
       estimated?: boolean;
+      /**
+       * When the agent's prompt cache for this conversation goes cold, epoch milliseconds; a
+       * time already past means cold now. Absent when the agent does not say (decision §158).
+       */
+      cacheWarmUntil?: number | null;
     }
   | {
       /**

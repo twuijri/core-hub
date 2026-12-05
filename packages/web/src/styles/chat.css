@@ -771,6 +771,39 @@ button.context-ring {
   color: var(--ch-color-text-muted);
   font-size: var(--ch-font-size-xs);
 }
+/* The prompt cache as the agent last said (decision §158): a dot and a line in the details,
+   and a small dot on the ring while it is warm. Never drawn when the agent did not say. */
+.context-meter-cache {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ch-space-2);
+  font-size: var(--ch-font-size-xs);
+  color: var(--ch-color-text-muted);
+}
+.context-meter-cache-dot {
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-border);
+}
+.context-meter-cache[data-state='warm'] .context-meter-cache-dot {
+  background: var(--ch-color-success-soft-text);
+}
+.context-ring {
+  position: relative;
+}
+.context-ring[data-cache='warm']::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-success-soft-text);
+  box-shadow: 0 0 0 1px var(--ch-color-surface);
+}
 .context-meter-agent-words {
   display: block;
   margin-block-start: var(--ch-space-1);

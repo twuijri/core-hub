@@ -148,9 +148,16 @@ export function contextOf(metadata: SessionRow['metadata'] | null | undefined): 
   used_tokens: number;
   window_tokens: number | null;
   estimated?: boolean;
+  cache_warm_until?: string;
 } | null {
   const stored = metadata?.context as
-    { usedTokens?: unknown; windowTokens?: unknown; estimated?: unknown } | undefined;
+    | {
+        usedTokens?: unknown;
+        windowTokens?: unknown;
+        estimated?: unknown;
+        cacheWarmUntil?: unknown;
+      }
+    | undefined;
   if (!stored || typeof stored.usedTokens !== 'number' || stored.usedTokens < 0) return null;
   const window =
     typeof stored.windowTokens === 'number' && stored.windowTokens >= 1
@@ -160,6 +167,10 @@ export function contextOf(metadata: SessionRow['metadata'] | null | undefined): 
     used_tokens: Math.round(stored.usedTokens),
     window_tokens: window === null ? null : Math.round(window),
     ...(stored.estimated === true ? { estimated: true } : {}),
+    // §158: when the agent's prompt cache goes cold, as the agent said after the last turn.
+    ...(typeof stored.cacheWarmUntil === 'number' && Number.isFinite(stored.cacheWarmUntil)
+      ? { cache_warm_until: new Date(stored.cacheWarmUntil).toISOString() }
+      : {}),
   };
 }
 

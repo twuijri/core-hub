@@ -612,6 +612,7 @@ for (const isolation of ISOLATIONS)
             text: string;
             origin?: string;
             author_name?: string | null;
+            model?: string | null;
           }>;
           outgoing?: Array<{ id: string; status: string; message_id: string | null }>;
         };
@@ -712,6 +713,12 @@ for (const isolation of ISOLATIONS)
           ['user', 'hub', NAME, 'ما آخر الأخبار؟'],
           ['assistant', 'channel', null, `echo: من كور هب (${NAME}): ما آخر الأخبار؟`],
         ]);
+        // The reply names the model Hermes ran its turn on, as the plugin heard it when the turn
+        // ended (§158); the admin's message names none.
+        expect(
+          added.map((m) => m.model ?? null),
+          JSON.stringify(added),
+        ).toEqual([null, 'fake-1']);
         // Matched to the transcript and done: the hub stops listing it as pending.
         expect(read.outgoing ?? []).toEqual([]);
         const listed = await listIn('default');

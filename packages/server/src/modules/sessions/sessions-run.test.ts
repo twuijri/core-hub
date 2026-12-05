@@ -316,6 +316,35 @@ describe('a whole run, streamed', () => {
     );
   });
 
+  it('keeps when the agent’s prompt cache goes cold, on the session and in context.updated (§158)', async () => {
+    const warm = Date.parse('2026-12-05T10:05:00Z');
+    harness = await startHarness([
+      { type: 'message_delta', text: 'تم.' },
+      { type: 'context', usedTokens: 1_000, windowTokens: 200_000, cacheWarmUntil: warm },
+      { type: 'completed' },
+    ]);
+    const { hub } = harness;
+    const sessionId = await newSession(harness);
+    const accepted = await api(hub, 'POST', `/sessions/${sessionId}/runs`, {
+      content: [{ type: 'text', text: 'مرحبا' }],
+    });
+    expect(accepted.status).toBe(202);
+    await harness.waitFor('run.completed');
+    const updated = harness.events.find((e) => e.event === 'context.updated') as Envelope;
+    expect(updated.payload.context).toEqual({
+      used_tokens: 1_000,
+      window_tokens: 200_000,
+      cache_warm_until: '2026-12-05T10:05:00.000Z',
+    });
+    const session = await api(hub, 'GET', `/sessions/${sessionId}`);
+    expect(session.status).toBe(200);
+    expect((session.json as { context: unknown }).context).toEqual({
+      used_tokens: 1_000,
+      window_tokens: 200_000,
+      cache_warm_until: '2026-12-05T10:05:00.000Z',
+    });
+  });
+
   it('records the run cost in the audit ledger', async () => {
     harness = await startHarness([
       {

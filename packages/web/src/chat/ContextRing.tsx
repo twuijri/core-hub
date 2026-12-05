@@ -15,7 +15,7 @@
  * percentage about a limit is worse than silence. It says how full the window is, not how
  * much has been spent: a conversation that was compacted goes *down*, which is the point.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useI18n } from '../i18n/context.js';
 import type { Run, Schemas, Session } from '../types.js';
 import { Button } from '../ui/Button.js';
@@ -80,6 +80,37 @@ export function toneOf(use: ContextUse): 'normal' | 'warning' | 'danger' {
   return use.ratio >= 0.9 ? 'danger' : use.ratio >= 0.7 ? 'warning' : 'normal';
 }
 
+/**
+ * The prompt cache as the agent last said (decision §158): `warm` with the minutes left, or
+ * `cold`. `null` when the agent did not say — then nothing is shown, never a guess.
+ */
+export function cacheStateOf(
+  warmUntil: string | null | undefined,
+  now: number,
+): { state: 'warm'; minutes: number; until: Date } | { state: 'cold' } | null {
+  if (!warmUntil) return null;
+  const until = Date.parse(warmUntil);
+  if (!Number.isFinite(until)) return null;
+  if (until <= now) return { state: 'cold' };
+  return {
+    state: 'warm',
+    minutes: Math.max(1, Math.ceil((until - now) / 60_000)),
+    until: new Date(until),
+  };
+}
+
+/** Now, again every `everyMs` while `on`: a countdown that keeps itself true. */
+function useNow(on: boolean, everyMs = 15_000): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!on) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), everyMs);
+    return () => clearInterval(timer);
+  }, [on, everyMs]);
+  return now;
+}
+
 /** Categories the client names in the person's language (Hermes's today, decision §102). */
 export const KNOWN_CATEGORIES = [
   'system_prompt',
@@ -99,6 +130,7 @@ export function ContextRing({
   compressBlocked = null,
   breakdown,
   onOpenChange,
+  cacheWarmUntil = null,
 }: {
   use: ContextUse;
   compression?: Compression | null;
@@ -113,6 +145,8 @@ export function ContextRing({
   breakdown?: ContextBreakdown | null | undefined;
   /** Told when the details open, so the breakdown is read only when someone looks. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** When the agent's prompt cache goes cold (`ContextUsage.cache_warm_until`, §158). */
+  cacheWarmUntil?: string | null | undefined;
 }) {
   const { t, language } = useI18n();
   const [open, setOpenState] = useState(false);
@@ -133,6 +167,12 @@ export function ContextRing({
     },
   );
   const running = compression?.phase === 'running';
+  const now = useNow(Boolean(cacheWarmUntil));
+  const cache = cacheStateOf(cacheWarmUntil, now);
+  const clock = (at: Date) =>
+    new Intl.DateTimeFormat(intlLocale(language), { hour: 'numeric', minute: '2-digit' }).format(
+      at,
+    );
 
   return (
     <Popover
@@ -149,6 +189,7 @@ export function ContextRing({
           data-tone={toneOf(use)}
           data-source={use.source}
           data-busy={running ? 'true' : undefined}
+          data-cache={cache?.state}
           aria-label={label}
           data-testid="context-ring"
           data-percent={percent}
@@ -191,6 +232,22 @@ export function ContextRing({
         <p className="context-meter-source" data-testid="context-source">
           {t(`context_meter.source.${use.source}`)}
         </p>
+        {cache && (
+          <p
+            className="context-meter-cache"
+            data-state={cache.state}
+            data-testid="context-cache"
+            role="status"
+          >
+            <span className="context-meter-cache-dot" aria-hidden />
+            {cache.state === 'warm'
+              ? t('context_meter.cache_warm', {
+                  minutes: format(cache.minutes),
+                  time: clock(cache.until),
+                })
+              : t('context_meter.cache_cold')}
+          </p>
+        )}
         {breakdown?.available && breakdown.categories.length > 0 && (
           <Breakdown breakdown={breakdown} window={use.window} format={format} />
         )}

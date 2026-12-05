@@ -36,6 +36,10 @@ export interface BridgeEvent {
   sender_id?: string | null;
   text?: string | null;
   outcome?: 'completed' | 'failed' | 'interrupted' | null;
+  /** `turn_ended`: the model the turn ended on (§158). */
+  model?: string | null;
+  /** `turn_ended`: Hermes's clock at the end, epoch seconds. */
+  at?: number | null;
 }
 
 /** Who hears what the plugin says: `sessions`, through the composition root. */
