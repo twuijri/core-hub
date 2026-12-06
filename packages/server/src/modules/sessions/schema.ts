@@ -471,3 +471,24 @@ export const channelConversationHides = sqliteTable(
     uniqueIndex('channel_conversation_hides_uq').on(t.workspace, t.ownerId, t.conversationId),
   ],
 );
+
+/**
+ * Which model answered each turn of a channel conversation (Telegram, WhatsApp… read from
+ * Hermes, §61), as the hub's plugin in Hermes's messaging gateway reports it when the turn ends
+ * (contract decision §158). Hermes keeps no model per message — its session row names the model
+ * the conversation began on, which a fallback turn does not change — so this is the only record
+ * of which model wrote a reply. Keyed by the Hermes profile and Hermes's session id; `ended_at`
+ * is Hermes's clock at the end of the turn, which every reply of that turn precedes. Rows older
+ * than `TURN_MODELS_KEPT_DAYS` go when the conversation gets a new one.
+ */
+export const channelTurnModels = sqliteTable(
+  'channel_turn_models',
+  {
+    id: ulid('id').primaryKey(),
+    hermesProfile: text('hermes_profile', { length: 64 }).notNull(),
+    conversationId: text('conversation_id', { length: 128 }).notNull(),
+    endedAt: timestampMs('ended_at').notNull(),
+    model: text('model', { length: 200 }).notNull(),
+  },
+  (t) => [index('channel_turn_models_conv_idx').on(t.hermesProfile, t.conversationId, t.endedAt)],
+);

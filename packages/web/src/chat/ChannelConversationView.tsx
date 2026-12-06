@@ -434,6 +434,13 @@ function ChannelMessageView({
           <Markdown text={message.text} />
         </div>
         <ChannelTime at={message.created_at} />
+        {/* The model that wrote this reply, the fallback's when the turn moved down the chain
+            (§158); nothing when the hub does not know it. Hermes's own name for it. */}
+        {message.model && (
+          <p className="msg-usage" dir="auto" data-testid="channel-answered-by">
+            {t('chat.answered_by', { model: message.model })}
+          </p>
+        )}
       </div>
     </article>
   );

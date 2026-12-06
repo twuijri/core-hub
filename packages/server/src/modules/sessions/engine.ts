@@ -1026,11 +1026,17 @@ export class RunEngine {
   recordContext(
     scope: EngineScope,
     sessionId: string,
-    context: { usedTokens: number; windowTokens: number | null; estimated: boolean },
+    context: {
+      usedTokens: number;
+      windowTokens: number | null;
+      estimated: boolean;
+      cacheWarmUntil?: number | null;
+    },
   ): void {
     const { store } = this.deps;
     const session = store.getSession(scope.workspace, sessionId);
     if (!session) return;
+    const cache = typeof context.cacheWarmUntil === 'number' ? context.cacheWarmUntil : null;
     store.updateSession(scope.workspace, sessionId, {
       metadata: {
         ...session.metadata,
@@ -1038,6 +1044,8 @@ export class RunEngine {
           usedTokens: context.usedTokens,
           windowTokens: context.windowTokens,
           estimated: context.estimated,
+          // §158: kept only when the agent says; a turn that does not say clears it.
+          ...(cache !== null ? { cacheWarmUntil: cache } : {}),
         },
       },
     });
@@ -1047,6 +1055,7 @@ export class RunEngine {
         used_tokens: context.usedTokens,
         window_tokens: context.windowTokens,
         ...(context.estimated ? { estimated: true } : {}),
+        ...(cache !== null ? { cache_warm_until: new Date(cache).toISOString() } : {}),
       },
       usage: null,
     });

@@ -12,6 +12,7 @@ import {
   parseFallbackNote,
   stdioTuiChannel,
   type Spawned,
+  contextOf,
 } from './hermes-tui.js';
 import type { AgentEvent } from './types.js';
 import { skillUseOf } from '../../sessions/index.js';
@@ -1808,5 +1809,27 @@ describe('Hermes over the TUI gateway: background delegation and turns Hermes st
     expect(e2.find((e) => e.type === 'usage' && e.modelLabel === 'm')).toMatchObject({
       inputTokens: 300,
     });
+  });
+});
+
+describe('the window and the prompt cache Hermes reports with a turn (decisions §57, §158)', () => {
+  it('takes the cache’s cold time from v0.23.6, in milliseconds, and nothing from an older Hermes', () => {
+    expect(
+      contextOf({ context_used: 1_200, context_max: 200_000, cache_warm_until: 1_800_000_300.5 }),
+    ).toEqual({
+      usedTokens: 1_200,
+      windowTokens: 200_000,
+      estimated: false,
+      cacheWarmUntil: 1_800_000_300_500,
+    });
+    // `0` is Hermes's "cold now": kept, a time long past.
+    expect(contextOf({ context_used: 10, cache_warm_until: 0 })).toMatchObject({
+      cacheWarmUntil: 0,
+    });
+    // Before v0.23.6 Hermes says nothing of the cache.
+    expect(contextOf({ context_used: 10, context_max: 100 })).not.toHaveProperty('cacheWarmUntil');
+    expect(contextOf({ context_used: 10, cache_warm_until: -1 })).not.toHaveProperty(
+      'cacheWarmUntil',
+    );
   });
 });

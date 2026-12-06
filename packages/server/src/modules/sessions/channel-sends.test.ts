@@ -687,6 +687,43 @@ describe('writing from the hub: the routes and the plugin protocol', () => {
     expect(done.outgoing).toEqual([]);
   });
 
+  it('names the model each reply was written by, as the plugin heard it when its turn ended (§158)', async () => {
+    const TOPIC = '20261008_060000_ff00ff00';
+    const t0 = 1_800_000_000;
+    store.default!.messages![TOPIC] = [
+      { id: 11, role: 'user', content: 'سؤال أول', timestamp: t0 },
+      { id: 12, role: 'assistant', content: 'من الأساسي', timestamp: t0 + 5.2 },
+      { id: 13, role: 'user', content: 'سؤال ثان', timestamp: t0 + 5.5 },
+      // Written in the second the first turn ended in: Hermes's own time says whose it is.
+      { id: 14, role: 'assistant', content: 'من الاحتياطي', timestamp: t0 + 5.8 },
+      { id: 15, role: 'user', content: 'ثالث', timestamp: t0 + 20 },
+      { id: 16, role: 'assistant', content: 'لم يُسمع دوره', timestamp: t0 + 25 },
+    ];
+    const ended = (extra: Record<string, unknown>) =>
+      plugin('POST', '/events', {
+        event: 'turn_ended',
+        platform: 'telegram',
+        session_id: TOPIC,
+        outcome: 'completed',
+        ...extra,
+      });
+    expect((await ended({ model: 'gpt-6.2-sol', at: t0 + 5.4 })).statusCode).toBe(204);
+    expect((await ended({ model: 'gemini-2.5-flash', at: t0 + 6.5 })).statusCode).toBe(204);
+    // An older plugin says no model: nothing is kept, and the turn is heard as before.
+    expect((await ended({})).statusCode).toBe(204);
+    const read = (await call(owner, 'GET', `/channel-conversations/${TOPIC}/messages`)).json() as {
+      items: Array<{ id: string; role: string; model?: string | null }>;
+    };
+    expect(read.items.map((m) => [m.id, m.role, m.model])).toEqual([
+      ['11', 'user', null],
+      ['12', 'assistant', 'gpt-6.2-sol'],
+      ['13', 'user', null],
+      ['14', 'assistant', 'gemini-2.5-flash'],
+      ['15', 'user', null],
+      ['16', 'assistant', null],
+    ]);
+  });
+
   it('posts into the forum topic the conversation is in', async () => {
     await plugin('GET', '/outbox?wait=0');
     telegram.posted.length = 0;

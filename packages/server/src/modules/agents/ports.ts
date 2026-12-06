@@ -392,7 +392,14 @@ export type RunnerEvent =
       costMicroUsd?: number;
       costSource?: 'provider' | 'estimated' | 'unknown';
     }
-  | { type: 'context'; usedTokens: number; windowTokens?: number | null; estimated?: boolean }
+  | {
+      type: 'context';
+      usedTokens: number;
+      windowTokens?: number | null;
+      estimated?: boolean;
+      /** When the prompt cache goes cold, epoch ms; absent: the agent does not say (§158). */
+      cacheWarmUntil?: number | null;
+    }
   | { type: 'compression'; phase: 'started' | 'finished' }
   | {
       /**

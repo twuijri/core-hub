@@ -219,7 +219,14 @@ export type AgentEvent =
       costMicroUsd?: number;
       costSource?: 'provider' | 'estimated' | 'unknown';
     }
-  | { type: 'context'; usedTokens: number; windowTokens?: number | null; estimated?: boolean }
+  | {
+      type: 'context';
+      usedTokens: number;
+      windowTokens?: number | null;
+      estimated?: boolean;
+      /** When the prompt cache goes cold, epoch ms; absent: the agent does not say (§158). */
+      cacheWarmUntil?: number | null;
+    }
   /**
    * The agent is compressing the conversation's context on its own inside this run, because
    * the window was filling up (decision §57). `finished` follows before the run ends.

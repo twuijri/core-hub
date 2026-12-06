@@ -130,7 +130,13 @@ export interface RunState {
   /** The model's turns, in order; the last is open while the model is speaking. */
   turns: ModelTurnState[];
   usage: UsageState[];
-  context: { usedTokens: number; windowTokens: number | null; estimated: boolean } | null;
+  context: {
+    usedTokens: number;
+    windowTokens: number | null;
+    estimated: boolean;
+    /** When the prompt cache goes cold, epoch ms; absent: the agent does not say (§158). */
+    cacheWarmUntil?: number | null;
+  } | null;
   /** The agent is compressing the context inside this run (decision §57). */
   compressing: boolean;
   interruptRequested: boolean;
@@ -601,6 +607,9 @@ export function reduceRun(state: RunState, input: RunInput, ctx: ReduceContext):
             usedTokens: event.usedTokens,
             windowTokens: event.windowTokens ?? null,
             estimated: event.estimated === true,
+            ...(typeof event.cacheWarmUntil === 'number'
+              ? { cacheWarmUntil: event.cacheWarmUntil }
+              : {}),
           };
           actions.push({ type: 'context' });
           break;

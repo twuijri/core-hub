@@ -4,7 +4,12 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CompressionStatus, ContextRing, contextUse } from '../src/chat/ContextRing.js';
+import {
+  CompressionStatus,
+  ContextRing,
+  cacheStateOf,
+  contextUse,
+} from '../src/chat/ContextRing.js';
 import { initialChat, reduce, type Compression } from '../src/chat/transcript.js';
 import { I18nProvider } from '../src/i18n/context.js';
 import type { Envelope } from '../src/realtime/envelope.js';
@@ -137,6 +142,47 @@ describe('the meter', () => {
     await openDetails(user);
     expect(screen.getByText('نافذة السياق')).toBeInTheDocument();
     expect(screen.getByTestId('context-compress')).toHaveTextContent('اضغط الآن');
+  });
+});
+
+describe('the prompt cache (decision §158)', () => {
+  const NOW = Date.parse('2026-12-05T10:00:00Z');
+  const use = { used: 10, window: 100, ratio: 0.1, source: 'reported' as const };
+
+  it('says warm with the minutes left, cold once the time has passed, and nothing unsaid', () => {
+    expect(cacheStateOf('2026-12-05T10:04:10Z', NOW)).toMatchObject({ state: 'warm', minutes: 5 });
+    expect(cacheStateOf('2026-12-05T10:00:20Z', NOW)).toMatchObject({ state: 'warm', minutes: 1 });
+    expect(cacheStateOf('2026-12-05T09:59:00Z', NOW)).toEqual({ state: 'cold' });
+    expect(cacheStateOf(null, NOW)).toBeNull();
+    expect(cacheStateOf('not a time', NOW)).toBeNull();
+  });
+
+  it('marks the ring while warm and says so in the details, in English and Arabic', async () => {
+    const user = userEvent.setup();
+    const warm = new Date(Date.now() + 4 * 60_000 + 30_000).toISOString();
+    renderRing({ use, cacheWarmUntil: warm });
+    expect(screen.getByTestId('context-ring')).toHaveAttribute('data-cache', 'warm');
+    await openDetails(user);
+    const line = screen.getByTestId('context-cache');
+    expect(line).toHaveAttribute('data-state', 'warm');
+    expect(line).toHaveTextContent(/Prompt cache warm for 5 more min/);
+    cleanup();
+    renderRing({ use, cacheWarmUntil: warm }, 'ar');
+    await openDetails(user);
+    expect(screen.getByTestId('context-cache')).toHaveTextContent(/ذاكرة الطلبات المؤقتة دافئة/);
+  });
+
+  it('says cold when it went cold, and shows nothing when the agent did not say', async () => {
+    const user = userEvent.setup();
+    renderRing({ use, cacheWarmUntil: new Date(Date.now() - 60_000).toISOString() });
+    expect(screen.getByTestId('context-ring')).toHaveAttribute('data-cache', 'cold');
+    await openDetails(user);
+    expect(screen.getByTestId('context-cache')).toHaveTextContent(/Prompt cache cold/);
+    cleanup();
+    renderRing({ use });
+    expect(screen.getByTestId('context-ring')).not.toHaveAttribute('data-cache');
+    await openDetails(user);
+    expect(screen.queryByTestId('context-cache')).not.toBeInTheDocument();
   });
 });
 
