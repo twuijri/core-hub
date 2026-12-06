@@ -165,7 +165,7 @@ describe.skipIf(!image)(
           'providers:',
           '  corehub-fake:',
           '    name: corehub-fake',
-          `    base_url: http://host.docker.internal:${port}/v1`,
+          `    base_url: http://127.0.0.1:${port}/v1`,
           '    key_env: COREHUB_FAKE_KEY',
           '    api_mode: chat_completions',
           'model:',
@@ -184,10 +184,10 @@ describe.skipIf(!image)(
           'run',
           '--rm',
           '-i',
-          '--platform',
-          'linux/amd64',
-          '--add-host',
-          'host.docker.internal:host-gateway',
+          // The host's network, as the other real suites: the scripted model listens on the
+          // loopback, which `host.docker.internal` reaches on Docker Desktop but not on Linux.
+          '--network',
+          'host',
           '-v',
           `${home}:/hh`,
           '-e',

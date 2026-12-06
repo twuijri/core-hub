@@ -1206,6 +1206,34 @@ describe('Hermes over the TUI gateway: background delegation and turns Hermes st
     expect(events.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
   });
 
+  it('2b. a delivery turn Hermes announces twice (v2026.9.14) is still one turn, and joins the run', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: '3 ideas' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa-1', 'deleg_1'));
+    emit(...interim({ model: 'gpt-6-sol', input: 300, prompt: 300, output: 12 }));
+    await tick();
+    emit(subEnd('sa-1', 'deleg_1'));
+    // The oldest Hermes the hub supports says `message.start` twice before the delivery's words.
+    emit(
+      { type: 'message.start' },
+      ...delivery('FINAL', { model: 'gpt-6-sol', input: 500, output: 20 }),
+    );
+    const events = await run.ended;
+    expect(text(events)).toBe('FINAL');
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+    // The next run gets its own answer, not a leftover of the doubled start.
+    const next = reader(session);
+    void session.send({ text: 'second' });
+    await tick();
+    emit(...delivery('SECOND', { model: 'gpt-6-sol', input: 600, output: 4 }));
+    const second = await next.ended;
+    expect(text(second)).toBe('SECOND');
+    expect(second.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+  });
+
   it('3. several subagents and two delegations: the run ends only after both deliveries', async () => {
     const { gateway, emit } = scripted();
     const session = await HermesTuiSession.open(channelOver(gateway), null);

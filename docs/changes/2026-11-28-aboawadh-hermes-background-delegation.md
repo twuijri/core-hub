@@ -115,3 +115,32 @@ All matched files use Prettier code style!
 
 - بعد الدمج: لا يظهر تشغيل Hermes ناجح مدته أقل من ثانية بعد تشغيل فيه تفويض، ولا `run.failed` بنص «stream ended unexpectedly» لرسالة أُرسلت والوكيل مشغول.
 - الخطوة التالية: تنفيذ بندي «لم يُنفَّذ بعد» أعلاه، ثم طرح تجريبي على هب واحد قبل البقية.
+
+## إصلاحات بعد CI (twuijri مع aboawadh، 2026-12-06)
+
+فشلت الاختبارات الحقيقية في CI على الحد الأدنى (v2026.9.14) وعلى الإصدار المثبّت. أعيد إنتاجها محليًا على صورتين مبنيتين من
+نفس `Dockerfile` (`HERMES_REF=v2026.9.14` و`v0.23.6`)، ولها سببان:
+
+1. **`hermes-async-delegation.real.test.ts` لا يصل إلى النموذج على Linux.** كان يشغّل الحاوية بـ
+   `--add-host host.docker.internal:host-gateway` ويوجّه Hermes إلى `host.docker.internal`، والنموذج المكتوب يستمع على
+   `127.0.0.1`: هذا يعمل في Docker Desktop على macOS ولا يعمل على Linux (CI)، فكان سطر «model calls» فارغًا. صار مثل بقية
+   الاختبارات الحقيقية: `--network host` و`http://127.0.0.1:<port>`.
+2. **Hermes v2026.9.14 يعلن دور التسليم مرتين.** سجل الأحداث على الحد الأدنى: بعد `subagent.complete` يأتي `message.start`
+   مرتين متتاليتين قبل كلمات التسليم. المحوّل كان يعدّ الثاني دورًا جديدًا بعد تصنيف الأول `joined`، فيحتجز كلمات التسليم
+   مرة أخرى ولا ينتهي التشغيل (ومعه `hermes-subagents.real.test.ts` الذي ينجح على `main`). الإصلاح في
+   `hermes-tui.ts`: `message.start` أثناء احتجاز دور لم ينتهِ بعد (لا `message.complete` في المحتجز) لا يفتح دورًا جديدًا؛
+   `message.start` بعد نهايته (السباق الذي يعالجه `classify`) يبقى كما هو. اختبار وحدة جديد «2b» يفشل بدون الإصلاح (ينتهي
+   وقته) وينجح معه.
+
+ودُمج `main` (بعد #276 و#277)؛ التعارض الوحيد في نهاية `hermes-tui.test.ts` (كتلتا اختبارات أُضيفتا في المكان نفسه)، وبقيت
+الكتلتان.
+
+```
+$ COREHUB_HERMES_IMAGE=<v2026.9.14> vitest run --project unit --maxWorkers=1 \
+    hermes-async-delegation.real hermes-subagents.real   → Tests 4 passed (4)   (قبل الإصلاح: 4 failed)
+$ COREHUB_HERMES_IMAGE=<v0.23.6> (نفس الملفين)           → Tests 4 passed (4)   (قبل الإصلاح: انتهت المهلة 1800 ث)
+$ hermes-tui.test.ts runner-stream.test.ts background-wait.test.ts sessions-run.test.ts → 73 passed
+$ pnpm typecheck → 0
+```
+ملاحظة: `background-wait.test.ts` فشل مرة واحدة حين شُغّل بالتوازي مع ملفات أخرى (`--maxWorkers=2`) ونجح 5 من 5 وحده؛ حساس
+للتوقيت تحت الحمل، ويُراقب في CI.

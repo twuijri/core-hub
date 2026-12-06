@@ -941,6 +941,15 @@ export class HermesTuiSession implements AgentSession {
     }
     if (type === 'session.info' || type === 'message.complete') this.markBuilt(true);
     if (this.holding()) {
+      // One turn Hermes starts may be announced twice before it says anything (seen on
+      // v2026.9.14: a second `message.start` right after the first). A start while the held turn
+      // has not ended opens no new turn; a start after its end (a race, see `classify`) does.
+      if (
+        type === 'message.start' &&
+        !this.held.some((frame) => frame.type === 'message.complete')
+      ) {
+        return;
+      }
       // Held until Hermes has said what this turn is; nothing of it reaches a run before.
       this.held.push({ type, payload });
       if (type === 'message.complete' && !this.classifying) void this.classify();
