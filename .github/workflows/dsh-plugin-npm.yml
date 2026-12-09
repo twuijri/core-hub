@@ -1,0 +1,111 @@
+name: DeepSeek Harness plugin to npm
+
+# Puts `@core-hub/dsh-plugin` (packages/dsh-plugin, ADR 0033) on npm as a **staged** version
+# (docs/RELEASING.md, "The DeepSeek Harness plugin on npm"). A staged version is not public until
+# the owner approves it on npmjs.com (Staged Packages, with 2FA); after that the harness offers it
+# by name and its Plugins page shows its own Update for the installed copy.
+#
+# Two ways in, both on main only:
+#   - a `v*` tag on main (the release, beside publish-release.yml and release.yml): the tag must
+#     say the root package.json's version, which the plugin carries too (version-check.mjs);
+#   - Actions → "DeepSeek Harness plugin to npm" → Run workflow on `main`: stages main's current
+#     version (the first 1.1.11, or a version a tag never staged). Any other branch is refused.
+#
+# How it signs in to npm: with the `NPM_STAGE_TOKEN` secret when it is set (a granular token for
+# the @core-hub scope that may only stage), otherwise through npm trusted publishing (GitHub OIDC,
+# `id-token: write`, no secret; provenance is added by npm). Switching is deleting the secret once
+# the owner has made this file the package's trusted publisher on npmjs.com. Trusted publishing
+# checks the workflow that starts the run, so this stays its own workflow, never a called one.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: dsh-plugin-npm-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    name: Stage the plugin on npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # Trusted publishing (OIDC). Unused while NPM_STAGE_TOKEN signs in.
+      id-token: write
+    steps:
+      - name: Only main and tags on main
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this workflow on main (it was started on ${GITHUB_REF})."
+          exit 1
+      - uses: actions/checkout@v4
+      - name: Refuse tags that are not on main
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo '::error::Release tags must point at a commit on main.'
+            exit 1
+          fi
+      - name: Enable pnpm
+        run: corepack enable
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+      # `npm stage publish` needs npm 11.15.0 or later (Node 22.14 or later).
+      - name: npm that can stage
+        run: |
+          set -euo pipefail
+          if ! node -e 'const [a,b]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&b>=15)?0:1)' "$(npm -v)"; then
+            npm install -g npm@11
+          fi
+          echo "node $(node -v), npm $(npm -v)"
+      - run: pnpm install --frozen-lockfile
+      - name: The version
+        id: version
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            node scripts/version-check.mjs --tag "$GITHUB_REF_NAME"
+          else
+            node scripts/version-check.mjs
+          fi
+          version=$(node -p "require('./packages/dsh-plugin/package.json').version")
+          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+      - name: Build and pack
+        run: pnpm --filter @core-hub/dsh-plugin pack:harness
+      - name: Stage on npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          NPM_STAGE_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
+        run: |
+          set -euo pipefail
+          tgz="packages/dsh-plugin/core-hub-dsh-plugin-$VERSION.tgz"
+          test -f "$tgz"
+          if NPM_CONFIG_USERCONFIG=/dev/null npm view "@core-hub/dsh-plugin@$VERSION" version > /dev/null 2>&1; then
+            echo "::notice::@core-hub/dsh-plugin@$VERSION is already on npm; nothing to stage."
+            exit 0
+          fi
+          if [ -n "$NPM_STAGE_TOKEN" ]; then
+            # The token alone: npm would try OIDC first wherever GitHub offers an id token.
+            echo "Signing in with NPM_STAGE_TOKEN."
+            export NODE_AUTH_TOKEN="$NPM_STAGE_TOKEN"
+            unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          else
+            # npm exchanges GitHub's id token for a short-lived one (setup-node's placeholder
+            # NODE_AUTH_TOKEN is not used then).
+            echo "No NPM_STAGE_TOKEN: signing in through trusted publishing (OIDC)."
+          fi
+          npm stage publish "$tgz" --access public
+          {
+            echo "### @core-hub/dsh-plugin $VERSION staged"
+            echo
+            echo "Not public yet: approve it on npmjs.com → @core-hub/dsh-plugin → Staged Packages (2FA)."
+          } >> "$GITHUB_STEP_SUMMARY"

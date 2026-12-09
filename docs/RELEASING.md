@@ -311,6 +311,7 @@ or updates it if it exists — attaches the files and marks it **latest**:
 | `latest.yml`, `latest-mac.yml`, `latest-linux.yml` | electron-builder, beside the installers they name |
 | `*.exe.blockmap`, `*-mac.zip.blockmap`, `*.dmg.blockmap` (when the build made them) | electron-builder |
 | `Core-Hub-X.Y.Z-android.apk` | `android-signed.yml` (Gradle's `app-release.apk`, renamed) |
+| `core-hub-dsh-plugin-X.Y.Z.tgz` | the `dsh-plugin` job (`pnpm --filter @core-hub/dsh-plugin pack:harness`; the DeepSeek Harness plugin for offline installs; tags from after 1.1.11) |
 
 The names are fixed in one place, `apps/desktop/scripts/release-assets.mjs` (`releaseAssets` for
 the downloads, `updateAssets` for what the updater reads), and a unit test
@@ -357,6 +358,50 @@ of its own, so a Store problem leaves the GitHub release as published.
 Microsoft Store package (**v1.1.0** does) gets its release without the `.msix`, and its notes say
 the Store package starts with a later version. For the Store, release a version made after this
 change (for example 1.1.1: bump the root `package.json`, `pnpm version:check --write`, merge, tag).
+
+## The DeepSeek Harness plugin on npm (owner, 2026-12-09)
+
+The plugin (`packages/dsh-plugin`, ADR 0033) is on npm as **`@core-hub/dsh-plugin`** so a person
+installs it in the harness by name and the harness's Plugins page offers **Update** when a newer
+version is out (the harness updates only plugins installed from the registry, never a file). It
+carries the release's version, like every package here. The npm account is `twuijri`, the
+organisation `core-hub` (`corehub` was taken).
+
+**Staged, never published straight away.** `dsh-plugin-npm.yml` (*DeepSeek Harness plugin to
+npm*) builds the tarball (`pack:harness`: no development dependencies or scripts in its
+`package.json`) and runs `npm stage publish <tgz> --access public` (npm 11.15.0 or later). A staged
+version is not public: **the owner approves it** on npmjs.com → `@core-hub/dsh-plugin` → *Staged
+Packages* → *Approve* (2FA), or rejects it. Until then the harness does not see it. A version that
+is already on npm is skipped; one already staged cannot be staged again (approve or reject it first).
+
+It runs:
+
+- on a `v*` tag on `main`, beside `publish-release.yml` (the tag must say the root version);
+- by hand: Actions → *DeepSeek Harness plugin to npm* → *Run workflow* with **`main`** selected —
+  it stages `main`'s current version (how 1.1.11, the first, went up). Any other branch is refused.
+
+**How it signs in.** With the `NPM_STAGE_TOKEN` secret while it exists: a granular token for the
+`@core-hub` scope that may only stage (it cannot publish or approve), made 2026-12-09 for seven
+days. Without the secret, through **trusted publishing**: GitHub's OIDC token (`id-token: write`)
+exchanged by npm for a short-lived one, with provenance added by npm. The switch, once the first
+version is approved:
+
+1. npmjs.com → `@core-hub/dsh-plugin` → *Settings* → *Trusted Publisher* → GitHub Actions:
+   organisation/user `twuijri`, repository `core-hub`, workflow `dsh-plugin-npm.yml` (the file
+   name only), no environment. Staged publishing is always allowed for a trusted publisher; leave
+   direct publishing off.
+2. Delete the `NPM_STAGE_TOKEN` secret (and the token on npmjs.com).
+3. The next run says "signing in through trusted publishing (OIDC)". Trusted publishing checks the
+   workflow that started the run, which is why this is its own workflow and not a job of
+   `publish-release.yml`. A new trusted publisher must publish once within two days of being set
+   up, or it lapses; set it up close to a release or run the workflow by hand.
+
+If npm refuses to stage with provenance, set `NPM_CONFIG_PROVENANCE=false` on the step and say so
+in a change record.
+
+**The supported harness.** `engines.dsh` in `packages/dsh-plugin/package.json` names the harness
+versions the plugin was tried with; the harness refuses any other. Widen it only with a change
+record that shows the plugin working in that harness (packages/dsh-plugin/README.md).
 
 ## The Hermes watch (owner, 2026-09-28)
 
