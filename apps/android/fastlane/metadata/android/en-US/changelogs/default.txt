@@ -1,7 +1,8 @@
-Core Hub 1.1.10
+Core Hub 1.1.11
 
-• Hermes conversations work again with the newest Hermes Agent
-• Hermes helper: a small agent that finds what is wrong with Hermes and fixes it, at the level you choose
-• Local models on the desktop app: install and run Ollama, and chat without the internet
-• Telegram and WhatsApp chats open at the newest message
-• Links to the download page and the source code in every app
+• Under every reply in Telegram and WhatsApp chats: the model that wrote it, even when Hermes fell back to its backup model
+• Prompt-cache indicator on the context ring: warm for how many minutes, or cold
+• Tasks Hermes sends to the background bring their result back to the chat that asked
+• A newer Hermes Agent (v0.23.6)
+• DeepSeek Harness plugin: an outside model gateway and tasks on the device's screen
+• Fixes to subscription model lists and hub tools
