@@ -382,6 +382,11 @@ export interface AgentSession {
    * turn ended (a late answer to a prompt the hub already failed). Absent: nothing to drop.
    */
   discardStale?(): void;
+  /**
+   * Optional. The turn in flight is waiting only on background work the agent started (its own
+   * model turn has ended); the adapter bounds that wait itself. Absent: never.
+   */
+  readonly awaitingBackground?: boolean;
   /** Answer an `approval.requested` the agent is blocked on. */
   respond(approvalId: string, optionId: string): Promise<void>;
   /** Answer a `question.asked`: the person's words, or `null` when they skipped it. */

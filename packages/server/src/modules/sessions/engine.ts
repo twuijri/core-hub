@@ -458,8 +458,12 @@ export class RunEngine {
     try {
       // Silence is only the agent's while nobody else is expected to speak: a run waiting
       // on a person's approval or answer waits as long as the person takes.
+      // Nor while the agent's turn has ended and the run waits on background work it started
+      // (Hermes's background delegation): the adapter bounds that wait by its work's progress.
       const waiting = () =>
-        active.state.status === 'waiting_approval' || active.state.status === 'waiting_input';
+        active.state.status === 'waiting_approval' ||
+        active.state.status === 'waiting_input' ||
+        ports.runner.awaitingBackground?.(runRow.id) === true;
       for await (const event of withTimeout(
         ports.runner.stream(runRow.id),
         ports.agentTimeoutMs,

@@ -41,6 +41,25 @@ export interface SubagentSignal {
   acceptingSteer?: boolean;
   /** The tool call in the parent's stream that started it (ACP), when there is one. */
   toolCallRef?: string | null;
+  /**
+   * The delegation it belongs to (Hermes's `delegation_id`), when the agent says. One
+   * `delegate_task` call is one delegation; a batch puts several subagents in it.
+   */
+  delegationId?: string | null;
+  /**
+   * `completed`: what the subagent itself spent, when the agent counts it (Hermes's
+   * `input_tokens` / `output_tokens` / `reasoning_tokens` / `api_calls`). Its own calls, never
+   * part of the parent turn's counters.
+   */
+  usage?: SubagentUsage;
+}
+
+/** Tokens one subagent spent, as its agent reported them. Absent fields are "not said". */
+export interface SubagentUsage {
+  inputTokens?: number;
+  outputTokens?: number;
+  reasoningTokens?: number;
+  apiCalls?: number;
 }
 
 /** One live subagent as the agent lists it (`SubagentControl.list`). */
@@ -165,10 +184,23 @@ export function hermesSubagentSignal(type: string, payload: Json): SubagentSigna
     signal.toolName = str(payload.tool_name) ?? 'tool';
     signal.toolPreview = str(payload.tool_preview) ?? str(payload.text);
   }
+  const delegationId = str(payload.delegation_id);
+  if (delegationId) signal.delegationId = delegationId;
   if (phase === 'completed') {
     signal.status = hermesOutcome(payload.status);
     signal.summary = str(payload.summary) ?? str(payload.text);
     signal.acceptingSteer = false;
+    // Hermes's per-child rollups (`tui_gateway/tool_progress.py` `_SUBAGENT_FIELDS`).
+    const usage: SubagentUsage = {};
+    const inputTokens = int(payload.input_tokens);
+    if (inputTokens !== null) usage.inputTokens = inputTokens;
+    const outputTokens = int(payload.output_tokens);
+    if (outputTokens !== null) usage.outputTokens = outputTokens;
+    const reasoningTokens = int(payload.reasoning_tokens);
+    if (reasoningTokens !== null) usage.reasoningTokens = reasoningTokens;
+    const apiCalls = int(payload.api_calls);
+    if (apiCalls !== null) usage.apiCalls = apiCalls;
+    if (Object.keys(usage).length > 0) signal.usage = usage;
   }
   if (phase === 'started') signal.acceptingSteer = true;
   return signal;

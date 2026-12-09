@@ -6,7 +6,7 @@
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { createInterface } from 'node:readline';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   HermesTuiSession,
   parseFallbackNote,
@@ -1032,6 +1032,811 @@ describe('Hermes over the TUI gateway: a one-shot (naming a conversation)', () =
     ).resolves.toBeNull();
     expect(gateway.api.received.some((frame) => frame.method === 'llm.oneshot')).toBe(false);
     await session.close();
+  });
+});
+
+/**
+ * Background delegation (decision §56 note, owner's hub 2026-11-27): Hermes's `delegate_task`
+ * in the background ends the model's turn with an interim note and delivers the subagents'
+ * results later, in a turn it starts on its own (`message.start` from its notification poller).
+ * The run that asked for them is not finished until then, and nothing Hermes says with no run
+ * of the hub's in flight may become the next run's answer.
+ */
+describe('Hermes over the TUI gateway: background delegation and turns Hermes starts itself', () => {
+  type Ev = { sid?: string; type: string; payload?: Json };
+
+  function scripted() {
+    const calls: Array<{ method: string; params: Json }> = [];
+    const gateway = fakeGateway((method, params) => {
+      calls.push({ method, params });
+      if (method === 'session.create') return { session_id: 's', stored_session_id: 'st' };
+      if (method === 'prompt.submit') return { status: 'streaming' };
+      if (method === 'subagent.interrupt') return { found: true };
+      return {};
+    });
+    const emit = (...events: Ev[]) => {
+      for (const e of events) gateway.api.event(e.sid ?? 's', e.type, e.payload ?? {});
+    };
+    return { gateway, calls, emit };
+  }
+
+  /** Reads one run's events as they come; `ended` settles on its terminal event. */
+  function reader(session: HermesTuiSession) {
+    const events: AgentEvent[] = [];
+    let done = false;
+    const ended = (async () => {
+      for await (const event of session.stream()) {
+        events.push(event);
+        if (terminal(event)) break;
+      }
+      done = true;
+      return events;
+    })();
+    return { events, ended, isDone: () => done };
+  }
+
+  const tick = (ms = 30) => new Promise((resolve) => setTimeout(resolve, ms));
+  const text = (events: AgentEvent[]) =>
+    events
+      .filter(
+        (e): e is Extract<AgentEvent, { type: 'message.delta' }> => e.type === 'message.delta',
+      )
+      .map((e) => e.text)
+      .join('');
+
+  /** What the run said as progress (the reasoning channel), apart from its answer. */
+  const progress = (events: AgentEvent[]) =>
+    events
+      .filter(
+        (e): e is Extract<AgentEvent, { type: 'reasoning.delta' }> => e.type === 'reasoning.delta',
+      )
+      .map((e) => e.text)
+      .join('');
+
+  const dispatch = (id: string, n = 1): Ev[] => [
+    { type: 'message.start' },
+    { type: 'tool.start', payload: { tool_id: `t-${id}`, name: 'delegate_task', context: 'go' } },
+    {
+      type: 'tool.complete',
+      payload: {
+        tool_id: `t-${id}`,
+        name: 'delegate_task',
+        result: { status: 'dispatched', mode: 'background', count: n, delegation_id: id },
+      },
+    },
+  ];
+  const interim = (usage: Json): Ev[] => [
+    { type: 'message.delta', payload: { text: 'أراجع المسودات الآن، وبسلّمك أقوى ثلاث أفكار.' } },
+    { type: 'message.complete', payload: { status: 'complete', usage } },
+  ];
+  const subStart = (id: string, delegation: string): Ev => ({
+    type: 'subagent.start',
+    payload: { subagent_id: id, delegation_id: delegation, goal: 'g', model: 'gpt-6-sol' },
+  });
+  const subEnd = (id: string, delegation: string, status = 'completed'): Ev => ({
+    type: 'subagent.complete',
+    payload: {
+      subagent_id: id,
+      delegation_id: delegation,
+      model: 'gpt-6-sol',
+      status,
+      summary: 'x',
+      input_tokens: 14000,
+      output_tokens: 1300,
+      reasoning_tokens: 200,
+      api_calls: 7,
+    },
+  });
+  const delivery = (answer: string, usage: Json): Ev[] => [
+    { type: 'message.start' },
+    { type: 'message.delta', payload: { text: answer } },
+    { type: 'message.complete', payload: { status: 'complete', text: answer, usage } },
+  ];
+
+  const ceiling = HermesTuiSession.deliveryCeilingMs;
+  afterEach(() => {
+    HermesTuiSession.deliveryCeilingMs = ceiling;
+  });
+
+  it('1. a turn with no delegation ends at its own message.complete, cached input counted apart', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'hi' });
+    await tick();
+    emit(
+      { type: 'message.start' },
+      { type: 'message.delta', payload: { text: 'هلا' } },
+      {
+        type: 'message.complete',
+        payload: {
+          status: 'complete',
+          usage: { model: 'm', input: 5000, prompt: 19000, output: 40 },
+        },
+      },
+    );
+    const events = await run.ended;
+    expect(text(events)).toBe('هلا');
+    expect(events.find((e) => e.type === 'usage')).toMatchObject({
+      inputTokens: 5000,
+      cacheReadTokens: 14000,
+      outputTokens: 40,
+    });
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+  });
+
+  it('2. one background subagent: the interim note is not the end, the delivered answer joins the same run', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: '3 ideas' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa-1', 'deleg_1'));
+    emit(...interim({ model: 'gpt-6-sol', input: 30000, prompt: 150000, output: 1200 }));
+    await tick();
+    expect(run.isDone()).toBe(false);
+    expect(run.events.some((e) => e.type === 'usage')).toBe(false);
+    emit(subEnd('sa-1', 'deleg_1'));
+    emit(
+      ...delivery('١. الاسم يجي آخر شيء', {
+        model: 'gpt-6-sol',
+        input: 50000,
+        prompt: 220000,
+        output: 2300,
+      }),
+    );
+    const events = await run.ended;
+    expect(text(events)).toBe('١. الاسم يجي آخر شيء');
+    // The interim note is progress, said apart: never part of the answer (owner, 2026-11-28).
+    expect(progress(events)).toContain('أراجع المسودات الآن');
+    const usage = events.filter((e) => e.type === 'usage');
+    expect(usage).toEqual([
+      expect.objectContaining({
+        modelLabel: 'gpt-6-sol',
+        inputTokens: 50000,
+        cacheReadTokens: 170000,
+        outputTokens: 2300,
+      }),
+      expect.objectContaining({
+        modelLabel: 'gpt-6-sol · subagents',
+        inputTokens: 14000,
+        outputTokens: 1300,
+      }),
+    ]);
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+  });
+
+  it('2b. a delivery turn Hermes announces twice (v2026.9.14) is still one turn, and joins the run', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: '3 ideas' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa-1', 'deleg_1'));
+    emit(...interim({ model: 'gpt-6-sol', input: 300, prompt: 300, output: 12 }));
+    await tick();
+    emit(subEnd('sa-1', 'deleg_1'));
+    // The oldest Hermes the hub supports says `message.start` twice before the delivery's words.
+    emit(
+      { type: 'message.start' },
+      ...delivery('FINAL', { model: 'gpt-6-sol', input: 500, output: 20 }),
+    );
+    const events = await run.ended;
+    expect(text(events)).toBe('FINAL');
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+    // The next run gets its own answer, not a leftover of the doubled start.
+    const next = reader(session);
+    void session.send({ text: 'second' });
+    await tick();
+    emit(...delivery('SECOND', { model: 'gpt-6-sol', input: 600, output: 4 }));
+    const second = await next.ended;
+    expect(text(second)).toBe('SECOND');
+    expect(second.at(-1)).toMatchObject({ type: 'run.completed', stopReason: 'completed' });
+  });
+
+  it('3. several subagents and two delegations: the run ends only after both deliveries', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'campaign' });
+    await tick();
+    emit(...dispatch('deleg_a', 2), subStart('a1', 'deleg_a'), subStart('a2', 'deleg_a'));
+    emit(...dispatch('deleg_b'), subStart('b1', 'deleg_b'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('a1', 'deleg_a'), subEnd('a2', 'deleg_a'));
+    emit(...delivery('A', { model: 'm', input: 20, output: 2 }));
+    await tick();
+    expect(run.isDone()).toBe(false);
+    emit(subEnd('b1', 'deleg_b'));
+    emit(...delivery('B', { model: 'm', input: 30, output: 3 }));
+    const events = await run.ended;
+    // Each delegation's delivered results are part of the answer, the first one included.
+    expect(text(events)).toBe('A\n\nB');
+    expect(progress(events)).not.toContain('A');
+    expect(events.filter((e) => e.type === 'run.completed')).toHaveLength(1);
+  });
+
+  it('4. a late result: a subagent that keeps reporting is waited for, however long it takes', async () => {
+    HermesTuiSession.deliveryCeilingMs = 60;
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'slow' });
+    await tick();
+    emit(...dispatch('deleg_slow'), subStart('s1', 'deleg_slow'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    expect(session.awaitingBackground).toBe(true);
+    // Ten ceilings long, with a sign of progress inside each: never cut short.
+    for (let i = 0; i < 10; i += 1) {
+      await tick(40);
+      emit({
+        type: 'subagent.tool',
+        payload: {
+          subagent_id: 's1',
+          delegation_id: 'deleg_slow',
+          tool_name: 'web_search',
+          text: 'q',
+        },
+      });
+    }
+    expect(run.isDone()).toBe(false);
+    emit(subEnd('s1', 'deleg_slow'));
+    emit(...delivery('late answer', { model: 'm', input: 20, output: 2 }));
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed' });
+    expect(text(events)).toContain('late answer');
+    expect(session.awaitingBackground).toBe(false);
+  });
+
+  it('4b. a subagent that stops reporting fails the run after one silent ceiling, never a success', async () => {
+    HermesTuiSession.deliveryCeilingMs = 80;
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'stuck' });
+    await tick();
+    emit(...dispatch('deleg_stuck'), subStart('s1', 'deleg_stuck'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.failed' });
+    expect((events.at(-1) as { error: string }).error).toMatch(/stopped reporting/);
+  });
+
+  it('5. a new message while the run awaits is refused (the engine queues it), then gets its own answer', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const first = reader(session);
+    void session.send({ text: 'first' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    await tick();
+    await expect(session.send({ text: 'second' })).rejects.toMatchObject({
+      code: 'already_running',
+    });
+    emit(subEnd('sa', 'deleg_1'));
+    emit(...delivery('first answer', { model: 'm', input: 20, output: 2 }));
+    expect(text(await first.ended)).toContain('first answer');
+    const second = reader(session);
+    void session.send({ text: 'second' });
+    await tick();
+    emit(...delivery('second answer', { model: 'm', input: 30, output: 3 }));
+    const events = await second.ended;
+    expect(text(events)).toBe('second answer');
+  });
+
+  it('6. results that settle out of order are each counted once', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'two' });
+    await tick();
+    emit(...dispatch('deleg_a'), subStart('a1', 'deleg_a'));
+    emit(...dispatch('deleg_b'), subStart('b1', 'deleg_b'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('b1', 'deleg_b')); // B first
+    emit(...delivery('B', { model: 'm', input: 20, output: 2 }));
+    await tick();
+    expect(run.isDone()).toBe(false);
+    emit(subEnd('a1', 'deleg_a'));
+    emit(...delivery('A', { model: 'm', input: 30, output: 3 }));
+    const events = await run.ended;
+    expect(text(events).endsWith('A')).toBe(true);
+  });
+
+  it('7. a reader that lets go mid-run (the page reloaded) leaves the rest for the next reader, once', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    const firstReader = await collect(session, (e) => e.type === 'tool.completed');
+    expect(firstReader.at(-1)).toMatchObject({ type: 'tool.completed' });
+    emit(...interim({ model: 'm', input: 10, output: 1 }), subEnd('sa', 'deleg_1'));
+    emit(...delivery('done', { model: 'm', input: 20, output: 2 }));
+    const rest = await collect(session, terminal);
+    expect(text(rest)).toContain('done');
+    expect(rest.filter((e) => e.type === 'run.completed')).toHaveLength(1);
+    expect(rest.some((e) => e.type === 'tool.completed')).toBe(false);
+  });
+
+  it('8. the connection to Hermes is lost while the run awaits: the run fails, never a success', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    await tick();
+    gateway.api.die();
+    const events = await run.ended;
+    expect(events.at(-1)?.type).toBe('run.failed');
+  });
+
+  it('9. Stop while the run awaits: its subagents are stopped and the run ends cancelled', async () => {
+    const { gateway, emit, calls } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    await tick();
+    await session.interrupt();
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({
+      type: 'run.completed',
+      stopReason: 'cancelled',
+      interrupted: true,
+    });
+    expect(
+      calls.some((c) => c.method === 'subagent.interrupt' && c.params.subagent_id === 'sa'),
+    ).toBe(true);
+    // Its delivery, should Hermes still send one, is nobody's: the next run reads only its own.
+    emit(...delivery('too late', { model: 'm', input: 20, output: 2 }));
+    await tick();
+    const next = reader(session);
+    void session.send({ text: 'next' });
+    await tick();
+    emit(...delivery('fresh', { model: 'm', input: 30, output: 3 }));
+    expect(text(await next.ended)).toBe('fresh');
+  });
+
+  it('10. a subagent that fails: Hermes delivers the failure, and the run ends with that answer', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('sa', 'deleg_1', 'failed'));
+    emit(...delivery('تعذّر على المختص إكمال المهمة', { model: 'm', input: 20, output: 2 }));
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed' });
+    expect(text(events)).toContain('تعذّر');
+  });
+
+  it('11. an interim note whose delivery never comes fails the run instead of passing as a success', async () => {
+    HermesTuiSession.deliveryCeilingMs = 80;
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('sa', 'deleg_1'));
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.failed' });
+    expect(events.some((e) => e.type === 'run.completed')).toBe(false);
+  });
+
+  it('12. a repeated completion (and a repeated subagent end) changes nothing for the next run', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('sa', 'deleg_1'), subEnd('sa', 'deleg_1'));
+    emit(...delivery('answer', { model: 'm', input: 20, output: 2 }));
+    const first = await run.ended;
+    expect(first.filter((e) => e.type === 'run.completed')).toHaveLength(1);
+    // The child's tokens once, not twice.
+    expect(
+      first.find((e) => e.type === 'usage' && e.modelLabel === 'gpt-6-sol · subagents'),
+    ).toMatchObject({
+      inputTokens: 14000,
+      outputTokens: 1300,
+    });
+    emit({
+      type: 'message.complete',
+      payload: { status: 'complete', usage: { model: 'm', input: 20, output: 2 } },
+    });
+    await tick();
+    const next = reader(session);
+    void session.send({ text: 'next' });
+    await tick();
+    await tick();
+    expect(next.isDone()).toBe(false); // no stale completion ended it
+    emit(...delivery('own answer', { model: 'm', input: 25, output: 4 }));
+    const events = await next.ended;
+    expect(text(events)).toBe('own answer');
+    expect(events.find((e) => e.type === 'usage')).toMatchObject({
+      inputTokens: 5,
+      outputTokens: 2,
+    });
+  });
+
+  it("a turn Hermes starts with no run waiting (the owner's 2026-11-27 bug) never becomes the next run's answer", async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    // What the hub saw: the delivery of a delegation whose run had already ended.
+    emit(...delivery('المشكلة مو أن العميل يرفض…', { model: 'm', input: 50000, output: 1100 }));
+    await tick();
+    session.discardStale();
+    const next = reader(session);
+    void session.send({ text: 'سلّمني الآن المخرجات النهائية' });
+    await tick();
+    await tick();
+    expect(next.isDone()).toBe(false);
+    emit(...delivery('## خطة الحملة', { model: 'm', input: 52000, output: 1800 }));
+    const events = await next.ended;
+    expect(text(events)).toBe('## خطة الحملة');
+    // The orphan's tokens are not charged to this run.
+    expect(events.find((e) => e.type === 'usage')).toMatchObject({
+      inputTokens: 2000,
+      outputTokens: 700,
+    });
+  });
+
+  it("a child that says it started before the dispatch answered is still the run's, and Stop reaches it", async () => {
+    const { gateway, emit, calls } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(
+      { type: 'message.start' },
+      { type: 'tool.start', payload: { tool_id: 't', name: 'delegate_task', context: 'go' } },
+      subStart('fast', 'deleg_fast'),
+      {
+        type: 'tool.complete',
+        payload: {
+          tool_id: 't',
+          name: 'delegate_task',
+          // A dispatch handle without `mode`, as Hermes documents it.
+          result: { status: 'dispatched', delegation_id: 'deleg_fast' },
+        },
+      },
+    );
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    await tick();
+    expect(session.awaitingBackground).toBe(true);
+    await session.interrupt();
+    expect((await run.ended).at(-1)).toMatchObject({ type: 'run.completed', interrupted: true });
+    expect(
+      calls.some((c) => c.method === 'subagent.interrupt' && c.params.subagent_id === 'fast'),
+    ).toBe(true);
+  });
+
+  it('a /loop or kanban turn Hermes starts while a child still runs is not taken as the delivery', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'gpt-6-sol', input: 1000, prompt: 5000, output: 100 }));
+    // A loop tick while the child runs: Hermes's own turn, not the delivery.
+    emit(
+      ...delivery('LOOP TICK OUTPUT', {
+        model: 'gpt-6-sol',
+        input: 1500,
+        prompt: 7000,
+        output: 160,
+      }),
+    );
+    await tick();
+    expect(run.isDone()).toBe(false);
+    emit(subEnd('sa', 'deleg_1'));
+    emit(
+      ...delivery('the real answer', {
+        model: 'gpt-6-sol',
+        input: 2100,
+        prompt: 9500,
+        output: 260,
+      }),
+    );
+    const events = await run.ended;
+    expect(text(events)).not.toContain('LOOP TICK');
+    expect(text(events)).toContain('the real answer');
+    // The loop turn's own tokens (500 in, 2,000 prompt, 60 out) are not this run's.
+    expect(events.find((e) => e.type === 'usage' && e.modelLabel === 'gpt-6-sol')).toMatchObject({
+      inputTokens: 1600,
+      cacheReadTokens: 5900,
+      outputTokens: 200,
+    });
+  });
+
+  it('a batch child that fails early: its failure notice is part of the run, and the run waits for the batch result', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'batch' });
+    await tick();
+    emit(...dispatch('deleg_b', 2), subStart('c1', 'deleg_b'), subStart('c2', 'deleg_b'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('c1', 'deleg_b', 'failed'));
+    // Hermes's early failure notice, while c2 still runs.
+    emit(
+      ...delivery('NOTICE: one task failed', {
+        model: 'm',
+        input: 20,
+        output: 2,
+        active_subagents: 1,
+      }),
+    );
+    await tick();
+    expect(run.isDone()).toBe(false);
+    emit(subEnd('c2', 'deleg_b'));
+    emit(...delivery('BATCH RESULT', { model: 'm', input: 30, output: 3, active_subagents: 0 }));
+    const events = await run.ended;
+    // A failure notice is progress; the answer is the batch result.
+    expect(progress(events)).toContain('NOTICE: one task failed');
+    expect(text(events)).toBe('BATCH RESULT');
+    expect(events.filter((e) => e.type === 'run.completed')).toHaveLength(1);
+  });
+
+  it('a failure notice that Hermes did not send (the sibling ended in the same moment) does not keep the run waiting', async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'batch' });
+    await tick();
+    emit(...dispatch('deleg_b', 2), subStart('c1', 'deleg_b'), subStart('c2', 'deleg_b'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('c1', 'deleg_b', 'failed'), subEnd('c2', 'deleg_b'));
+    // Only the batch result comes; Hermes says no unit is left.
+    emit(...delivery('BATCH RESULT', { model: 'm', input: 30, output: 3, active_subagents: 0 }));
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed' });
+    expect(text(events).endsWith('BATCH RESULT')).toBe(true);
+  });
+
+  it("Stop while a turn that is not the run's is running still stops the waiting run", async () => {
+    const { gateway, emit, calls } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit({ type: 'message.start' }, { type: 'message.delta', payload: { text: 'loop tick…' } });
+    await tick();
+    await session.interrupt();
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.completed', interrupted: true });
+    expect(text(events)).not.toContain('loop tick');
+    expect(
+      calls.some((c) => c.method === 'subagent.interrupt' && c.params.subagent_id === 'sa'),
+    ).toBe(true);
+  });
+
+  it("a child whose dispatch was never this run's is not billed to it", async () => {
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'hi' });
+    await tick();
+    // A queued child of an earlier, ended run reports while this run is in flight.
+    emit({ type: 'message.start' }, subStart('stray', 'deleg_old'), subEnd('stray', 'deleg_old'));
+    emit(
+      { type: 'message.delta', payload: { text: 'hello' } },
+      {
+        type: 'message.complete',
+        payload: { status: 'complete', usage: { model: 'm', input: 9, output: 2 } },
+      },
+    );
+    const events = await run.ended;
+    expect(events.filter((e) => e.type === 'usage').map((e) => e.modelLabel)).toEqual(['m']);
+  });
+
+  describe('with Hermes saying what each turn it started was (session.history)', () => {
+    /** A gateway that keeps the opening message of the latest turn, as Hermes does. */
+    function withHistory() {
+      let opening: Json | null = null;
+      const calls: Array<{ method: string; params: Json }> = [];
+      const gateway = fakeGateway((method, params) => {
+        calls.push({ method, params });
+        if (method === 'session.create') return { session_id: 's', stored_session_id: 'st' };
+        if (method === 'prompt.submit') {
+          opening = { role: 'user', text: String(params.text ?? '') };
+          return { status: 'streaming' };
+        }
+        if (method === 'session.history') return { count: 1, messages: opening ? [opening] : [] };
+        if (method === 'subagent.interrupt') return { found: true };
+        return {};
+      });
+      const emit = (...events: Ev[]) => {
+        for (const e of events) gateway.api.event('s', e.type, e.payload ?? {});
+      };
+      /** A turn Hermes starts by itself, opened by `open` (what `session.history` will show). */
+      const selfTurn = (open: Json, answer: string, usage: Json) => {
+        opening = { role: 'user', ...open };
+        emit(...delivery(answer, usage));
+      };
+      return { gateway, calls, emit, selfTurn };
+    }
+    const deliveryOf = (id: string, taskCount: number, failed = 0): Json => ({
+      text: `[ASYNC DELEGATION BATCH COMPLETE — ${id}]`,
+      display_kind: 'async_delegation_complete',
+      display_metadata: { delegation_id: id, task_count: taskCount, failed_count: failed },
+    });
+    const loopTick: Json = { text: 'loop wakeup: check the inbox' };
+
+    it('a /loop turn after the child has ended is still not the delivery: Hermes says what it was', async () => {
+      const { gateway, emit, selfTurn } = withHistory();
+      const session = await HermesTuiSession.open(channelOver(gateway), null);
+      const run = reader(session);
+      void session.send({ text: 'go' });
+      await tick();
+      emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+      emit(...interim({ model: 'm', input: 10, output: 1 }));
+      emit(subEnd('sa', 'deleg_1'));
+      // The poller runs a due loop tick before it drains the completion (session_notifications.py).
+      selfTurn(loopTick, 'LOOP OUTPUT', { model: 'm', input: 15, output: 2 });
+      await tick(60);
+      expect(run.isDone()).toBe(false);
+      selfTurn(deliveryOf('deleg_1', 1), 'the answer', { model: 'm', input: 25, output: 4 });
+      const events = await run.ended;
+      expect(text(events)).not.toContain('LOOP OUTPUT');
+      expect(text(events)).toContain('the answer');
+      expect(events.find((e) => e.type === 'usage' && e.modelLabel === 'm')).toMatchObject({
+        inputTokens: 20,
+        outputTokens: 3,
+      });
+    });
+
+    it("a batch's failure notice, a loop tick, then the batch result: the run ends only on the result", async () => {
+      const { gateway, emit, selfTurn } = withHistory();
+      const session = await HermesTuiSession.open(channelOver(gateway), null);
+      const run = reader(session);
+      void session.send({ text: 'batch' });
+      await tick();
+      emit(...dispatch('deleg_b', 2), subStart('c1', 'deleg_b'), subStart('c2', 'deleg_b'));
+      emit(...interim({ model: 'm', input: 10, output: 1 }));
+      emit(subEnd('c1', 'deleg_b', 'failed'));
+      selfTurn(deliveryOf('deleg_b', 1, 1), 'NOTICE', {
+        model: 'm',
+        input: 20,
+        output: 2,
+        active_subagents: 1,
+      });
+      await tick(60);
+      selfTurn(loopTick, 'LOOP', { model: 'm', input: 25, output: 3 });
+      emit(subEnd('c2', 'deleg_b'));
+      await tick(60);
+      expect(run.isDone()).toBe(false);
+      selfTurn(deliveryOf('deleg_b', 2, 1), 'RESULT', {
+        model: 'm',
+        input: 35,
+        output: 5,
+        active_subagents: 0,
+      });
+      const events = await run.ended;
+      expect(progress(events)).toContain('NOTICE');
+      expect(text(events)).not.toContain('NOTICE');
+      expect(text(events)).not.toContain('LOOP');
+      expect(text(events).endsWith('RESULT')).toBe(true);
+    });
+
+    it('a notice whose siblings already finished (Hermes reports no live unit) still leaves the result owed', async () => {
+      const { gateway, emit, selfTurn } = withHistory();
+      const session = await HermesTuiSession.open(channelOver(gateway), null);
+      const run = reader(session);
+      void session.send({ text: 'batch' });
+      await tick();
+      emit(...dispatch('deleg_b', 2), subStart('c1', 'deleg_b'), subStart('c2', 'deleg_b'));
+      emit(...interim({ model: 'm', input: 10, output: 1 }));
+      emit(subEnd('c1', 'deleg_b', 'failed'), subEnd('c2', 'deleg_b'));
+      selfTurn(deliveryOf('deleg_b', 1, 1), 'NOTICE', {
+        model: 'm',
+        input: 20,
+        output: 2,
+        active_subagents: 0,
+      });
+      await tick(60);
+      expect(run.isDone()).toBe(false);
+      selfTurn(deliveryOf('deleg_b', 2, 1), 'RESULT', {
+        model: 'm',
+        input: 30,
+        output: 3,
+        active_subagents: 0,
+      });
+      const events = await run.ended;
+      expect(text(events).endsWith('RESULT')).toBe(true);
+    });
+
+    it("a delivery of another run's delegation (one that was stopped) is nobody's", async () => {
+      const { gateway, emit, selfTurn } = withHistory();
+      const session = await HermesTuiSession.open(channelOver(gateway), null);
+      const run = reader(session);
+      void session.send({ text: 'go' });
+      await tick();
+      emit(...dispatch('deleg_new'), subStart('n1', 'deleg_new'));
+      emit(...interim({ model: 'm', input: 10, output: 1 }));
+      emit(subEnd('n1', 'deleg_new'));
+      selfTurn(deliveryOf('deleg_old', 1), 'OLD RESULT', { model: 'm', input: 20, output: 2 });
+      await tick(60);
+      expect(run.isDone()).toBe(false);
+      selfTurn(deliveryOf('deleg_new', 1), 'NEW RESULT', { model: 'm', input: 30, output: 3 });
+      const events = await run.ended;
+      expect(text(events)).not.toContain('OLD RESULT');
+      expect(text(events)).toContain('NEW RESULT');
+    });
+  });
+
+  it('a turn Hermes starts while the run waits and never finishes fails the run (Codex review, 2026-11-28)', async () => {
+    HermesTuiSession.deliveryCeilingMs = 80;
+    const { gateway, emit } = scripted();
+    const session = await HermesTuiSession.open(channelOver(gateway), null);
+    const run = reader(session);
+    void session.send({ text: 'go' });
+    await tick();
+    emit(...dispatch('deleg_1'), subStart('sa', 'deleg_1'));
+    emit(...interim({ model: 'm', input: 10, output: 1 }));
+    emit(subEnd('sa', 'deleg_1'));
+    // The delivery turn starts, says a word, and then nothing more ever comes.
+    emit({ type: 'message.start' }, { type: 'message.delta', payload: { text: 'half an ans' } });
+    const events = await run.ended;
+    expect(events.at(-1)).toMatchObject({ type: 'run.failed' });
+    expect((events.at(-1) as { error: string }).error).toMatch(/stopped without finishing/);
+    expect(text(events)).not.toContain('half an ans');
+  });
+
+  it('two hub conversations on one Hermes process keep their delegations, answers and usage apart', async () => {
+    let n = 0;
+    const gateway = fakeGateway((method) => {
+      if (method === 'session.create') {
+        n += 1;
+        return { session_id: `s${n}`, stored_session_id: `st${n}` };
+      }
+      if (method === 'prompt.submit') return { status: 'streaming' };
+      return {};
+    });
+    const channel = channelOver(gateway);
+    const one = await HermesTuiSession.open(channel, null);
+    const two = await HermesTuiSession.open(channel, null);
+    const runOne = reader(one);
+    const runTwo = reader(two);
+    void one.send({ text: 'one' });
+    void two.send({ text: 'two' });
+    await tick();
+    const on = (sid: string, ...events: Ev[]) => {
+      for (const e of events) gateway.api.event(sid, e.type, e.payload ?? {});
+    };
+    // Interleaved: both delegate, deliveries come back in the opposite order.
+    on('s1', ...dispatch('deleg_one'), subStart('a', 'deleg_one'));
+    on('s2', ...dispatch('deleg_two'), subStart('b', 'deleg_two'));
+    on('s1', ...interim({ model: 'm', input: 100, output: 1 }));
+    on('s2', ...interim({ model: 'm', input: 200, output: 2 }));
+    on('s2', subEnd('b', 'deleg_two'));
+    on('s2', ...delivery('ANSWER TWO', { model: 'm', input: 300, output: 3 }));
+    on('s1', subEnd('a', 'deleg_one'));
+    on('s1', ...delivery('ANSWER ONE', { model: 'm', input: 150, output: 4 }));
+    const [e1, e2] = await Promise.all([runOne.ended, runTwo.ended]);
+    expect(text(e1)).toBe('ANSWER ONE');
+    expect(text(e2)).toBe('ANSWER TWO');
+    expect(e1.find((e) => e.type === 'usage' && e.modelLabel === 'm')).toMatchObject({
+      inputTokens: 150,
+    });
+    expect(e2.find((e) => e.type === 'usage' && e.modelLabel === 'm')).toMatchObject({
+      inputTokens: 300,
+    });
   });
 });
 
