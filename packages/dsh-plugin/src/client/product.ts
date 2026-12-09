@@ -15,7 +15,7 @@ export const PRODUCT_NAMES = {
 
 /** The npm package (the Plugins page keys a bundle's page by it) and the row id in its patch. */
 export const PLUGIN_PACKAGE =
-  typeof __PLUGIN_PACKAGE__ === 'string' ? __PLUGIN_PACKAGE__ : '@corehub/dsh-plugin';
+  typeof __PLUGIN_PACKAGE__ === 'string' ? __PLUGIN_PACKAGE__ : '@core-hub/dsh-plugin';
 export const PLUGIN_ROW = typeof __PLUGIN_ROW__ === 'string' ? __PLUGIN_ROW__ : 'corehub';
 
 declare const __COMMAND_NAME__: string | undefined;
