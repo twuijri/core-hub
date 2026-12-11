@@ -14,4 +14,4 @@
  * shape.
  */
 export const HERMES_FLOOR = { ref: 'v2026.9.14', version: '0.21.3' } as const;
-export const HERMES_TESTED = { ref: 'v1.0.0', version: '1.0.0' } as const;
+export const HERMES_TESTED = { ref: 'v1.0.2', version: '1.0.2' } as const;
