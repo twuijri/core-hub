@@ -77,12 +77,20 @@ describe('the screen profile', () => {
     });
     expect(patch).toContain('baseURL: "https://hub.example/api/v1/gateway/openai/v1"');
     expect(patch).toContain('apiKeyEnv: COREHUB_DSH_TOKEN');
-    expect(patch).toContain('- id: tool-executor-ptc\n  disabled: false');
+    // Harness 0.2.3-alpha.2: the executors became root registries.
+    expect(patch).toContain('- id: tool-registry-ptc\n  disabled: false');
+    expect(patch).toContain('- id: tool-registry-native\n  disabled: true');
+    expect(patch).not.toContain('tool-executor');
+    // Harness 0.3.0-rc.1: Computer Use is the `ui-cua` row, switched on, not a bundle.
+    expect(patch).toContain("name: '@deepseek-ai/dsh-cua'\n");
+    expect(patch).toContain('        enabled: true');
+    expect(patch).toContain("name: '@deepseek-ai/dsh-cua-macos'");
     expect(patch).toContain('agentPreset: false');
     expect(patch).toContain('app: "Notes"');
-    expect(JSON.parse(screenProfileManifest()).dsh.profile.bundles).toContain(
-      '@deepseek-ai/dsh-cua-bundle',
-    );
+    expect(JSON.parse(screenProfileManifest()).dsh.profile.bundles).toEqual([
+      '@deepseek-ai/dsh-base',
+      '@deepseek-ai/dsh-headless',
+    ]);
   });
 
   it('starts the harness the way this process was started', () => {

@@ -1,6 +1,7 @@
 /**
  * The small part of the harness's plugin API this plugin uses, written down from its published
- * documentation and interface declarations (DeepSeek Harness 0.2.2-rc.5, MIT): docs/architecture.md,
+ * documentation and interface declarations (DeepSeek Harness 0.2.2-rc.5, MIT; checked against
+ * 0.3.0-rc.4's declarations and upgrade guides, 2026-12-19): docs/architecture.md,
  * docs/subsystems/{commands,mcp,tools,jobs}.md, packages/jobs/tool-jobs/README.md,
  * packages/mcp/mcp-manager/README.md, the connection and directory-picker declarations,
  * packages/interaction/user-questions/README.md, the config-editor and llm-pi-ai declarations.
@@ -62,11 +63,17 @@ export interface ToolExecutionResult {
   error?: { message?: string; code?: string };
 }
 
-/** `ctx.tools` (dsh-tools). */
+/**
+ * `ctx.tools` (dsh-tools). Since 0.2.3-alpha.2 it routes to a root tool registry: `get()` and
+ * `getAll()` answer from the root the viewing scope selects (no scope: the unscoped root, the
+ * native one in dsh-base; a PTC root lists only `run_code`), and throw
+ * `TOOL_REGISTRY_UNAVAILABLE` while no root is selected. `definitions()` and `schemas()` were
+ * removed with no replacement (upgrade guide `v0.2.3-alpha.2/tool-registry-roots`).
+ */
 export interface ToolRegistry {
   register(definition: ToolDefinition): Disposer;
   get(name: string): ToolDefinition | undefined;
-  definitions(): ReadonlyArray<{
+  getAll(): ReadonlyArray<{
     name: string;
     description: string;
     parameters: Record<string, unknown>;

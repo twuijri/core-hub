@@ -8,7 +8,7 @@
  *   (`plugins.bundle.config`) and behind the row's Configure control (`plugins.row.config`).
  *
  * Slots and their props are written down from the harness's published declarations (0.2.2-rc.5,
- * dsh-client-ui-chat and dsh-client-ui-plugin-manager). React and the harness's shared UI
+ * dsh-client-ui-chat and dsh-client-ui-plugin-manager; unchanged in 0.3.0-rc.4). React and the harness's shared UI
  * library (dsh-client-ui-primitives) come from the page's shared module table, so every control
  * is the harness's own.
  */

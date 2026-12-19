@@ -29,12 +29,7 @@ import {
   SCREEN_CAPABILITY,
 } from './names.js';
 import { parsePairing } from './pairing.js';
-import {
-  ProgramHost,
-  cleanProgramProfiles,
-  type HarnessMcp,
-  type ProgramTool,
-} from './programs.js';
+import { ProgramHost, cleanProgramProfiles, serverTools, type HarnessMcp } from './programs.js';
 import {
   providerRow,
   sameProvider,
@@ -667,16 +662,14 @@ export class CoreHub {
         (this.mcpManager?.list() ?? [])
           .filter((s) => s.configured)
           .map((s) => ({ name: s.name, state: s.status?.state ?? 'unknown' })),
-      tools: (server) => {
-        const prefix = `mcp__${server}__`;
-        return (this.tools?.definitions() ?? [])
-          .filter((d) => d.name.startsWith(prefix) && d.name !== `${prefix}load_tools`)
-          .map((d): ProgramTool => ({
-            name: d.name.slice(prefix.length),
-            description: (d.description ?? '').slice(0, 2000),
-            input_schema: d.parameters ?? { type: 'object' },
-          }));
-      },
+      // The entries of the root the unscoped view selects: the manager's client registers its
+      // tools without a scope, and the profile's unscoped root is the native one (dsh-base).
+      // `getAll()` throws while no root is selected (TOOL_REGISTRY_UNAVAILABLE): no tools then.
+      tools: (server) =>
+        serverTools(
+          safe(() => this.tools?.getAll() ?? [], [] as ReturnType<ToolRegistry['getAll']>),
+          server,
+        ),
       call: async (server, tool, args, signal) => {
         const tools = this.tools;
         if (!tools) throw new Error('the harness tool registry is not available');

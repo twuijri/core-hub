@@ -5,6 +5,7 @@ import {
   ProgramRefusal,
   cleanProgramProfiles,
   programsOf,
+  serverTools,
   type HarnessMcp,
 } from '../src/programs.js';
 
@@ -135,5 +136,45 @@ describe('programs', () => {
       isError: false,
     });
     expect(() => slow.status('nope')).toThrow(ProgramRefusal);
+  });
+});
+
+describe('serverTools', () => {
+  // What `ctx.tools.getAll()` lists in harness 0.3.0-rc.4: every root entry, the MCP manager's
+  // tools among them under `mcp__<server>__<tool>`.
+  const entries = [
+    { name: 'read', description: 'Read a file', parameters: { type: 'object' } },
+    {
+      name: 'mcp__resolve__render',
+      description: 'Render the timeline',
+      parameters: { type: 'object', properties: { preset: { type: 'string' } } },
+    },
+    { name: 'mcp__resolve__load_tools', description: 'Load tools', parameters: {} },
+    { name: 'mcp__resolve__render', description: 'Shadowed copy', parameters: {} },
+    { name: 'mcp__resolve2__export', description: 'Another server', parameters: {} },
+    { name: 'mcp__resolve__', description: 'No tool name', parameters: {} },
+    { name: 'mcp__resolve__bare' } as { name: string },
+  ];
+
+  it("lists one server's tools by their own names, without its loader", () => {
+    expect(serverTools(entries, 'resolve')).toEqual([
+      {
+        name: 'render',
+        description: 'Render the timeline',
+        input_schema: { type: 'object', properties: { preset: { type: 'string' } } },
+      },
+      { name: 'bare', description: '', input_schema: { type: 'object' } },
+    ]);
+    expect(serverTools(entries, 'resolve2').map((t) => t.name)).toEqual(['export']);
+    expect(serverTools(entries, 'github')).toEqual([]);
+    expect(serverTools([], 'resolve')).toEqual([]);
+  });
+
+  it('caps a long description', () => {
+    const [tool] = serverTools(
+      [{ name: 'mcp__s__t', description: 'x'.repeat(5000), parameters: {} }],
+      's',
+    );
+    expect(tool!.description).toHaveLength(2000);
   });
 });

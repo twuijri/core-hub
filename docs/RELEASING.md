@@ -367,37 +367,41 @@ version is out (the harness updates only plugins installed from the registry, ne
 carries the release's version, like every package here. The npm account is `twuijri`, the
 organisation `core-hub` (`corehub` was taken).
 
-**Staged, never published straight away.** `dsh-plugin-npm.yml` (*DeepSeek Harness plugin to
-npm*) builds the tarball (`pack:harness`: no development dependencies or scripts in its
-`package.json`) and runs `npm stage publish <tgz> --access public` (npm 11.15.0 or later). A staged
-version is not public: **the owner approves it** on npmjs.com → `@core-hub/dsh-plugin` → *Staged
-Packages* → *Approve* (2FA), or rejects it. Until then the harness does not see it. A version that
-is already on npm is skipped; one already staged cannot be staged again (approve or reject it first).
+**Automatic after the first version (owner, 2026-12-19).** `dsh-plugin-npm.yml` (*DeepSeek
+Harness plugin to npm*) builds the tarball (`pack:harness`: no development dependencies or scripts
+in its `package.json`) and puts it on npm in one of two ways:
+
+- **The first version only — staged.** While the `NPM_STAGE_TOKEN` secret exists (the package is
+  not on npm yet), it runs `npm stage publish <tgz> --access public` with that token: a granular
+  token for the `@core-hub` scope that may only stage (it cannot publish or approve); the current
+  one was made 2026-12-19 and expires 2026-12-26. A staged version is not public: **the owner
+  approves it** on npmjs.com → `@core-hub/dsh-plugin` → *Staged Packages* → *Approve* (2FA), or
+  rejects it. One already staged cannot be staged again (approve or reject it first).
+- **Every later release — published.** Without the secret it runs
+  `npm publish <tgz> --access public --provenance` through **trusted publishing**: GitHub's OIDC
+  token (`id-token: write`) exchanged by npm for a short-lived one, no secret, no approval. The
+  version is public at once and the harness offers it as an update.
+
+The workflow makes sure npm is 11.15.0 or later (`npm stage publish` needs 11.15.0, trusted
+publishing with `npm publish` 11.5.1). A version that is already on npm is skipped.
 
 It runs:
 
 - on a `v*` tag on `main`, beside `publish-release.yml` (the tag must say the root version);
 - by hand: Actions → *DeepSeek Harness plugin to npm* → *Run workflow* with **`main`** selected —
-  it stages `main`'s current version (how 1.1.11, the first, went up). Any other branch is refused.
+  it puts `main`'s current version up (how 1.1.11, the first, goes up). Any other branch is
+  refused.
 
-**How it signs in.** With the `NPM_STAGE_TOKEN` secret while it exists: a granular token for the
-`@core-hub` scope that may only stage (it cannot publish or approve), made 2026-12-09 for seven
-days. Without the secret, through **trusted publishing**: GitHub's OIDC token (`id-token: write`)
-exchanged by npm for a short-lived one, with provenance added by npm. The switch, once the first
-version is approved:
+**The switch to automatic, once the first version is approved:**
 
 1. npmjs.com → `@core-hub/dsh-plugin` → *Settings* → *Trusted Publisher* → GitHub Actions:
    organisation/user `twuijri`, repository `core-hub`, workflow `dsh-plugin-npm.yml` (the file
-   name only), no environment. Staged publishing is always allowed for a trusted publisher; leave
-   direct publishing off.
-2. Delete the `NPM_STAGE_TOKEN` secret (and the token on npmjs.com).
-3. The next run says "signing in through trusted publishing (OIDC)". Trusted publishing checks the
+   name only), no environment.
+2. Delete the `NPM_STAGE_TOKEN` secret and the token on npmjs.com.
+3. The next run says "publishing through trusted publishing (OIDC)". Trusted publishing checks the
    workflow that started the run, which is why this is its own workflow and not a job of
    `publish-release.yml`. A new trusted publisher must publish once within two days of being set
    up, or it lapses; set it up close to a release or run the workflow by hand.
-
-If npm refuses to stage with provenance, set `NPM_CONFIG_PROVENANCE=false` on the step and say so
-in a change record.
 
 **The supported harness.** `engines.dsh` in `packages/dsh-plugin/package.json` names the harness
 versions the plugin was tried with; the harness refuses any other. Widen it only with a change

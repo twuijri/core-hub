@@ -1,7 +1,10 @@
 /**
  * The part of the harness's shared UI library the browser half uses, written down from the
- * published declarations of `@deepseek-ai/dsh-client-ui-primitives` 0.2.2-rc.5 (MIT; its README's
- * component catalog names it "the only place a control can be shared"). The page supplies the
+ * published declarations of `@deepseek-ai/dsh-client-ui-primitives` 0.2.2-rc.5 and checked
+ * against 0.3.0-rc.4's (MIT; its README's component catalog names it "the only place a control
+ * can be shared"). Since 0.2.3-alpha.2 the package is a dynamic plugin; `require('<package>')`
+ * in the page still returns its `/client` exports (upgrade guide
+ * `client-packages-dynamic-plugins`), and the page runs React 19. The page supplies the
  * module from its shared module table: the plugin bundles none of it, so its controls are the
  * harness's own, in both themes.
  */
