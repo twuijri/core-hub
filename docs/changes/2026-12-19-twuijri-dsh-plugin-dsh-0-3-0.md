@@ -10,6 +10,7 @@
 - **`engines.dsh` = `0.3.0-rc.4` بالضبط.** الهارنس يقرأ `engines.dsh` كمدى SemVer (مرجع مهارته `dsh-doc/references/dsh-version.md`): يقترح مدى أدناه النسخة الشغالة، مثل `^0.3.0-rc.4` اللي يقبل 0.3.0-rc.5 و0.3.0 وحتى 0.3.9 لكن مو 0.4.0. ما وسّعنا: الطلب كان التثبيت الدقيق، وتجربة 0.2.2-rc.5 ← 0.2.3 أثبتت إن نسخة rc/alpha وحدة تقدر تشيل API نستخدمه. **قرار للمالك:** هل نوسّع إلى `^0.3.0-rc.4` عشان التحديث التلقائي للهارنس ما يقفل الإضافة كل مرة؟ (الثمن: نسخة تكسر شيء تتحمّل بدون فحص.)
 - **رقم الإصدار باقٍ 1.1.11:** ما نُشر على npm قبل، وما في شيء يجبر رقم جديد. **تنبيه:** 1.1.11 صار معناه «للهارنس 0.3.0-rc.4»؛ ملف `core-hub-dsh-plugin-1.1.11.tgz` القديم (لـ 0.2.2-rc.5) اللي بُني محليًا ما يطابق هذا.
 - **لا تغيير في الهب ولا العقد ولا بيانات الربط:** معرّف الصف `corehub`، و`link.json` ومجلد البيانات، وشكل تقرير الجهاز (`devices.update`) وأجوبة الطلبات، كلها كما هي.
+- **قرار المالك (2026-12-19): نشر npm تلقائي بالكامل بعد أول نسخة.** النسخة الأولى (1.1.11) فقط تُرحَّل بسر `NPM_STAGE_TOKEN` (توكن جديد للترحيل فقط حُفظ اليوم وينتهي 2026-12-26) ويعتمدها المالك يدويًا مرة وحدة. بعد اعتمادها يضبط المالك Trusted Publisher في npmjs.com (المالك `twuijri`، المستودع `core-hub`، سير العمل `dsh-plugin-npm.yml`، بدون environment)، ثم يُحذف سر `NPM_STAGE_TOKEN` وتوكن npm، وكل إصدار بعدها ينشر نفسه تلقائيًا (`npm publish --provenance` عبر OIDC) بدون أي اعتماد يدوي.
 - لا دمج ولا وسم ولا نشر npm ولا تشغيل سير عمل النشر من المساعد.
 
 ## العقد (ما تغيّر في packages/contracts، أو «لا شيء»)
@@ -28,6 +29,10 @@
   - `computerUseInstalled()` يدور على `@deepseek-ai/dsh-cua-macos` بدل الحزمة الملغاة.
 - `packages/dsh-plugin/package.json`: `engines.dsh` = `0.3.0-rc.4`.
 - `packages/dsh-plugin/README.md`: «Supported harness versions» (0.3.0-rc.4، Node 24.22.3+، الانتقال من 0.2.2-rc.5)، وصف المهام بالجذر PTC، والحدود: وضع **Chat** المدمج يعطي وكيله بحث الويب والجلب فقط (`v0.3.0-rc.2/chat-tools`)، فـ`corehub_ask_agent` يطلع في الوضع العادي مو في Chat.
+- `.github/workflows/dsh-plugin-npm.yml` (نطاق إضافي بقرار المالك): لو السر `NPM_STAGE_TOKEN` موجود → نفس سلوك اليوم (`npm stage publish <tgz> --access public` بالتوكن، للنسخة الأولى فقط)؛ لو مو موجود → `npm publish <tgz> --access public --provenance` مباشرة عبر النشر الموثوق (OIDC، `id-token: write`)، بدون ترحيل ولا اعتماد. حارس «النسخة موجودة على npm → تخطَّ» باقٍ، والمشغّلات (وسم `v*` على `main`، أو تشغيل يدوي على `main` فقط) كما هي. الوظيفة صار اسمها `publish` («Put the plugin on npm») بدل `stage`؛ ما هي فحص مطلوب في طلبات الدمج (سير العمل ما يشتغل على PR).
+  - **نسخة npm:** الخطوة تضمن npm ‏11.15.0 أو أحدث (تثبّت `npm@11` لو أقدم)، و`npm stage publish` يحتاج 11.15.0 والنشر الموثوق بـ`npm publish` يحتاج 11.5.1، فالحد الأدنى يغطي الاثنين. Node من `.nvmrc` (`24`)؛ محليًا Node 24.24.0 يجي معه npm ‏11.21.3.
+- `docs/RELEASING.md` (قسم «The DeepSeek Harness plugin on npm»): الوضعان، وخطوات التحويل للتلقائي.
+- `packages/dsh-plugin/README.md` (فقرة Updates): كل إصدار بعد الأول ينزل npm تلقائيًا.
 - تعليقات فقط: `src/names.ts`، `src/client/harness-ui.d.ts`، `src/client/index.ts`.
 - الاختبارات: `tests/programs.test.ts` (اختباران لـ`serverTools`)، `tests/screen.test.ts` (الصفوف الجديدة وحزم البروفايل).
 
@@ -58,6 +63,22 @@ $ pnpm --filter @core-hub/dsh-plugin pack:harness
 dsh-plugin pack: core-hub-dsh-plugin-1.1.11.tgz (9 files, 461837 bytes)
   shasum 28ce4d6167f8b6f261c08119f88ddcc450344eb1
 ```
+
+**سير عمل npm** (ما تشغّل؛ يشتغل على `main` أو وسم فقط وتشغيله قرار المالك):
+```
+$ ~/.cache/actionlint-1.7.12/actionlint .github/workflows/dsh-plugin-npm.yml .github/workflows/publish-release.yml
+actionlint exit=0
+$ python3 -c "import yaml; …"
+yaml ok, jobs: ['publish'] perms: {'contents': 'read', 'id-token': 'write'}
+$ npx prettier --check docs/RELEASING.md .github/workflows/dsh-plugin-npm.yml
+All matched files use Prettier code style!
+$ npm -v                                   # Node 24.24.0
+11.21.3
+$ NPM_CONFIG_USERCONFIG=/dev/null npm publish core-hub-dsh-plugin-1.1.11.tgz --access public --dry-run
+npm notice Publishing to https://registry.npmjs.org/ with tag latest and public access (dry-run)
++ @core-hub/dsh-plugin@1.1.11
+```
+مسار OIDC الحقيقي (`--provenance` وتبادل التوكن) ما ينجرّب إلا على GitHub بعد ضبط Trusted Publisher.
 
 **تجربة حقيقية مع الهارنس 0.3.0-rc.4:** `npm install @deepseek-ai/dsh@0.3.0-rc.4` في `~/.cache/dsh-dev/install-rc4`، و`DSH_HOME` معزول `~/.cache/dsh-dev/home-rc4` (لا `~/.dsh`)، وهب بديل محلي بشكل العقد على `127.0.0.1:47911` (HTTP + Socket.IO على `/rt/devices`، موديل مبرمج على البوابة)، وخادم MCP صغير بأداة `shout` عبر stdio. السكربتات في مجلد مؤقت خارج المستودع (انحذفت).
 
@@ -116,9 +137,11 @@ dsh: installation rejected: Plugin @core-hub/dsh-plugin@1.1.11 is incompatible w
 - **أي تحديث تلقائي جاي للهارنس (0.3.0-rc.5 أو 0.3.0) يقفل الإضافة من جديد** لأن `engines.dsh` دقيق. هذا قرار المالك فوق.
 - **مهام الشاشة على ماك ما تجربت:** الصفوف منقولة من `dsh-web-app/cua.patch.yml` وترحيل الهارنس نفسه، لكن تشغيل `cua` داخل `run_code` بجذر PTC وموافقات التطبيقات تحتاج تجربة على جهاز المالك.
 - **ملاحظة قديمة مو من هذا التغيير:** طلب `apps` معلّق يوصل لحظة تشغيل الهارنس، قبل ما يتصل خادم MCP، يرجع `"echo" has no tool "shout" now` (شفناها مرة في الاختبار، والتقرير الثاني بعد ثانية فيه الأداة). نفس السلوك كان مع `definitions()`.
+- **النشر التلقائي:** بعد التحويل أي وسم `v*` على `main` ينشر نسخة عامة فورًا بدون مراجعة؛ ونسخة npm المنشورة ما تنحذف بعد ٧٢ ساعة (`npm deprecate` فقط). لو بقي السر بعد الاعتماد، الإصدار التالي يترحّل وينتظر اعتمادًا يدويًا (مو فشل).
 - **الرجوع:** إرجاع الالتزام. الإضافة القديمة تبقى تشتغل على 0.2.2-rc.5 فقط.
 
 ## التسليم والخطوة التالية
 - طلب دمج إلى `main` بالإنجليزية. لا دمج ولا وسم ولا نشر npm من المساعد.
-- **المالك:** يقرر تثبيت `0.3.0-rc.4` بالضبط أو `^0.3.0-rc.4`؛ بعد الدمج يجرّب على جهازه مهمة شاشة وطلب `apps`، ثم (لو قرر) يشغّل نشر npm لـ1.1.11.
+- **المالك:** يقرر تثبيت `0.3.0-rc.4` بالضبط أو `^0.3.0-rc.4`؛ بعد الدمج يجرّب على جهازه مهمة شاشة وطلب `apps`.
+- **أول نشر (قبل 2026-12-26 لأن التوكن ينتهي):** Actions → «DeepSeek Harness plugin to npm» → Run workflow على `main` (يرحّل 1.1.11 بالتوكن) → npmjs.com → Staged Packages → Approve (2FA) → Trusted Publisher (`twuijri` / `core-hub` / `dsh-plugin-npm.yml`، بدون environment) → حذف السر `NPM_STAGE_TOKEN` والتوكن. بعدها كل وسم `v*` على `main` ينشر بنفسه. (Trusted Publisher جديد لازم ينشر مرة خلال يومين وإلا يسقط.)
 - مجلدا `~/.cache/dsh-dev/install-rc4` و`~/.cache/dsh-dev/home-rc4` باقيين للتجربة القادمة (ملف الإضافة المثبت فيهما كان في مجلد مؤقت وانحذف، فبروفايلاتهما تحتاج `add` من جديد).

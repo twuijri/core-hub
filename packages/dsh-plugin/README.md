@@ -56,6 +56,8 @@ The plugin is on npm as **`@core-hub/dsh-plugin`** (one version with every Core 
 
 **Updates.** Installed by name, the plugin updates like the harness's other plugins: when a
 newer version is on npm, its Plugins page offers **Update** (the harness checks the registry).
+After the first version, each Core Hub release puts the plugin on npm by itself (trusted
+publishing, with provenance; no manual approval).
 The harness installs only a version whose `engines.dsh` names the harness you run (below), so
 after a harness update the plugin may wait for a Core Hub release that supports it.
 
