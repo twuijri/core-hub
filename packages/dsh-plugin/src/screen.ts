@@ -6,8 +6,8 @@
  *
  * How the session runs — the closest documented route the harness offers a plugin: its one-shot
  * runner (`dsh-headless`, `dsh --profile <p> --json "<task>"`) in a profile the plugin composes
- * for this (`corehub-screen`): dsh-base + dsh-headless + the Computer Use bundle, the PTC tool
- * executor (the `ptc.yml` overlay), the hub as its only model provider, and a consent answerer
+ * for this (`corehub-screen`): dsh-base + dsh-headless + the Computer Use rows, the PTC root tool
+ * registry, the hub as its only model provider, and a consent answerer
  * (`screen-consent.ts`) that grants Computer Use's per-application questions for this run only,
  * limited to the requested app — because the person already allowed the task. The child's
  * newline-delimited JSON events give progress; its `final` event the outcome. The screenshot is
@@ -167,22 +167,41 @@ export function screenPatch(options: {
     '  config:',
     `    provider: ${PROVIDER_ID}`,
     `    model: ${q(options.model)}`,
-    '- id: tool-executor-native',
+    // The PTC root registry (harness 0.2.3-alpha.2 renamed the executors to root registries).
+    '- id: tool-registry-native',
     '  disabled: true',
-    '- id: tool-executor-ptc',
+    '- id: tool-registry-ptc',
     '  disabled: false',
     '- id: tool-fs',
     '  config:',
     '    applyPatch: false',
-    // Headless composes no preset registry: expose the raw `cua` binding inside run_code.
-    '- id: cua-macos',
-    "  disabled: !!js process.platform !== 'darwin'",
-    '  config:',
-    '    agentPreset: false',
-    '    screenshotTarget:',
-    '      longEdge: 2048',
-    '      maxBytes: 2097152',
+    // Computer Use is a built-in setting since harness 0.3.0-rc.1 (its bundle is retired): a
+    // profile without the Web composition inserts the rows of `dsh-web-app/cua.patch.yml` and
+    // switches `ui-cua` on, as the harness's own migration does. The task needs no previews or
+    // pointer animations; the raw `cua` binding is registered for every Agent
+    // (`agentPreset: false`) and reached inside `run_code`.
     '- insert:',
+    '    - id: ui-cua',
+    "      name: '@deepseek-ai/dsh-cua'",
+    "      disabled: !!js process.platform !== 'darwin'",
+    '      config:',
+    '        enabled: true',
+    '    - id: cua-runtime',
+    "      name: '@deepseek-ai/dsh-cua/runtime-group'",
+    '      group: true',
+    '      config:',
+    '        - id: cua-provider-registry',
+    "          name: '@deepseek-ai/dsh-computer-use'",
+    '          inject: [cuaEnabled]',
+    '        - id: cua-macos',
+    "          name: '@deepseek-ai/dsh-cua-macos'",
+    '          inject: [cuaEnabled]',
+    "          disabled: !!js process.platform !== 'darwin'",
+    '          config:',
+    '            agentPreset: false',
+    '            screenshotTarget:',
+    '              longEdge: 2048',
+    '              maxBytes: 2097152',
     '    - id: corehub-screen-consent',
     `      name: ${q(options.consentPlugin)}`,
     '      config:',
@@ -191,11 +210,8 @@ export function screenPatch(options: {
   ].join('\n');
 }
 
-export const SCREEN_BUNDLES = [
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-cua-bundle',
-];
+/** The screen profile's bundles; Computer Use comes from its own rows (see `screenPatch`). */
+export const SCREEN_BUNDLES = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-headless'];
 
 export function screenProfileManifest(): string {
   return `${JSON.stringify(
@@ -239,10 +255,13 @@ export function dshCommand(
   return { file: process.platform === 'win32' ? 'dsh.cmd' : 'dsh', args: [], env: {} };
 }
 
-/** Whether the harness installation ships Computer Use (the bundle the screen profile lists). */
+/**
+ * Whether the harness installation ships Computer Use: the macOS provider the screen profile's
+ * rows name (an optional, macOS-only package of the harness since 0.3.0-rc.1).
+ */
 export function computerUseInstalled(): boolean {
   try {
-    createRequire(import.meta.url).resolve('@deepseek-ai/dsh-cua-bundle/package.json');
+    createRequire(import.meta.url).resolve('@deepseek-ai/dsh-cua-macos/package.json');
     return true;
   } catch {
     return false;

@@ -20,14 +20,19 @@ It lives beside the Core Hub desktop app; it does not replace it (ADR 0033 §7).
 
 ## Supported harness versions
 
-`engines.dsh` is pinned to the release candidates the plugin was tested with: **0.2.2-rc.5**.
+`engines.dsh` is pinned to the release candidate the plugin was tested with: **0.3.0-rc.4**.
 The harness refuses to install the plugin into any other version. A newer harness is tried and
 the range widened by a change record (`docs/changes/`), never by hope.
 
-**0.2.3-alpha.4 is not supported yet** (tried 2026-12-09): the plugin loads there and its page
-answers, but the harness removed `ctx.tools.definitions()` (tool executors became tool registries
-in 0.2.3-alpha.2), which the plugin uses to list an MCP server's tools for the hub (`apps`). It
-needs porting to `ctx.tools.getAll()` before the range grows.
+Since 0.2.3-alpha.2 the harness itself needs Node.js 24.22.3 or newer in the 24.x line (or
+26.13.1+).
+
+**Moving from 0.2.2-rc.5.** The plugin now uses `ctx.tools.getAll()` to list an MCP server's
+tools for the hub (`apps`; the harness removed `definitions()` in 0.2.3-alpha.2), and the
+screen-task profile uses the root tool registries (0.2.3-alpha.2) and the built-in Computer Use
+rows (0.3.0-rc.1, which retired the Computer Use bundle). A harness still on 0.2.2-rc.5 refuses
+this version; update the harness first. The format of the link and the settings is unchanged, and
+the row is still `corehub`.
 
 ## Install
 
@@ -186,7 +191,7 @@ without a restart). In `cordis.patch.yml` of the profile:
 - **Screen tasks** (`screen_task`, macOS only): the hub's agent hands over a task in words. You are
   asked every time (Allow / Deny). The plugin then runs a separate one-shot harness session
   (`dsh --profile corehub-screen --json …`, the headless runner) with Computer Use and the PTC
-  executor on a hub model, limited to the app the task names, and answers with a short outcome and
+  root tool registry on a hub model, limited to the app the task names, and answers with a short outcome and
   one screenshot of the screen. The screen is never streamed to the hub and the hub never sends
   clicks.
 
@@ -203,11 +208,16 @@ Hub page.
 
 ## Limits (developer preview)
 
-- Tested on Linux against harness 0.2.2-rc.5 with a stand-in hub: install, `/corehub link`,
-  `status`, `models`, the provider through the gateway path with the per-request bearer,
-  `corehub_ask_agent` and `/hermes` round trips, the device link answering `files` and `apps`, and
-  the screen profile's headless session. **Not yet tried:** a real Core Hub with the entrance on,
-  the macOS Computer Use run itself, the desktop app's profile, the Windows dialog.
+- Tested on Linux against harness 0.3.0-rc.4 (and before that 0.2.2-rc.5) with a stand-in hub:
+  install, linking from the Core Hub page, `/corehub status`, the provider in the model picker
+  and a turn through the gateway path with the per-request bearer, `corehub_ask_agent` and
+  `/hermes` round trips, the device report listing an MCP server's tools and an `apps` call run
+  through the harness's MCP manager, and the screen profile's headless session. **Not yet
+  tried:** a real Core Hub with the entrance on, the macOS Computer Use run itself, the desktop
+  app's profile, the Windows dialog.
+- The harness's built-in **Chat** mode offers its agent only web search and fetch (0.3.0-rc.2),
+  so `corehub_ask_agent` is offered in Standard mode, not in Chat. `/hermes` is a slash command,
+  not a tool (tried in Standard mode).
 - The harness routes its own question prompt only to a chat's agent; the hub's requests belong to
   none, so the consent prompt is the OS dialog in practice.
 - A hub whose contract has no `DeviceProgram.source` value for the harness refuses the programs in

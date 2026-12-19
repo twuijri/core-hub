@@ -75,6 +75,33 @@ export class ProgramRefusal extends Error {
   }
 }
 
+/**
+ * One MCP server's tools, from the entries the harness's tool registry lists (`ctx.tools.getAll()`;
+ * harness 0.2.3-alpha.2 removed `definitions()`): the manager's client registers each tool as
+ * `mcp__<server>__<tool>`. Its on-demand loader (`load_tools`) is not a tool of the server. A
+ * name is listed once (the first entry wins).
+ */
+export function serverTools(
+  entries: Iterable<{ name: string; description?: string; parameters?: Record<string, unknown> }>,
+  server: string,
+): ProgramTool[] {
+  const prefix = `mcp__${server}__`;
+  const seen = new Set<string>();
+  const out: ProgramTool[] = [];
+  for (const entry of entries) {
+    if (!entry || typeof entry.name !== 'string' || !entry.name.startsWith(prefix)) continue;
+    const name = entry.name.slice(prefix.length);
+    if (name === '' || name === 'load_tools' || seen.has(name)) continue;
+    seen.add(name);
+    out.push({
+      name,
+      description: (entry.description ?? '').slice(0, 2000),
+      input_schema: entry.parameters ?? { type: 'object' },
+    });
+  }
+  return out;
+}
+
 /** A program id from a server name: lower-case letters, digits, `-` and `_`. */
 export function programId(server: string): string {
   const cleaned = server

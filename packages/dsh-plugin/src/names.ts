@@ -42,7 +42,7 @@ export const TOKEN_PLACEHOLDER = `Bearer ${PRODUCT.id}-dsh-plugin`;
  */
 export const TOKEN_ENV = `${derived.envPrefix}DSH_TOKEN`;
 
-/** The harness rows the plugin reads or edits (dsh-base, 0.2.2-rc.5). */
+/** The harness rows the plugin reads or edits (dsh-base, 0.2.2-rc.5; the same in 0.3.0-rc.4). */
 export const HARNESS_ROWS = {
   llm: 'llm-pi-ai',
   defaultModel: 'agent-default-model',
