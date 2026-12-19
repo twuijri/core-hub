@@ -1,602 +1,622 @@
 # Graph Report - corehub
 
 ## Corpus Check
-- 2687 files · ~3,560,230 words
+- 2843 files · ~3,780,863 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 198 file(s) not represented in the graph (top: .xml 155, (none) 20, .css 7)
+- Unclassified: 201 file(s) not represented in the graph (top: .xml 157, (none) 21, .css 7)
 
 ## Summary
-- 32672 nodes · 87626 edges · 904 communities (818 shown, 86 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 7046 edges (avg confidence: 0.88)
+- 34560 nodes · 91947 edges · 961 communities (858 shown, 103 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 7232 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- ref_vitest
-- modules/index.ts
-- .listOf
-- HubError
 - react-router
-- test
-- ../src/chat/ChatScreen.js
-- tasks/index.ts
-- agents/service.ts
-- web/src/types.ts
-- src/agents/skills.ts
-- authed
-- react
-- agents/adapters/types.ts
-- ../schedules/workflows/WorkflowEditor.js
-- String
-- server.ts
-- CoreHubTheme
-- auth/routes.ts
-- describeError
-- ref_playwright_test
-- CoreHubClient
-- NoticeView
-- ref_i18n_context_js
 - helpers.ts
-- knowledge/index.ts
-- .l10n
 - HubError
-- ModelsService
-- web/src/i18n/index.ts
-- String
-- HubFailure
-- AppModel
+- .listOf
+- test
+- describeError
+- ref_vitest
+- HubError
+- authed
+- web/src/types.ts
+- agents/adapters/types.ts
+- NoticeView
+- ../schedules/workflows/WorkflowEditor.js
 - AppGraph
-- ChatInsightModel
-- FilePreviewPanel.tsx
-- audit/index.ts
-- Equatable
-- models/adapters/index.ts
-- EngineScope
-- MainContent
-- ModelsScreen.tsx
-- ChatInsightUi.kt
 - models/service.ts
-- drainJobs
-- ChatControlsUi.kt
-- this-computer.ts
-- ../src/sessions/SessionList.js
-- ScheduleEditorBody
-- channel-conversations.ts
-- hub-tools/service.ts
-- ref_corehub_contracts
-- devices/index.ts
-- ../src/tasks/TasksScreen.js
-- View
-- RoomsScreen.tsx
-- Contract decisions
-- DestinationID
-- sessions
+- Equatable
+- src/agents/skills.ts
+- hub/queries.ts
+- ShellViewModel
+- manifest.ts
+- .l10n
+- react
+- hermes-runtime.ts
+- String
+- AppModel
+- ref_playwright_test
+- gateway.ts
 - notFound
-- Lucide
-- engine.ts
+- View
+- ModelsService
+- Text
+- hermes-tui.ts
+- knowledge/index.ts
+- audit/index.ts
+- e2e/hub.ts
+- CoreHubClient
+- ../src/sessions/SessionList.js
+- gemini-desktop/index.ts
+- devices/index.ts
+- server.ts
+- HubFailure
+- models/adapters/index.ts
+- local-runtime/service.ts
+- fastify
+- web/src/i18n/index.ts
+- ../src/tasks/TasksScreen.js
+- channel-conversations.ts
+- ref_node_crypto
+- TaskDetail.kt
 - HubFiles.kt
-- RoomModel
-- FilesPage
-- ScheduleDetailView
-- notify/index.ts
-- rooms/service.ts
-- profile-transfer.ts
-- terminal/index.ts
-- agents/index.ts
-- propagation.ts
-- inList
-- agentsModule
-- hubCall
-- AgentChannelsLinkPage
-- .dismiss
-- updates/index.ts
-- contextOf
-- ChatViewModel.kt
+- EngineScope
+- ref_i18n_context_js
+- sessions/service.ts
+- ref_corehub_contracts
+- engine.ts
+- Contract decisions
+- MainContent
+- subscriptions.ts
+- Lucide
+- newUlid
+- FilePreviewPanel.tsx
 - shared/relay.ts
 - Identifiable
-- modules/agents/skills.ts
-- TaskDetailView
-- .body
-- channel-platforms.ts
-- README.md
-- icons.tsx
-- trigger-desk.ts
-- AgentsTwoOps
-- unit/updates.test.ts
-- report.ts
-- workflow-engine.ts
-- FilesRules
-- L10n
-- sessions/trajectory.ts
-- newUlid
-- rememberDictation
-- DesktopController
-- ModelLogic
-- RoomManageTest
-- models/schema.ts
-- FormField
-- gateway.ts
-- sessions/service.ts
-- RoomsTest
-- app.js
-- PeerCard
-- shared/config.ts
-- McpEditorSheet
-- ModuleDb
-- ProfileGateways
-- cli/src/main.ts
-- sessions/schema.ts
-- AsyncContent
-- RoomsTests
-- .direct
-- mcp-oauth.ts
-- schedules/service.ts
-- run-changes.ts
-- hub-gateway.test.ts
-- Composer
-- XCTestCase
-- RoomViewModel
-- audit/live.ts
-- schedules/index.ts
-- mcp.ts
-- .call
+- ChatInsightModel
+- lib/errors.ts
 - runner.ts
-- welcome.ts
-- controller.ts
-- image-edit/scripts/image_api.py
-- AgentsService
-- NavigationParityTest
+- RoomModel
+- agents/index.ts
+- DestinationID
+- StatusPill
+- .body
+- installer.ts
+- SessionListModel
+- owner-access.test.ts
+- Color
+- requireSqlite
+- core.ts
+- .direct
+- hubCall
+- L10n
+- LiveTools.swift
+- trigger-desk.ts
+- workflow-engine.ts
+- ChipButtonStyle
+- ChatControls
+- BackgroundTasks.tsx
 - String
-- FilesTool.tsx
-- AgentSettingsEditPage
+- presets.ts
+- HermesDashboard
+- agents/channels.ts
+- ModuleDb
+- ModelsScreen.tsx
+- AgentsService
+- modules/agents/skills.ts
+- dsh-plugin/src/index.ts
+- cli/src/main.ts
+- src/hub.ts
+- RoomsTest
+- RoomsScreen.tsx
+- SchedulesService
 - What works today
+- Composer.tsx
+- Hub.kt
+- adapters/hermes-helper.ts
+- FilesRules
+- RoomsTests
+- inList
+- workflowEngineFor
+- catalog/index.ts
+- DesktopController
+- modules/devices/peers.ts
+- controller.ts
+- release-assets.test.ts
+- .image
+- mcp-oauth.ts
+- propagation.ts
+- tasks/index.ts
+- icons.tsx
+- FormField
+- agents/service.ts
+- ref_yaml
+- RoomManageTest
+- main/programs.ts
+- hermes-webhooks.ts
+- README.md
+- DictationUi
+- tasksModule
+- Composer
+- ProfileRules
+- workspace-files.ts
+- AgentCardActions
+- RoomViewModel
+- TaskDetailView
+- page.ts
+- sessions
+- this-computer.ts
+- .call
+- channel-platforms.ts
+- mcp.ts
+- TasksTwoTest
+- TaskRules
+- ProviderDetailView
+- agents/memory.ts
+- report.ts
+- schedules/service.ts
+- image-generate/scripts/image_api.py
+- .code
+- commands/chat.ts
+- ChatViewModel
+- main/helper.ts
+- ProfileGateways
+- profile-transfer.test.ts
+- Combobox.tsx
+- AgentSettingsEditPage
+- ModelLogic
+- shared/config.ts
 - schedule-runs.ts
 - sign-in.ts
-- chat.ts
-- WorkflowFlowRules
-- SchedulesService
-- sessions/files.ts
-- ChatViewModel
-- image-generate/scripts/image_api.py
-- block.ts
-- lucide-web.mjs
-- workspace-files.ts
-- subscriptions.ts
-- device-cards.test.tsx
-- routes.tsx
-- Main table
-- LiveTools.swift
-- RoomState
-- NewChatScreen
-- agents/memory.ts
-- lib/errors.ts
-- ChannelSendRules
-- QRCameraController
-- ChannelConversationModel
-- src/errors.ts
-- .system
-- PushCenter
-- .owner
-- .image
-- compat.test.ts
-- hermes-webhooks.ts
-- WorkflowEngine
-- TrajectoryView.tsx
-- سياسة الخصوصية لكور هب
-- main
-- AttachmentTray
-- .code
-- WebhooksTab.tsx
-- SlashCommands
-- .route
-- BoardRules
-- SelfSufficientTest
 - shared/programs.ts
+- screen.ts
+- image-edit/scripts/image_api.py
+- ChannelSendRules
+- RealtimeClient
 - The kit (owner decision, 2026-09-22)
-- src/languages.ts
-- hermes-settings.ts
-- WorkflowDraft
-- الملفات والتأثير
-- skill-library.ts
-- ThisComputerService
-- webhook
-- SessionsRealtime
-- OfficePreview.tsx
-- WorkflowEditRules
-- demo-fixtures.mjs
-- lib.mjs
-- PushService
-- owner-access.ts
-- Dictation
-- PeopleNativePage
-- TerminalScreenBuffer
-- rtl_md.py
-- LiveToolsTest
-- DictationLanguage
-- SessionEvent
-- push.test.ts
-- Segmented.tsx
+- run-changes.ts
+- senders.ts
+- main/hermes.ts
+- XCTestCase
+- QRCameraController
+- .row
 - hermes-cron.ts
+- schedules/index.ts
+- KnowledgeReportsTest
+- TrajectoryView.tsx
+- AgentsTwoOps
+- ChannelSendTest
+- RoomState
+- CoreHub
+- model-gateway.real.test.ts
+- hermes-mirror.ts
+- KeyboardDismissTest.kt
+- سياسة الخصوصية لكور هب
+- MainActivity.kt
+- BackgroundRow
+- LiveTools.kt
+- WebhooksTab.tsx
+- ask-runs.ts
+- ChatReducerTest
+- WorkflowEngine
+- FakeUploads
+- sessions/routes.ts
+- src/errors.ts
+- welcome.ts
+- .data
+- src/languages.ts
+- .locations
+- TasksScreen.kt
+- Hashable
+- .error
+- hermes-settings.ts
+- .system
+- .respondApproval
+- expr.ts
+- .route
+- profile-archive.ts
+- Dictation
+- TerminalScreenBuffer
+- config-files.ts
+- skill-library.ts
+- .api
+- SessionEvent
+- sys
+- main
 - contracts/package.json
-- sidebar-rail.test.tsx
+- AgentPagesTest
 - OwnSettingsTest
 - channel-validate.ts
-- gateway-config.ts
-- ChannelSendTest
-- LocationRequests
-- String
-- DictationLanguage
+- tasks/service.ts
+- modules/sessions/categories.ts
+- lib.mjs
+- sessions/realtime.ts
+- McpRules
 - WorkflowFlow.kt
-- ScheduleRules
+- LocationRequests
+- TypedLanguageTests
+- ChannelSendTests
+- agent-credentials.ts
+- push.ts
+- الملفات والتأثير
+- String
 - TerminalModel
-- agents
+- sessions/files.ts
 - compat.mjs
-- ManagementClient
-- LogsTool.tsx
-- MarkdownView
-- SwipeToReply
-- .body
-- AgentsContext
+- migrations-guard.mjs
+- panel.ts
+- PushService
+- PushSenderRules
+- Segmented.tsx
 - generate-native.mjs
-- contracts/src/index.ts
-- src/relay.ts
-- ReleaseRules
-- BackgroundRow
-- The wrappers that exist
+- MemoryPrefs
+- WorkflowDraft
+- Sendable
+- String
 - .describe
 - TerminalInputView
-- SidebarShell.tsx
-- LinkedHubsScreen.tsx
-- lists-across-profiles.test.ts
-- خريطة التنقّل الموحّدة لعملاء Core Hub (عقد إلزامي)
-- expr.ts
-- PushRegistrar
-- WorkflowEditorTests
-- String
-- asc-prepare-submission.mjs
-- Combobox.tsx
-- scripts
-- harness.ts
-- config-files.ts
-- gateway.test.ts
-- LocalNotices
-- Markdown.kt
-- ModelOps
-- DeviceProof
-- push.ts
-- marks.tsx
-- cli/package.json
-- DeviceProofTest.kt
-- McpRules
-- .api
-- hermes-plugins.ts
-- TriggerEditor
 - table_chart.py
-- مفاتيح المزوّدين واختيار النموذج (ADR 0010)
-- __init__.py
-- ChatState
-- RealtimeClient
+- marks.tsx
+- app.js
+- .call
+- ModelOps
+- WorkflowEditRules
 - String
+- scripts
+- src/programs.ts
+- src/relay.ts
+- AgentSkillsPage
+- DeviceProof
+- WorkflowEditorTests
+- cli/package.json
+- __init__.py
+- DeviceProofTest.kt
 - hermes-watch.mjs
-- AgentRunner
-- ChannelSendTests
-- generate-swift.mjs
-- AgentModelsPort
-- إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه
-- image_tools.py
-- new.mjs
-- DictationUi
-- ModelRules
-- ProfileRules
-- main/hermes.ts
-- RoomManageTests
-- DictationLanguageTests
-- image-sealed-check.mjs
-- models/crypto.ts
-- sessions/subagents.ts
-- MemoryPrefs
-- AgentOps
-- ModelsExtrasTest
-- ToolActivity
-- InboxModel
-- الملفات والتأثير
-- testflight-public.mjs
-- agent-marks-mobile.mjs
-- ChatOrder
-- .call
-- HubDataRulesTests
-- JSONValue
-- SessionGroups
-- cron.ts
-- ملفات الرد تظهر عليه: الصورة التي تركها الوكيل تُرسم في المحادثة
-- images.ts
+- SwipeToReply
+- TriggerEditor
+- PushSenderRules
+- SenderSetupView
+- demo-fixtures.mjs
+- harness.ts
 - PickedFiles
-- Keyboard.kt
-- ModelsAdminTest
-- .retry
-- TypedLanguageTests
-- Key
-- json
-- PushManager
-- SelfUpdateTest
-- AgentsTwoRules.kt
-- TaskDetailSheet
-- .data
+- Markdown.kt
 - ChannelRules
-- SelfSufficientTests
-- FakeUploads
-- contracts/src/client.ts
-- devices/relay.ts
-- PushRelay
-- DeviceSettings
-- .call
-- AdminShots
-- TaskDetailTest
-- WorkflowsTest
-- play-listing.mjs
-- .parse
-- AgentCard
-- .body
-- AdminPagesTests
-- FakePushBackend
-- testflight-distribute.mjs
-- hermes-python.test.ts
-- gateway/tokens.ts
 - JsonElement
-- ChatsListTest
-- .body
-- tasks
-- args.ts
-- pair.ts
+- ChatState
+- String
+- testflight-public.mjs
+- Bool
+- generate-swift.mjs
+- image_tools.py
+- codex-subscription.test.ts
+- SubagentBook
+- new.mjs
+- FilesKit.kt
+- AgentsTwoTest
+- WorkflowFlowRules
+- PushCenter
+- RoomManageTests
+- AgentModelsPort
+- image-sealed-check.mjs
+- «بروفايل» بدل «مساحة العمل» في نصوص الواجهة
+- webhook
+- web/package.json
+- .createWebhook
+- hermes-plugins.ts
+- AuthTest
+- ToolActivity
+- HubDataRulesTests
+- SelfSufficientTests
+- testflight-distribute.mjs
+- SidebarShell.tsx
+- runs.ts
+- ref_node_stream
+- agent-restart.test.tsx
+- ملفات الرد تظهر عليه: الصورة التي تركها الوكيل تُرسم في المحادثة
+- gateway-config.ts
+- hermes-compression.ts
+- PhoneTest
+- AgentOps
+- الملفات والتأثير
+- build-hub.mjs
+- .retry
+- WorkflowStepPage
+- ModelsDefaultsTab
+- Key
+- asc-prepare-submission.mjs
+- PushRelay
+- office/zip.ts
+- json
+- خريطة التنقّل الموحّدة لعملاء Core Hub (عقد إلزامي)
+- .call
+- FakePushBackend
+- AgentMemoryPage
+- .testSendTargetsAreAddedAndRemovedAndAnUnknownPlatformIsKept
+- AdminPagesTests
+- contracts/src/client.ts
 - server/package.json
+- corehub_hermes_packages.py
+- PhoneLocator
+- ChatOrder
+- WorkflowFlowTest
+- WorkflowsTest
+- shared/i18n.ts
+- .parse
+- SessionGroups
+- استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية
+- Chat
+- ScheduleRules
+- SchedulesTest
+- AdminShots
+- ModelsExtrasTest
+- McpRules
+- Bool
+- WorkflowTriggersTests
+- FollowUpTests
+- WorkspacesPage
+- DemoHubTests
+- StubHub
+- mcp-last-test.ts
 - anthropic-chat.ts
-- CliproxySupervisor
+- SeatSessions
 - models-catalog-watch.mjs
 - site/package.json
 - .parse
 - SecureStore.kt
-- AppRelease
-- CompressionRules
-- TaskLists.kt
-- hub-ipc.ts
-- Sendable
-- RealtimeNamespace
-- AdminLogic
+- ScheduleOps
+- بنود الويب المؤجّلة (٢): شريط الأيقونات، سطر «وقت التشغيل»، الرسائل الأقدم، نموذج الإملاء
+- storedSession
+- DictationLanguage
 - OwnSettingsRules
 - ChatControlsTests
-- StubHub
 - MessageTimeTests
+- خطافات الويب تستقبل أحداث الخادم فعلًا: طابور بمحاولات، وحقول البروفايلات والمحتوى والمحاولات، وعرض التسليمات
+- إضافة كور هب لـ DeepSeek Harness: الهارنس في جهاز الشخص، مربوط بالهب
 - package.json
-- rooms/index.ts
+- args.ts
+- hub-tools.routes.test.ts
 - telegram-preview.ts
-- GenerateSharedSources
-- build-hub.mjs
-- FakeToolsBackend
+- SelfUpdateTest
+- RuntimeCardView
+- KnowledgeShots
+- desktop/package.json
+- shared/legacy-shortcuts.ts
+- AgentsTwoRulesTests
+- TriggerCard
+- ModelsAdminTests
 - createHubClient
+- أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها
+- الملفات والتأثير
 - أدوات كور هب نفسه لوكلائه عبر MCP
+- Domain modelling decisions
 - limits.mjs
-- deliver.ts
+- run-changes.test.ts
 - ui-tokens/package.json
 - dependencies
-- SecretsTab.tsx
 - build-icons.mjs
+- SlashCommands
 - .of
-- Locating
-- الملفات والتأثير
-- AgentToolsTest
 - SkillRules
-- PushSenderRules
-- PeopleRules
-- TasksViewModel
-- .creating
-- desktop/package.json
-- Forwarder
-- EngineIOPacket
-- TaskRules
-- WorkflowTriggersTests
+- ModelsAdminTest
+- .update
+- StringsParityTest
+- MemoryRules
+- الملفات والتأثير
+- DictationLanguageTests
+- src/crypto.ts
 - كل الصفحات بعرض الشاشة
 - kotlin-openapi.mjs
-- Domain modelling decisions
-- channelBridgePortFor
-- workflow-limits.test.ts
+- contracts/src/index.ts
+- deliver.ts
+- fake-provider.mjs
+- SecretsTab.tsx
 - navigation-check.mjs
 - compilerOptions
-- .locations
-- .update
-- Workflows
-- ChatReducerTest
-- SendTargetsForm
-- String
-- AgentsTwoRulesTests
-- src/crypto.ts
-- bot
-- version-check.test.ts
-- BlobStore
-- fake-provider.mjs
-- AgentPageKit.kt
 - AgentToolRulesTests
 - MdBlock
-- TasksTwoTest
-- LeftoversShots
-- Bool
-- MemoryRules
-- WorkflowStepPage
-- cli/src/i18n/index.ts
+- ModelRef
+- Workflows
+- Theme.kt
+- play-listing.mjs
+- TasksTwoTests
+- ProviderProbeSection
+- زر بناء صورة يدوي في سير الإصدار
+- secret
+- CodeEditor.tsx
+- version-check.test.ts
 - fake-cliproxy.mjs
+- AgentToolsTest
+- Script
+- KeyboardLanguage
+- إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه
+- prepare.py
+- cli/src/i18n/index.ts
 - zzzzzzzzzzzzzzzzz-pseudo-locales.spec.ts
 - XtermPane
 - workflow-activity.test.tsx
-- NotifyWebhookRules
-- .`a bulk edit goes once per profile and counts the refusals`
-- FilesShots
+- GenerateSharedSources
+- .build
+- NavigationParityTest
+- LeftoversShots
+- SchedulesShots
 - app-name.test.ts
-- KeyboardLanguage
-- McpOAuthRow
+- WorkflowTriggersSection
 - ChatInsightTests
 - ReportingBackend
-- TasksTwoTests
+- عقد الواجهة التأسيسي (OpenAPI + أحداث الوقت الحقيقي)
 - swift-openapi.mjs
-- Releasing and signing the apps
-- Chat
+- pair.ts
+- tests/webhook-events.test.ts
+- dsh-plugin/package.json
+- provider.ts
 - dependencies
-- hermes-shared-install.ts
 - devDependencies
 - i18n-check.mjs
-- SettingValues
+- FollowUpTest
+- ModelRules
 - TrajectoryRules
-- .dispatch
-- AgentsTwoTest
-- StringsParityTest
+- تطبيق أندرويد بتصميم العائلة الواحدة
 - DemoHub
+- FilesShots
 - legacy-mac-app.ts
-- الملفات والتأثير
-- الملفات في محادثة المجلس: تخزينها، وصولها إلى الوكيل، وعودتها منه
-- .openGlobalAgent
+- ImportAttachmentBackend
+- PeopleRules
+- صوت سطح المكتب، والوصول من خارج البيت لمركز الحاسوب
+- المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين
+- ربط خادم MCP عبر OAuth من الواجهة (ClickUp وأمثاله)
+- src/consent.ts
 - push-relay/package.json
-- .lifecycleJob
-- cliproxy-login.ts
 - audio.ts
 - chunking.ts
-- linked-hubs.test.tsx
-- ChannelLinks
-- shared/legacy-shortcuts.ts
-- StdioMcpClient
-- proxy.ts
-- ChatLook
-- DemoTask
-- DeviceDescription
-- .entries
-- TriggerCard
-- ModelsDefaultsTab
-- PeopleRules
+- UpdateChecker
+- CompressionRules
+- String
+- SkillsUsageRules
+- Session
 - FilesRulesTests
+- LeftoversTests
 - Decision
 - ProfileMirror
 - ملفات إعداد وكلاء البرمجة، وهوية مرسل القنوات لأدوات المركز، وتأجيل المرحّل والأقران
-- AgentUpdateChecker
-- AgentConfigFilesScreen.tsx
+- bot
+- الإعدادات المحفوظة (Presets) والمراكز المرتبطة (ربط كور هب بكور هب آخر)
+- Hermes Agent (وقت التشغيل الذي نقوده)
+- agent-sign-in.ts
+- agent-tools.routes.test.ts
 - realtime-context.test.tsx
+- DesktopHelperBridge
+- OfficePreview.tsx
 - PushRegistrar
-- Share
+- Lookup
+- ReleaseRules
 - SwipeToReplyUiTest
-- ModelRef
+- AgentCardRules
 - HubDisplay
-- AgentPagesTest
-- storedSession
-- FilesPageShots
-- ModelsShots
+- .show
 - devDependencies
 - ContentDirectionModifier
-- AgentCardRules
-- SkillsUsageRules
+- Field
+- جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء
+- المنتج اسمه Core Hub («كور هب»): الاسم والمعرّفات والوثائق، والأسماء القديمة تبقى تعمل
+- زر «ربط منصة» ومنتقٍ لكل منصات هرمز في صفحة القنوات
 - make_slides.py
 - compilerOptions
+- SelfUpdate
 - Action
-- PageRegistry.kt
-- KnowledgeReportsTest
-- بنود الويب المؤجّلة (٢): شريط الأيقونات، سطر «وقت التشغيل»، الرسائل الأقدم، نموذج الإملاء
-- تطبيق أندرويد بتصميم العائلة الواحدة
-- KnowledgeShots
-- OwnSettingsShots
+- FilesPageShots
+- ModelsShots
+- JobsFeed
 - RoomMentions
+- مفاتيح المزوّدين واختيار النموذج (ADR 0010)
 - Action
 - store-metadata.mjs
-- كل قسم في تطبيق أندرويد يعمل وحده
-- Deploying Core Hub
-- fake-telegram.ts
-- AgentCardRules
-- CheckLines
 - Decision
-- AuthTest
-- .show
-- DemoHub
-- SidebarGroupState
-- Field
-- String
-- .stepTest
+- وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم
+- .previewTrigger
+- كل قسم في تطبيق أندرويد يعمل وحده
+- tasks
+- sessions
+- hook.ts
+- fake-telegram.ts
+- agent-marks-mobile.mjs
+- AgentToolRules.kt
+- القرار والموافقات
+- PushManager
+- OwnSettingsShots
 - أيقونات التطبيقات من شعار كور هب (iOS وأندرويد وسطح المكتب والويب)
-- SchedulesTests
 - ADR 0024 — A central push relay on Cloudflare Workers holds the owner's APNs and FCM keys
 - إعادة هيكلة عميل الويب: الملحن، شرائح الوكلاء، الشريط النحيف، مجلد عمل لكل جلسة
-- الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة
+- الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة
 - اسم المنتَج في مكانٍ واحد — وثلاثة أسماء لا تتبعه
-- وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم
 - الملفات والتأثير
-- المهام تسير بالترتيب: البدء التلقائي ينتظر الاعتماديات، مراقب المهام المتوقفة، حمولة «نُقلت المهمة»، الأرشيف عند الطلب
-- استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية
+- بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها
 - خطوة الوكيل تتحدث في المحادثة نفسها في كل تشغيل
-- sessions
+- Deploying Core Hub
 - المواصفة (بكلماتنا)
 - devDependencies
+- compat.test.ts
 - prove-images.sh
 - fetch.mjs
+- site/build.mjs
 - compilerOptions
-- Action
-- WebhookRules
-- UpdatesRules
 - .call
 - Editor
 - TextAudit.kt
-- package.mjs
 - fake-resolve-mcp.mjs
-- Action
-- PhoneLocator
-- WebhookRules
-- CheckLines
+- segmented.test.tsx
+- .formatting
 - Refusal
-- AsyncGate
 - تجهيز إصدار App Store وإرساله للمراجعة
 - fake-oauth-mcp.ts
+- login
 - العميل المرجعي `packages/cli`: إثبات المرحلة صفر من الطرفية فوق العقد
+- وحدة الجلسات والبث الحي في Majlis (Phase 0)
 - عميل الويب — المرحلة ١: نظام التصميم، هيكل التطبيق، وشاشة المحادثة
 - سجل ما نأخذه من المشاريع الملهِمة، مرتَّبًا بمراحله
+- دمج تكامل: طلبات الدمج المفتوحة في 2026-09-25 (#105–#142) في طلب واحد
 - صفحة القنوات: «كيف تبدأ» مطويّة، نصوص محدّثة، و«عنوان الردود» لواتساب
-- ملف الموديلات المشترك لكل المزوّدين، وفحص أسبوعي يقارنه بالمصادر العامة
-- مرحّل إشعارات كور هب على Cloudflare Workers
+- إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا
 - تسمية المحادثة بلا أدوات، وحذف بقايا `AuditReport` في الويب
-- تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل
+- authenticate
+- «افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده
+- القرار والموافقات
 - نشر الإصدار لم يبدأ في v1.1.7 (صلاحيات سير عمل مستدعى)
+- auth
+- Domain model
+- Core Hub for DeepSeek Harness
 - Arabic proofreading checklist · قائمة تدقيق النص العربي
+- channel-continuation.ts
+- ref_node_module
 - vendor-logos.mjs
-- الدفعتان 11 و13: أداة الملفات (ملفات البروفايل) في التطبيقين
-- AdminPagesTest
+- AppRelease
+- StatusBadge
+- Action
+- إعادة تسمية قسم «اللوحة» إلى «المهام» (Tasks)
 - compilerOptions
-- ProgressWatcher
-- SubtaskRules
+- ConfirmDeleteModifier
 - اللغات في تطبيقي الجوال: السجل نفسه، نصوص أندرويد من JSON، واختبارات اللغات التجريبية (المرحلة الثانية)
-- جولة تصميم شاشة المحادثة، وطقم المكوّنات الكامل
-- جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء
-- المجلس يُطلق جداوله بنفسه، وخطوة «الموافقة» في سير العمل تنتظر شخصًا
+- DigitsTests
+- الملفات في محادثة المجلس: تخزينها، وصولها إلى الوكيل، وعودتها منه
+- الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة
+- الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي
+- قائمة المحادثات تجمع كل البروفايلات بمرشّحها الخاص، والشريحة العلوية هي البروفايل الذي أنت فيه (المرحلة الأولى)
 - صفحة المستخدمين: زر «كلمة المرور» في مكان واحد لكل الصفوف
-- أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة
+- وحدة الأجهزة وإشعارات Push
 - مراجعة صياغة الواجهة العربية
 - كل تغيير في القنوات يعيد تشغيل بوابة البروفايل الافتراضي
+- plugins
 - طلب الليلة الواحد (٢٠٢٦-٠٩-٢٦)
-- إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا
+- مرحّل إشعارات كور هب على Cloudflare Workers
 - أقدم نسخة من هرمز يعمل معها المركز، وتحديث هرمز الشخص من بطاقته
 - تطبيق الآيفون مكتفٍ بنفسه (٢): ما بقي من الجرد
 - ليلة التطبيقات: الآيفون والأندرويد بلا متصفح
 - طلب الليلة الواحد (٢٠٢٦-٠٩-٢٧)
-- ملفات إعداد الوكلاء: مربّع الكتابة ظاهر دائمًا؛ وسجل طلبات المشغّل لا يخرج عن إطاره
+- تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل
 - إشعار «أنهى الوكيل الرد» يعرض بداية الرد
+- بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي»
+- نقل صورة المركز إلى هرمز v0.23.6 (0.23.6)
+- agents
 - Use any model with any agent
+- Roadmap
 - properties
 - properties
 - How much room each label has
+- Prompter
+- dsh-plugin/tsconfig.json
+- compilerOptions
 - devDependencies
 - [عنوان التقرير]
 - [Report title]
-- hermes-journey.ts
-- lucide-icons.test.tsx
 - tests/setup.ts
 - أندرويد يكتشف التحديث بنفسه من إصدارات GitHub
 - AgentIdentityTest
-- Action
+- المرحلة صفر من بوابة النماذج: قائمة سماح لبيئة الوكلاء، وجسور ACP الجديدة، ومهارات Claude Code
 - McpOAuthRules
-- SkillsUsageRules
-- .patch
+- AboutLinksTest
 - MessageTimeTest
-- ToolActivityShots
 - compilerOptions
+- AgentCardRules
 - AgentIdentityTests
 - asc-profiles.mjs
 - قرار وضعَي تطبيق سطح المكتب وقاعدة الأحجام
@@ -607,53 +627,53 @@
 - الغرفة النظيفة: إجراء بدل عصابة العينين
 - المستخدمون والمساحات: شاشتان لا تعرضان إلّا ما يقبله المجلس
 - المرحلة الرابعة: المعرفة، الإضافات، قناة التحديثات، ولوحات التدقيق
+- إضافة المزوّد من قائمة أنواع، ومزوّدون محلّيون، ومفتاح لا يُرفض أبدًا
 - وحدة «الجدولة»: متى يحدث الشيء، وماذا يحدث
-- الإعدادات: قائمة جانبية بدل شريط التبويبات، وثلاثة رموز للسمة بدل كلمة
 - آخر أربع صفحات في الإعدادات — و`meta.get` التي كانت ناقصة
 - شاشات الويب فوق ما بُني: المهام، الجدولة، والتقارير الثلاثة
+- سؤال الوكيل بالصيغة الجماعية: بطاقة فارغة، وإجابة تُسجَّل تخطّيًا
 - خريطة الكود يحدّثها بوت بعد الدمج بدل أن يحملها كل PR
 - خريطة الكود بـ Graphify، مرفوعة في المستودع ومفحوصة في CI؛ وحذف Understand-Anything
-- صفحة الجدولة تقرأ cron هرمز وتكتب فيه — وهرمز يفوز
 - هرمز عبر واجهته الداخلية: أسئلة بخيارات، وتفكير حقيقي، وناتج الأدوات
-- المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين
 - المستخدمون: كلمة المرور والحذف أزرار ظاهرة، وزرّ الإضافة المعطّل يقول لماذا
-- «بروفايل» بدل «مساحة العمل» في نصوص الواجهة
 - السؤال: عدّاد تنازلي، وإجابتك تبقى في المحادثة، والمحادثة تلحق الرد
 - الجدولة: صفحة واحدة لكل المساحات، واختيار المساحة عند الإنشاء
 - الصورة مقفلة: لا يعدّل الوكيل كود المجلس ولا كود Hermes
 - تحديد المحادثات: العلامة تبقى ظاهرة على كل صفّ محدَّد
-- سير العمل يعمل: خطوات ينفّذها المحرّك وخطوات ينفّذها وكيل
+- أدوات هرمز الحيّة: فحص خادم MCP، ربط القناة برمز QR، واستيراد حزمة مهارات
 - شعار المجلس: حرف «C» الذي يحمل مربّعًا، بلون المجلس
 - إعادة كتابة README باسم Core Hub
 - المستودع صار twuijri/core-hub: شرط بوت الخريطة على الاسم الجديد
 - القوائم المنسدلة: السهم في آخر الزر لا لاصقًا بالنص
+- المهام والجدولة تعرضان كل البروفايلات بلا مرشّح بروفايل (المرحلة الثانية من ADR 0016)
 - رفع حدّ الوقت لمهمتي الاختبارات في CI
-- تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)
+- «أكمل في كور هب» لمحادثة تيليجرام/واتساب
 - تطبيق سطح المكتب — الوضع المحلي (الجزء ٢ من ٤)
 - تطبيق سطح المكتب — المثبّتات والتحقق من التحديثات (الجزء ٤ من ٤)
-- وحدة الأجهزة وإشعارات Push
+- تطبيق سطح المكتب — الغلاف والوضع البعيد (الجزء ١ من ٤)
+- تطبيق iOS — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل
 - تطبيق iOS — الجزء ٣: خصائص الهاتف
 - تطبيق iOS — الجزء ١: الهيكل والاقتران والمحادثة
 - ترخيص Apache 2.0 وشعار Core Hub في README
 - الغرف، الجزء الثاني: الوكلاء يجيبون في الغرفة ويمرّرون الدور
 - الغرف، الجزء الأول: الغرفة وأعضاؤها ومقاعدها ورسائلها
-- محرّر مرئي لسير العمل في صفحة الجدولة
+- الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي
 - صفحة «الملفات»: إدارة مجلد عمل البروفايل من الويب
-- معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)
 - ملف موديلات مشترك يقرؤه كل مركز، وكل موديلات الصور، وأحدث نسخة من Codex
-- اسم تطبيق سطح المكتب «Core Hub» بمسافة
+- صفحة التحميل تعرض آخر إصدار دائمًا
+- صفحة التحميل على GitHub Pages
 - صفحة التحميل تبدأ بالإنجليزية
 - إعفاء تشفير iOS في Info.plist
 - نماذج البلاغات وإغلاقها التلقائي عند الدمج
 - نسخة واحدة لكل مخرجات كور هب، تبدأ من 1.1.0
 - ملف القراءة: الأنظمة المدعومة وزر التحميل في الأعلى
+- مطابقة اسم مجموعة TestFlight رغم الحروف المخفية
 - نشاط أدوات الدور: نافذة حيّة ثم سطر واحد مطويّ
 - الإصدار 1.1.1
 - الإصدار 1.1.2
 - تطبيق أندرويد يستهدف Android 16 (API 36)
 - الوكلاء I على الجوال: المهارات والذاكرة والإضافات وبطاقات الوكلاء (الدفعة 8)
 - الوكلاء II على الجوال: خوادم MCP وبطاقات الإعدادات والقنوات (الدفعة 9)
-- الدفعة 10: المعرفة واستخدام المهارات وإضافات المركز ووجهات الإشعار في التطبيقين
 - إضافات صفحة النماذج في الجوال (الدفعة 15)
 - تجهيز إرسال آبل: كل الدول في طلب التوفّر، والمستثناة «غير متاح»
 - تجهيز إرسال آبل: جدول سعر بلا أسعار ليس خطأ
@@ -663,32 +683,46 @@
 - عدّة Google Play لتطبيق أندرويد
 - ظهور كور هب لمن يبحث عن Hermes
 - رابط التسويق في متجر أبل: صفحة التحميل
+- تطبيق الآيفون مكتفٍ بنفسه: كل قسم يعمل داخل التطبيق
 - مرحّل الإشعارات: وضع المفاتيح من أسرار المستودع دون طرفية
 - الإصدار 1.1.3: مهلة بناء الصورة، ومجموعة TestFlight التلقائية
 - رابط TestFlight العام: كل نسخة تُرفع تذهب لمجموعة خارجية برابط عام وتُرسل لمراجعة Beta
 - الإصدار 1.1.4
-- إصلاح عاجل: ترويسة البروفايل اختيارية في عمليات الـwebhooks الصادرة
 - لوحة المهام: عنوان العمود سطر واحد دائمًا
 - كل هب يستعمل مرحّل الإشعارات تلقائيًا (عنوان workers.dev)
 - نقل كور هب إلى أحدث هرمز (v2026.9.24) وإصلاح ما انكسر، واختباره على الحد الأدنى والأحدث معًا
 - صفحة MCP: الصف يُطوى ويُفتح، وزر «تحرير» مستقل
 - مرحّل الإشعارات: عنوان workers.dev يعمل مع الدومين
 - الإصدار 1.1.5
-- مشغّلات Webhook واردة لسير العمل (ClickUp أولًا) وشرط بعدة قواعد
 - سير العمل: البطاقة تُظهر التشغيل وهو يجري
-- «أرسل رسالة تجريبية» يملأ متغيرات الخطوة قبل الإرسال
-- بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي»
 - سجل ملاحظات مختبري الاختبار المغلق في Google Play
 - صفحة التحميل: زر Microsoft Store يعمل
+- App Store: النشر تلقائيًا بعد موافقة أبل
+- ملاحظات إصدار 1.1.8 في Google Play و App Store
+- الإصدار 1.1.8
+- رسالة واضحة لمن يكلّم الوكيل من حساب تيليجرام/واتساب غير مربوط
+- نقل صورة المركز إلى هرمز v0.22.2 (0.22.2)
+- مزوّد Gemini Desktop: دخول تطبيق Gemini للكمبيوتر، ومحادثة واحدة في Gemini لكل محادثة في كور هب
+- الإصدار 1.1.9
+- مساعد Hermes: وكيل صغير من الهب يفحص Hermes ويصلّحه بالصلاحية اللي تختارها
+- الإصدار 1.1.10
+- نقل صورة المركز إلى هرمز v0.23.4 (0.23.4)
+- موديل كل رد في محادثات القنوات، ومؤشر ذاكرة الطلبات المؤقتة
+- إضافة DeepSeek Harness على npm وتحديثها من الهارنس
+- الإصدار 1.1.11
 - The look of every Core Hub client
+- rooms
 - صفحة متجر مايكروسوفت — العربية (ar-sa)
 - Microsoft Store listing — English (en-us)
 - items
 - contracts/tsconfig.json
+- devDependencies
+- dsh-plugin/tsconfig.test.json
 - compilerOptions
 - scripts
 - proof.mjs
 - Image Describe Skill
+- Image Edit Skill
 - Proofread Skill
 - Report Writer Skill
 - Research Brief Skill
@@ -697,60 +731,59 @@
 - Schedule Helper Skill
 - Summarize Skill
 - Translate Skill
-- bisect.ts
-- contrast.test.ts
+- hermes-settings.routes.test.ts
 - compilerOptions
-- InlineMedia.tsx
 - realtime-socket.test.ts
 - FakeSocket
-- LocationChoice
-- CountingRequestBody
-- .dispatch
+- Core Hub
+- .`the failure alert is written only once changed, null when emptied, and left out otherwise`
 - scripts
-- BulkRules
-- WorkflowTriggersSection
-- ImportAttachmentBackend
+- .write
+- .isProblem
 - TermColor
-- تلميع الجوال ٢: جودة الصور المرفقة، والصوت الافتراضي (iOS وأندرويد)
-- زر بناء صورة يدوي في سير الإصدار
+- ref_node_assert
 - Upload
+- وحدة «الإشعارات»: الصندوق، والتفضيلات، والخطّافات
 - وصول المزوّد إلى وقت التشغيل: التعبير عن النقاط المتوافقة مع OpenAI، والتحقّق من المفتاح، وفحص ظاهر
 - الطابور والتوجيه، وحلقة السياق
 - المحادثة: تفكير لا يكرّر الرد، وأدوات خارج الرسالة، وعرض يستعمل الشاشة
 - لوحة المهام تقرأ كنبان هرمز — وهرمز يفوز
 - لوحة واحدة لكل المهام — بلا مشروعٍ يُخترَع أوّلًا
-- الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة
 - الاتصال بعد إعادة تحميل الصفحة: «متصل» بلا حاجة لفتح محادثة أخرى
-- الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي
 - المستخدمون: كلمة مرورك، ومستخدمون محصورون في مساحات محدّدة
 - إعادة رفع الملف نفسه: بعد حذفه، أو باسم آخر
 - تطبيق أندرويد — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل
-- تطبيق أندرويد — الجزء ٣: خصائص الجوال
-- «أكمل في كور هب» لمحادثة تيليجرام/واتساب
-- الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي
+- تطبيق أندرويد — الجزء ١: الهيكل والإقران والمحادثة
+- تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)
+- التهيئة الأولى مفتوحة ساعةً بعد الإقلاع، واسترجاع المركز بـ COREHUB_RESET_OWNER
+- .display_name
+- أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة
 - رفع الصور من الأندرويد يفشل بـ «Unexpected header: Content-Type»
-- مطابقة اسم مجموعة TestFlight رغم الحروف المخفية
+- معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)
 - الوارد وإعدادات الشخص نفسه على الجوال (الدفعة 4)
 - إدارة الغرف على الجوال (الدفعة 7)
+- الجدولة على الجوال: إنشاء وتعديل وحذف، محرر التوقيت، السجل صفحة بصفحة، ومهام الوكيل
 - المهام على الجوال — الجزء الثاني: قائمة التحقق والتعليقات والمشاريع والتحديد الجماعي
 - متابعات الإشعارات: اشتراك المتصفح مع جلسته، حدث حين يسقط الرمز، إثبات الجهاز للمرحّل
 - مراقب إصدارات هرمز: لا نتأخر عن هرمز، ولا نُصدر ما ينكسر
-- أساس اللغات: سجل واحد، رجوع للإنجليزية، لغات تجريبية، وقواعد مساحة مقيسة (المرحلة الأولى)
 - خطوة «أرسل رسالة» في سير العمل: تيليجرام ومحادثة كور هب
 - محرر سير العمل بشكل n8n: المشغّلات عقد على اللوحة، «+» للخطوة التالية، نافذة لكل خطوة، وحفظ لا يُنسى
 - سير العمل: قائمة التشغيلات والمخرجات لا تخرج عن إطارها
 - «أرسل رسالة تجريبية» لا يصمت أبدًا، و«استخدم قيم آخر تشغيل» لا يبيّض الصفحة
-- بوابة النماذج، المرحلة الأولى: كل وكيل برمجي يعمل على أي نموذج مضاف في المركز
-- بوابة النماذج، المرحلة الثانية: Gemini CLI وGrok Build وPi، واستدعاء الأدوات لكل وكيل، والجوال، وجودة المنتقي
-- «افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده
-- محادثات القنوات في الاتجاهين: المشرف يكتب في محادثة تيليجرام أو واتساب من كور هب (المرحلة 1)
+- روابط المستودع وصفحة التحميل، والإصدارات في الشريط الجانبي و«حول»
+- اشتراك ChatGPT في الهب يعرض نماذج أقل وأقدم من CLIProxyAPI نفسه
 - Knowledge graph (Graphify)
+- AionUi
 - cli/tsconfig.json
 - cli/tsconfig.test.json
-- OutputWatcher
+- harness-ui.d.ts
+- fake-relay.ts
 - server/tsconfig.json
 - ui-tokens/scripts/build.mjs
-- DesktopHelperBridge
+- WorkingDirPicker.tsx
+- FakeSocket
+- FakeSocket
+- FakeSocket
 - FakeSocket
 - FakeSocket
 - FakeSocket
@@ -780,61 +813,68 @@
 - .path
 - State
 - LibraryLine
-- UrlRefusal
-- .start
-- .start
+- MarkdownTest
 - .text
 - Saved
+- AccountProblem
 - Parse
-- ADR 0021 — Local mode: the embedded hub, and the Hermes it finds
 - ADR 0025 — Programs on this computer, and a hub on a server that reaches them
 - ADR 0026 — Linked hubs: two Core Hubs that know each other, and what they may ask
-- أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها
-- تصدير البروفايل واستيراده (المرحلة ٢ من ADR 0014)
+- وحدة «المهام»: المشاريع واللوحة وكل ما يحدث لمهمة
+- إصلاح أمني: العضو يدخل فقط البروفايلات التي أُعطيها صراحةً
 - لوحة المهام: لغة الألوان — إطار لكل مرحلة، زر الترقية، شريط الانتظار، والأرشيف خلف «منتهية»
-- الهب يقلع مهما كان في المجلد: لا فحص للوكلاء أثناء تركيب الـAPI
-- الويب: «مهمة جديدة» تفتح نافذة كاملة بدل حقل العنوان وحده
+- إسناد المهمة يشغّل الوكيل فعلًا (المرحلة الأولى)
+- تبويب «المسار» (Trajectory) لكل محادثة
 - knowledge
 - updates
 - assistant-ui
 - Multica
+- Gemini Desktop's native protocol — keeping one conversation (research, 2026-10-24)
 - pull_request_template.md
 - languages.schema.json
-- Prompter
 - مذكرة داخلية
 - Memo
-- AgentAvatars
+- avatar.routes.test.ts
+- FakeBoard
 - prove-reply-files.sh
 - server/tsconfig.test.json
 - scripts
-- DesktopUpdatesBridge
 - VendorLogo.tsx
+- Card.tsx
+- Toast.tsx
+- .generate
 - RecognitionSupportCallback
+- TriggerProblem
 - Open
-- ChannelSendRefusal
+- .catalogueNotes
 - ImportBackend
-- .saved
 - .start
 - .draw
-- .write
+- .result
+- .testThePalettesAreTheTokens
 - ADR 0001 — Server stack
 - ADR 0002 — How agents connect
 - ADR 0008 — How the hub reaches Hermes: a supervised child, over its API server
+- Decision
 - ADR 0012 — A provider Hermes has no slug for still reaches it, or the hub refuses out loud
 - ADR 0014 — A workspace is a Hermes profile
-- ADR 0017 — The product is named Core Hub
 - ADR 0018 — Core Hub is licensed under the Apache License 2.0
 - ADR 0020 — The desktop app is an Electron shell around the bundled web client
 - ADR 0022 — The desktop app's local helper: an MCP server for this computer, off by default
 - ADR 0023 — Desktop installers, and an update check that only tells
-- بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها
+- الملفات التي غيّرها كل تشغيل، مع الفروق
+- شجرة عمل git لكل مهمة، و`auto_start` (المهام، المرحلة الثانية)
+- أدوات المحادثة في تطبيقَي الجوال (الدفعة 1)
+- رؤية المحادثة في تطبيقَي الجوال (الدفعة 6)
 - المهام على الجوال — الجزء الأول: تفاصيل المهمة والإنشاء والتعديل والحذف والإيقاف والإسناد
-- صفحة MCP للوكلاء البرمجيين، وتثبيت بلا `--version`، وخطأ الوكيل يقول السبب
-- القرار والموافقات
+- فحص سير عمل جديد قبل تسميته
+- agenthub
 - Claw-Kanban
+- clawboard
 - Hubcode
 - Proliferate
 - AgentGatewayPort
+- Button.tsx
 - Input.tsx
 - FakeSocket
 - Stub
@@ -842,79 +882,95 @@
 - web/tsconfig.test.json
 - .prettierrc.json
 - DiffKind
+- .afterClear
+- .`the images tab offers only models that draw, on providers that draw, image-only first`
+- .setAlias
 - ModelsTab
-- AccountProblem
 - LtrMono
-- .start
-- LibraryLine
 - .line
-- Shared models catalogue
 - ADR 0005 — Workspaces (profiles) are a filter, not a tree
-- ADR 0009 — The desktop app has two modes and never bundles Hermes
 - ADR 0012 — Observation is allowed; the clean room is a procedure, not a blindfold
-- ADR 0015 — Hermes's dashboard is an internal API, started on demand
 - shadcn/ui
 - Closed test feedback log (Google Play)
 - languages.json
 - openapitools.json
+- dsh
+- scripts
 - prove.sh
 - prove-rooms.sh
 - Boundary
 - PaneValue
-- Source
+- Argument
+- Kind
 - DictationPhase
-- Modifier
-- ConnectStep
+- .of
+- EveryUnit
 - ProviderMode
 - SpeechPick
 - RoomLinks
+- ScheduleProblem
+- .routeOf
 - avatarJpeg
-- Outcome
 - PushSender
 - .check
-- Mode
 - gradlew
 - electron-builder.config.cjs
 - release-assets.d.mts
-- .patch
 - State
-- Problem
 - code
 - nativeName
+- exports
+- repository
 - SlashMenu.tsx
+- Breadcrumb.tsx
 - Table.tsx
-- KeyProblem
+- .format
+- statusText
 - PeerPanel
 - DrawerSegment
+- .seats
+- .modelLabel
+- .triggerURL
 - numerals
 - required
 - status
-- app/build.gradle.kts
 - ask
 - Agents2Words.kt
 - ExtraFixtures.kt
 - desktop/README.md
-- Product.swift
 - asc-api-key-json.sh
 - changes/README.md
+- gemini-desktop-plugin.md
 - specs/README.md
 - cli/README.md
-- drizzle-kit
+- bugs
+- engines
+- peerDependencies
+- publishConfig
 - attachments/README.md
 - DESCRIPTION.md
 - ui-tokens/README.md
+- Parts
+- Button
+- IconChevronDownOutlineRegular
+- IconFolderOpenOutlineRegular
+- IconLinkOutlineRegular
+- IconRefreshOutlineRegular
+- IconTrashOutlineRegular
+- Input
+- MarkdownText
 
 ## God Nodes (most connected - your core abstractions)
-1. `AppModel` - 400 edges
-2. `authed()` - 316 edges
-3. `HubError` - 295 edges
-4. `describeError()` - 248 edges
-5. `react` - 245 edges
+1. `AppModel` - 399 edges
+2. `HubError` - 323 edges
+3. `authed()` - 321 edges
+4. `react` - 256 edges
+5. `describeError()` - 254 edges
 6. `hubCall()` - 235 edges
 7. `HubFailure` - 224 edges
-8. `CoreHubClient` - 185 edges
-9. `HubButton()` - 184 edges
-10. `signedInHub()` - 181 edges
+8. `signedInHub()` - 187 edges
+9. `HubButton()` - 185 edges
+10. `CoreHubClient` - 185 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `المخاطر والرجوع` --references--> `PersonBubble()`  [INFERRED]
@@ -923,10 +979,10 @@
   docs/changes/2026-09-27-twuijri-night-apps.md → apps/android/app/src/main/java/hub/core/android/ui/components/MessageFiles.kt
 - `المخاطر والرجوع` --references--> `ConnectScreen()`  [INFERRED]
   docs/changes/2026-09-25-twuijri-android-shell-chat.md → apps/android/app/src/main/java/hub/core/android/ui/screens/ConnectScreen.kt
+- `الفحوص (الأوامر ونواتجها الفعلية)` --references--> `ScheduleOps`  [INFERRED]
+  docs/changes/2026-09-27-twuijri-apps-schedules.md → apps/android/app/src/main/java/hub/core/android/ui/screens/ScheduleEditor.kt
 - `الفحوص (الأوامر ونواتجها الفعلية)` --references--> `localTime()`  [INFERRED]
   docs/changes/2026-09-27-twuijri-apps-leftovers.md → apps/android/app/src/main/java/hub/core/android/ui/screens/SchedulesScreen.kt
-- `المخاطر والرجوع` --references--> `TasksViewModel`  [INFERRED]
-  docs/changes/2026-09-27-twuijri-apps-tasks-1.md → apps/android/app/src/main/java/hub/core/android/ui/screens/TasksScreen.kt
 
 ## Import Cycles
 - 3-file cycle: `packages/server/src/modules/audit/index.ts -> packages/server/src/modules/auth/index.ts -> packages/server/src/modules/auth/scopes.ts -> packages/server/src/modules/audit/index.ts`
@@ -934,3299 +990,3459 @@
 - 3-file cycle: `packages/server/src/modules/audit/index.ts -> packages/server/src/modules/auth/index.ts -> packages/server/src/modules/auth/routes.ts -> packages/server/src/modules/audit/index.ts`
 - 3-file cycle: `packages/server/src/modules/audit/index.ts -> packages/server/src/modules/auth/index.ts -> packages/server/src/modules/auth/step-up.ts -> packages/server/src/modules/audit/index.ts`
 
-## Communities (904 total, 86 thin omitted)
+## Communities (961 total, 103 thin omitted)
 
-### Community 0 - "ref_vitest"
+### Community 0 - "react-router"
 Cohesion: 0.01
-Nodes (348): ARCH, ADR-0029, default(), { readdirSync, rmSync, existsSync }, LocalHub, LocalHubError, LocalHubOptions, startLocalHub() (+340 more)
+Nodes (416): الملفات والتأثير, القرار والموافقات, الملفات والتأثير, 11. The agent registry is data, visible to every signed-in user, ../src/app.js, App(), AppProps, JOIN_PATH (+408 more)
 
-### Community 1 - "modules/index.ts"
+### Community 1 - "helpers.ts"
 Cohesion: 0.01
-Nodes (394): المخاطر والرجوع, الملفات والتأثير, الملفات والتأثير, الملفات والتأثير, requireSqlite(), agentModelsPort(), channelBridgeFor(), registerChannelBridgeListener() (+386 more)
+Nodes (400): المخاطر والرجوع, `packages/server/src/modules/sessions/`, packages_server_src_app_sockets_socket_path, SOCKET_PATH, endpoint, Envelope, row, packages_server_src_modules_auth_index_profilecreatedfor (+392 more)
 
-### Community 2 - ".listOf"
-Cohesion: 0.01
-Nodes (436): AppRoot(), Destination(), PairingRequest, Route, titleOf(), Navigator, Screens, DictationLanguageDialog() (+428 more)
-
-### Community 3 - "HubError"
+### Community 2 - "HubError"
 Cohesion: 0.03
-Nodes (411): abs, absolutealignment, absoluteroundedcornershape, activitynotfoundexception, activityresultcontracts, alignment, alpha, animatable (+403 more)
+Nodes (399): abs, absolutealignment, absoluteroundedcornershape, activitynotfoundexception, activityresultcontracts, alignment, alpha, animatable (+391 more)
 
-### Community 4 - "react-router"
-Cohesion: 0.01
-Nodes (339): الملفات والتأثير, ١) عنصر المقاطع المشترك, القرار والموافقات, الملفات والتأثير, 11. The agent registry is data, visible to every signed-in user, GATEWAY_TONE, STATUS_TONE, VersionBadges() (+331 more)
-
-### Community 5 - "test"
-Cohesion: 0.01
-Nodes (282): ack, action, activeagent, advanceuntilidle, after, agent, agentcapability, agentsapi (+274 more)
-
-### Community 6 - "../src/chat/ChatScreen.js"
-Cohesion: 0.01
-Nodes (294): ما بقي «workspace» ولماذا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+286 more)
-
-### Community 7 - "tasks/index.ts"
+### Community 3 - ".listOf"
 Cohesion: 0.02
-Nodes (198): الملفات والتأثير, الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+190 more)
+Nodes (419): agentpresetwrite, agentsupdatepluginrequest, AppRoot(), Destination(), PairingRequest, Route, titleOf(), DictationLanguageDialog() (+411 more)
 
-### Community 8 - "agents/service.ts"
+### Community 4 - "test"
+Cohesion: 0.02
+Nodes (329): action, activeagent, activity, activityscenario, advanceuntilidle, after, agent, agentcapability (+321 more)
+
+### Community 5 - "describeError"
 Cohesion: 0.01
-Nodes (235): ADR-0018, الملفات والتأثير, الملفات والتأثير, الملفات والتأثير, 99. A room message carries pictures and files; a seat's question names its room, agentUnavailable(), PATTERNS, ADR-0029 (+227 more)
+Nodes (378): الملفات والتأثير, الملفات والتأثير, defaultText(), FieldRow(), localised(), optionLabel(), SectionCard(), ADR-0002 (+370 more)
+
+### Community 6 - "ref_vitest"
+Cohesion: 0.01
+Nodes (219): ARCH, ADR-0029, default(), { readdirSync, rmSync, existsSync }, LocalHub, LocalHubError, LocalHubOptions, startLocalHub() (+211 more)
+
+### Community 7 - "HubError"
+Cohesion: 0.01
+Nodes (359): Decision, الملفات والتأثير, المشكلة والهدف, الملفات والتأثير, تجربة المشغّل على تركيب جديد, الفحوص, الملفات والتأثير, المشكلة والهدف (+351 more)
+
+### Community 8 - "authed"
+Cohesion: 0.01
+Nodes (293): rowBase, ADR-0006, ADR-0031, bins, boot(), channels(), FakeChild, Hub (+285 more)
 
 ### Community 9 - "web/src/types.ts"
 Cohesion: 0.01
-Nodes (234): المحادثة, العقد (ما تغيّر في packages/contracts), الملفات والتأثير, المشكلة والهدف, القرار والموافقات, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+226 more)
+Nodes (280): المحادثة, الملفات والتأثير, القرار والموافقات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع (+272 more)
 
-### Community 10 - "src/agents/skills.ts"
+### Community 10 - "agents/adapters/types.ts"
+Cohesion: 0.01
+Nodes (178): ADR 0016 — Lists gather every profile; the top selector is the profile you are in, Alternatives rejected, Consequences, Context, Stages, The owner's words (2026-09-24), المخاطر والرجوع, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+170 more)
+
+### Community 11 - "NoticeView"
+Cohesion: 0.01
+Nodes (204): AgentsListChannels200Response, .body, .body, .body, .body, DocumentEditor, .body, DocumentRules (+196 more)
+
+### Community 12 - "../schedules/workflows/WorkflowEditor.js"
 Cohesion: 0.02
-Nodes (266): القرار والموافقات, القرار والموافقات, accountOf(), AgentChannelsScreen(), ageOf(), ApprovalsSheet(), byPlatform(), ChannelEditor() (+258 more)
+Nodes (230): الملفات والتأثير, الملفات والتأثير, القرار والموافقات, fieldErrorsOf(), cardActivity, ListedWorkflow, OVER, RUN_EVENTS (+222 more)
 
-### Community 11 - "authed"
+### Community 13 - "AppGraph"
 Cohesion: 0.01
-Nodes (238): channels(), link(), makeProfile(), channels(), makeProfile(), boot(), healthy(), Hub (+230 more)
+Nodes (144): ack, approvalresponse, AppGraph, AppPrefs, SharedFlow, StateFlow, ThemeChoice, AttachmentBackend (+136 more)
 
-### Community 12 - "react"
+### Community 14 - "models/service.ts"
 Cohesion: 0.01
-Nodes (220): القرار والموافقات, DesktopBridge, DesktopConfirmKind, DesktopDeviceBridge, DesktopDeviceStatus, DesktopHelperActivity, DesktopHelperFolder, DesktopLocalState (+212 more)
+Nodes (204): المخاطر والرجوع, agentRunnerFor(), registerAgentModelsPort(), mintSessionRef(), JWT_ISSUER, ANTIGRAVITY_USAGE_HEADERS, assertCatalogueIsWellFormed(), authKindOf() (+196 more)
 
-### Community 13 - "agents/adapters/types.ts"
-Cohesion: 0.01
-Nodes (175): Alternatives rejected, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الملفات والتأثير, القرار والموافقات, 25. The section is `tasks`, never `board` or `kanban`, 12. A seat is backed by its own session, notImplemented(), AcpAdapterOptions (+167 more)
-
-### Community 14 - "../schedules/workflows/WorkflowEditor.js"
+### Community 15 - "Equatable"
 Cohesion: 0.02
-Nodes (230): الملفات والتأثير, القرار والموافقات, fieldErrorsOf(), cardActivity, ListedWorkflow, OVER, RUN_EVENTS, SeenRun (+222 more)
+Nodes (155): Band, danger, normal, warning, ChatInsight, DiffHunk, DiffKind, add (+147 more)
 
-### Community 15 - "String"
+### Community 16 - "src/agents/skills.ts"
 Cohesion: 0.02
-Nodes (139): ChatInsightCalls, SubagentSteerResult, SubagentTail, .body, .header, .agentChips, Image, .known (+131 more)
+Nodes (219): القرار والموافقات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 134. The hub keeps each MCP server's last test, and writes Hermes's own per-server tool filter, accountOf(), AgentChannelsScreen(), ageOf(), ApprovalsSheet(), byPlatform() (+211 more)
 
-### Community 16 - "server.ts"
+### Community 17 - "hub/queries.ts"
+Cohesion: 0.02
+Nodes (206): الملفات والتأثير, القرار والموافقات, AgentConfigFilesScreen(), describeConfigError(), FileEditor(), labelOf(), T, AgentJobsScreen() (+198 more)
+
+### Community 18 - "ShellViewModel"
+Cohesion: 0.02
+Nodes (123): TerminalScreen, ChannelPairRules, Bitmap, ChannelLoginRequest, Job, PairState, actionIcon(), actionLabel() (+115 more)
+
+### Community 19 - "manifest.ts"
 Cohesion: 0.01
-Nodes (180): ownerAccessClient(), localMode(), signedInHub(), cleanup, hubCounts(), RFC-5737, المخاطر والرجوع, cli() (+172 more)
+Nodes (197): الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القائمة الجانبية: البحث بجانب زرّ الطيّ، ومجموعة «الأدوات»، و«سير العمل» صفحة مستقلة, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+189 more)
 
-### Community 17 - "CoreHubTheme"
+### Community 20 - ".l10n"
+Cohesion: 0.02
+Nodes (159): .body, ChannelConversationModel, .following, .messages, ChannelConversationScreen, .body, .bottom, .channelName (+151 more)
+
+### Community 21 - "react"
+Cohesion: 0.01
+Nodes (167): القرار والموافقات, BY_EXTENSION, InlineMedia(), isPlayable(), MediaKind, MediaSource, mediaTypeOf(), useMediaStream() (+159 more)
+
+### Community 22 - "hermes-runtime.ts"
+Cohesion: 0.02
+Nodes (140): القرار والموافقات, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+132 more)
+
+### Community 23 - "String"
+Cohesion: 0.02
+Nodes (150): AttachButton, .body, AttachmentBackend, AttachmentChips, .body, AttachmentFiles, AttachmentHandOff, AttachmentRules (+142 more)
+
+### Community 24 - "AppModel"
+Cohesion: 0.02
+Nodes (126): AnyHashable, App, AppModel, .appVersion, .enterableProfiles, .isAdmin, .language, .rooms (+118 more)
+
+### Community 25 - "ref_playwright_test"
+Cohesion: 0.01
+Nodes (49): appDir, here, launch(), shots, userDataDirs, here, hubPort, OWNER (+41 more)
+
+### Community 26 - "gateway.ts"
+Cohesion: 0.02
+Nodes (104): إصدار 1.1.6 (2026-10-01), التسليم والخطوة التالية, الدخول بالاشتراكات عبر CLIProxyAPI المرفق مع المركز، وHermes على نماذج Core Hub, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, سجل المالك (preview.44): مسار Claude في CLIProxyAPI وحده يرفض؛ Claude Code على نموذج Google يذهب طريق Chat (+96 more)
+
+### Community 27 - "notFound"
 Cohesion: 0.03
-Nodes (162): activity, activityscenario, agentplugin, androidjunit4, applicationprovider, AppLanguage, StateFlow, User (+154 more)
+Nodes (75): Client screen coverage, Inventory reconciliation, No menu entry (reached from elsewhere), Operations not reached from a phone screen, Segments, notFound(), DAY, HOUR (+67 more)
 
-### Community 18 - "auth/routes.ts"
+### Community 28 - "View"
 Cohesion: 0.02
-Nodes (220): الفحوص, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+212 more)
+Nodes (141): CodeBlockView, MarkdownBlock, bullet, code, heading, numbered, paragraph, quote (+133 more)
 
-### Community 19 - "describeError"
-Cohesion: 0.02
-Nodes (193): القرار والموافقات, الملفات والتأثير, AgentSettingsScreen(), defaultText(), FieldRow(), localised(), optionLabel(), SectionCard() (+185 more)
-
-### Community 20 - "ref_playwright_test"
-Cohesion: 0.01
-Nodes (48): appDir, here, launch(), shots, userDataDirs, here, hubPort, OWNER (+40 more)
-
-### Community 21 - "CoreHubClient"
-Cohesion: 0.02
-Nodes (78): JSONDecoder, JSONEncoder, Envelope, ChatLookKey, NotNativePage, PageContext, PageRegistry, .notNative (+70 more)
-
-### Community 22 - "NoticeView"
-Cohesion: 0.02
-Nodes (157): RoomManage, RoomActionLabel, .body, .body, .body, .body, LocationConsentSheet, .body (+149 more)
-
-### Community 23 - "ref_i18n_context_js"
-Cohesion: 0.02
-Nodes (134): Inspirations ledger, ما نأخذه ومتى, HANDOFF_TTL_MS, Slot, takeHandOff(), blocksFor(), AnsweredQuestion, AnsweredQuestions (+126 more)
-
-### Community 24 - "helpers.ts"
-Cohesion: 0.02
-Nodes (122): defineModule(), boot(), Hub, PNG, AgentAvatarMime, sniffAvatarMime(), boot(), CLAUDE_JSON (+114 more)
-
-### Community 25 - "knowledge/index.ts"
-Cohesion: 0.02
-Nodes (115): ما زال 501 عمدًا (وموثَّق), `packages/server/src/modules/knowledge/` (السجل: البايتات والحدود), القرار والموافقات, الملفات والتأثير, القرار والموافقات, attachment (scoped), What the store actually enforces, PromptStreams (+107 more)
-
-### Community 26 - ".l10n"
-Cohesion: 0.02
-Nodes (117): ApprovalSheet, .body, ComposerChips, .body, .defaultLabel, MessageActions, MessageActionsMenu, .body (+109 more)
-
-### Community 27 - "HubError"
-Cohesion: 0.03
-Nodes (147): المشكلة والهدف, الملفات والتأثير, تجربة المشغّل على تركيب جديد, إصلاح أمني: العضو يدخل فقط البروفايلات التي أُعطيها صراحةً, التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+139 more)
-
-### Community 28 - "ModelsService"
+### Community 29 - "ModelsService"
 Cohesion: 0.04
-Nodes (38): Context, الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الملفات والتأثير, Rail, 143. Subscription sign-ins through the bundled CLIProxyAPI; Hermes on the hub's models, 147. "Check now" reads usage as CLIProxyAPI's console does, and says why in words; a restart on its way stays on its way, 37. A provider is every profile's or one profile's own; the model choice is the profile's (+30 more)
+Nodes (48): Context, العقد (ما تغيّر في packages/contracts), المخاطر والرجوع, الملفات والتأثير, الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+40 more)
 
-### Community 29 - "web/src/i18n/index.ts"
+### Community 30 - "Text"
 Cohesion: 0.02
-Nodes (140): الملفات والتأثير, الملفات والتأثير, fold(), pickerGroups, POPULAR_PLATFORMS, T, TRANSLATORS, ChannelPlatform (+132 more)
+Nodes (120): Band, DANGER, NORMAL, WARNING, ChatInsight, ChatInsightApi, DiffHunk, DiffLine (+112 more)
 
-### Community 30 - "String"
+### Community 31 - "hermes-tui.ts"
 Cohesion: 0.02
-Nodes (112): AttachButton, .body, AttachmentBackend, AttachmentChips, .body, AttachmentFiles, AttachmentHandOff, AttachmentRules (+104 more)
+Nodes (93): الملفات والتأثير, الملفات والتأثير, الملفات والتأثير, إصلاحات بعد CI (twuijri مع aboawadh، 2026-12-06), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+85 more)
 
-### Community 31 - "HubFailure"
+### Community 32 - "knowledge/index.ts"
+Cohesion: 0.03
+Nodes (99): ما زال 501 عمدًا (وموثَّق), `packages/server/src/modules/knowledge/` (السجل: البايتات والحدود), القرار والموافقات, الملفات والتأثير, القرار والموافقات, attachment (scoped), What the store actually enforces, migrationsFolder (+91 more)
+
+### Community 33 - "audit/index.ts"
 Cohesion: 0.02
-Nodes (107): SignInProblem, setupRequired, ConfirmDeleteModifier, Binding, Content, Item, String, Void (+99 more)
+Nodes (118): addInto(), AnalyticsProfile, AnalyticsQuery, AnalyticsSources, calendarPeriod, costOf(), EXTERNAL_USAGE_AGENT_ID, Money (+110 more)
 
-### Community 32 - "AppModel"
+### Community 34 - "e2e/hub.ts"
 Cohesion: 0.02
-Nodes (100): AgentsListSkills200Response, App, AppModel, .appVersion, .enterableProfiles, .isAdmin, .language, .rooms (+92 more)
+Nodes (118): HermesCli, boot(), healthy(), Hub, Listed, agentModelsPort(), hermesRuntimeFor(), boot() (+110 more)
 
-### Community 33 - "AppGraph"
+### Community 35 - "CoreHubClient"
+Cohesion: 0.03
+Nodes (44): Animation, DevicePatch, JSONDecoder, JSONEncoder, Product, DeviceDescription, DeviceInfo, String (+36 more)
+
+### Community 36 - "../src/sessions/SessionList.js"
 Cohesion: 0.02
-Nodes (111): approvalresponse, AppGraph, AppPrefs, CoreHubApp, SharedFlow, StateFlow, ThemeChoice, AttachmentHandOff (+103 more)
+Nodes (146): ٣) و٤) الخريطة, الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+138 more)
 
-### Community 34 - "ChatInsightModel"
+### Community 37 - "gemini-desktop/index.ts"
+Cohesion: 0.03
+Nodes (105): UiLanguage, accountIdOf(), accountName(), AccountScope, AccountStorage, AccountStore, parseAccount(), StoredAccount (+97 more)
+
+### Community 38 - "devices/index.ts"
 Cohesion: 0.02
-Nodes (132): ChatInsightModel, .running, Sheet, changes, context, files, .id, runs (+124 more)
+Nodes (127): address, ADR-0009, ipcRelayHost(), الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 157. Screen tasks: an agent hands a computer a task in words, the computer does it, 81. A device says what it is and what stops its push; a name a person gives it stays (+119 more)
 
-### Community 35 - "FilePreviewPanel.tsx"
+### Community 39 - "server.ts"
 Cohesion: 0.02
-Nodes (127): RFC-4180, تلميعات من تجربة أدوات Gemini CLI, description, @corehub/contracts, @corehub/ui-tokens, @playwright/test, qrcode-generator, socket.io-client (+119 more)
+Nodes (116): signedInHub(), cleanup, hubCounts(), RFC-5737, الملفات والتأثير, المشكلة والهدف, 96. Who is asking: `X-Forwarded-For` only from a proxy the hub trusts, cli() (+108 more)
 
-### Community 36 - "audit/index.ts"
-Cohesion: 0.02
-Nodes (108): audit, audit_event (global, workspace nullable), job_event (global, workspace nullable), job (global, workspace nullable), Not stored, performance_snapshot (global), Queries the clients need, The jobs kernel (+100 more)
+### Community 40 - "HubFailure"
+Cohesion: 0.03
+Nodes (93): ChatExport, Refused, Details, Envelope, HubFailure, Kind, connection, decode (+85 more)
 
-### Community 37 - "Equatable"
-Cohesion: 0.02
-Nodes (102): Phase, launching, signedIn, signedOut, Band, danger, normal, warning (+94 more)
-
-### Community 38 - "models/adapters/index.ts"
+### Community 41 - "models/adapters/index.ts"
 Cohesion: 0.04
 Nodes (113): `models` — فعل البثّ ومنفذه, الملفات والتأثير, Call, Scripted, ANTHROPIC_VERSION, anthropicAdapter, anthropicChat(), AnthropicFrame (+105 more)
 
-### Community 39 - "EngineScope"
+### Community 42 - "local-runtime/service.ts"
 Cohesion: 0.03
-Nodes (71): القرار والموافقات, منفَّذ فعلًا (لم يعد 501), الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف (+63 more)
+Nodes (98): التسليم والخطوة التالية, العقد, الفحوص, المخاطر والرجوع, المشكلة والهدف, صفحة الجدولة تقرأ cron هرمز وتكتب فيه — وهرمز يفوز, ب) أسماء متغيّرات البيئة لكل مزوّد, JobWorker (+90 more)
 
-### Community 40 - "MainContent"
+### Community 43 - "fastify"
 Cohesion: 0.02
-Nodes (97): Animation, L10nKey, GlobalAgentScreen, .body, SearchScreen, .body, Session, String (+89 more)
+Nodes (102): إصلاح أمني: الاتصال اللحظي لا يُفتح بلا دخول، ولا يتابع إلا ما يحق للمتصل, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, جرد المساحات (+94 more)
 
-### Community 41 - "ModelsScreen.tsx"
-Cohesion: 0.03
-Nodes (125): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), catalogueNames(), failedNames(), failureReasons(), fallbackOf(), modelName(), ModelNames, ModelNamesContext (+117 more)
-
-### Community 42 - "ChatInsightUi.kt"
-Cohesion: 0.03
-Nodes (92): Band, DANGER, NORMAL, WARNING, ChatInsight, ChatInsightApi, DiffHunk, DiffLine (+84 more)
-
-### Community 43 - "models/service.ts"
+### Community 44 - "web/src/i18n/index.ts"
 Cohesion: 0.02
-Nodes (127): إضافة المزوّد من قائمة أنواع، ومزوّدون محلّيون، ومفتاح لا يُرفض أبدًا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+119 more)
+Nodes (126): fold(), pickerGroups, POPULAR_PLATFORMS, T, TRANSLATORS, Localised(), ../src/design/theme.js, applyPrefs() (+118 more)
 
-### Community 44 - "drainJobs"
+### Community 45 - "../src/tasks/TasksScreen.js"
+Cohesion: 0.03
+Nodes (124): الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+116 more)
+
+### Community 46 - "channel-conversations.ts"
+Cohesion: 0.03
+Nodes (90): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, محادثات تيليجرام وواتساب في قائمة المحادثات (للقراءة فقط), hermesChannelSourceOver() (+82 more)
+
+### Community 47 - "ref_node_crypto"
+Cohesion: 0.03
+Nodes (92): أدوات الهب ترفض طلبات محادثة الهب نفسها بعد ربطها ببوابة هرمز, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+84 more)
+
+### Community 48 - "TaskDetail.kt"
+Cohesion: 0.03
+Nodes (74): Seat, DateField(), FormBody(), FormField, FormFieldView(), FormKind, Choice, Date (+66 more)
+
+### Community 49 - "HubFiles.kt"
 Cohesion: 0.02
-Nodes (107): SpawnSignIn, dirs, GROK, KIMI, url(), ProfileArchiveRuntime, registerProfileTransfer(), fakeProfileRuntime (+99 more)
+Nodes (81): ChatAttachment, Attachment, CountingBody, Failed, FileKinds, FileLinks, FileOpen, MEDIA (+73 more)
 
-### Community 45 - "ChatControlsUi.kt"
+### Community 50 - "EngineScope"
+Cohesion: 0.05
+Nodes (42): منفَّذ فعلًا (لم يعد 501), العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, قرارات للمالك, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+34 more)
+
+### Community 51 - "ref_i18n_context_js"
 Cohesion: 0.03
-Nodes (82): agentsettingspatch, ApprovalField, ChatActions, ChatControls, Compressed, Compression, Agent, JsonElement (+74 more)
+Nodes (97): ChannelComposer(), sendErrorText(), sendUnavailableText(), HINT_STORAGE, readHintHidden(), Store, useChannelHintHidden(), writeHintHidden() (+89 more)
 
-### Community 46 - "this-computer.ts"
+### Community 52 - "sessions/service.ts"
 Cohesion: 0.03
-Nodes (94): ConsentAnswer, ConsentGate, ConsentQuestion, ADR-0025, AnswerDeps, deviceAnswers(), isRecord(), outcomeBody() (+86 more)
+Nodes (116): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), BackgroundSource, BackgroundStatus, UsageTotals, iso(), LIVE, runItem(), runStatus() (+108 more)
 
-### Community 47 - "../src/sessions/SessionList.js"
+### Community 53 - "ref_corehub_contracts"
 Cohesion: 0.03
-Nodes (120): ٣) و٤) الخريطة, ID(), ChannelComposer(), sendErrorText(), sendUnavailableText(), ChannelConversationView(), ChannelPicture(), ALL_PROFILES_KEY (+112 more)
+Nodes (101): القرار والموافقات, McpToolsPanel(), base64UrlToBytes(), browserEnvironment(), browserName(), BrowserPushError, browserPushState, deviceKey() (+93 more)
 
-### Community 48 - "ScheduleEditorBody"
+### Community 54 - "engine.ts"
 Cohesion: 0.03
-Nodes (59): EveryUnit, Days, Hours, Minutes, Modifier, ScheduleTrigger, problemText(), TriggerDraft (+51 more)
+Nodes (64): الملفات والتأثير, الملفات والتأثير, ActiveRun, agentRefOf(), allowedToolsOf(), EngineDeps, localisedError(), partOf() (+56 more)
 
-### Community 49 - "channel-conversations.ts"
+### Community 55 - "Contract decisions"
+Cohesion: 0.02
+Nodes (114): Locale, ADR 0017 — The product is named Core Hub, Alternatives rejected, Consequences, Context, Decision, 1. One registry: `locales/languages.json`, 2. Fallback, never a raw key (+106 more)
+
+### Community 56 - "MainContent"
 Cohesion: 0.03
-Nodes (88): RFC-6266, app_token (global), auth, channel_identity (global), login_lockout (global), Not in the database, Not stored, Queries the clients need (+80 more)
+Nodes (88): .header, AgentCard, .body, .statusKind, .statusPillKind, AgentPage, AgentPageHeader, .body (+80 more)
 
-### Community 50 - "hub-tools/service.ts"
+### Community 57 - "subscriptions.ts"
 Cohesion: 0.03
-Nodes (84): AcpMcpServer, HUB_KEY_ENV, HubOrigin, askDevice(), confined(), contentText(), DEVICE_ID, DEVICE_PATH (+76 more)
+Nodes (64): PATTERNS, redactSecrets(), ADR-0029, describeAcpError(), detailOf(), GATEWAY_SUBSCRIPTIONS, GatewaySignIn, CodexDeviceLogin (+56 more)
 
-### Community 51 - "ref_corehub_contracts"
+### Community 58 - "Lucide"
+Cohesion: 0.02
+Nodes (114): Lucide, activity, archive, archiveRestore, arrowDown, arrowLeft, arrowUp, arrowUpDown (+106 more)
+
+### Community 59 - "newUlid"
 Cohesion: 0.03
-Nodes (108): القرار والموافقات, McpToolsPanel(), base64UrlToBytes(), browserEnvironment(), browserName(), BrowserPushError, browserPushState, deviceKey() (+100 more)
+Nodes (92): الملفات والتأثير, الملفات والتأثير, newUlid(), TappedEvent, jobRunnerFor(), devicesModule, AddressVerdict, checkAddress() (+84 more)
 
-### Community 52 - "devices/index.ts"
+### Community 60 - "FilePreviewPanel.tsx"
 Cohesion: 0.03
-Nodes (97): الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 127. A run's phase, a workflow's failure alert, and one step tried with a sample, 81. A device says what it is and what stops its push; a name a person gives it stays, device (global), device_request (scoped), devices, Linked hubs (ADR 0026, DECISIONS §101; migration `0031`) (+89 more)
+Nodes (89): RFC-4180, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), 48. A conversation's files are listed and read inside its working folder, and previewed in a sandbox, CodeBlock(), fileForWord(), HIGHLIGHT, Markdown() (+81 more)
 
-### Community 53 - "../src/tasks/TasksScreen.js"
+### Community 61 - "shared/relay.ts"
 Cohesion: 0.04
-Nodes (98): الملفات والتأثير, القرار والموافقات, الملفات والتأثير, TASK_EVENTS, ADR-0028, AssignDialog(), ADR-0016, ARCHIVED_STATUS (+90 more)
+Nodes (66): CloudflaredError, cloudflaredPath(), ensureCloudflared(), EnsureOptions, fileFromTar(), sha256(), ForwarderLike, RelayManager (+58 more)
 
-### Community 54 - "View"
+### Community 62 - "Identifiable"
+Cohesion: 0.04
+Nodes (74): .body, SharedFile, .id, Argument, none, optional, required, Command (+66 more)
+
+### Community 63 - "ChatInsightModel"
 Cohesion: 0.03
-Nodes (86): LocationChoiceSection, .body, ChannelCard, ChannelFieldsSheet, ChannelModeSheet, .body, ChannelSettingsSheet, .body (+78 more)
+Nodes (92): ChatInsightModel, .running, Sheet, changes, context, files, .id, runs (+84 more)
 
-### Community 55 - "RoomsScreen.tsx"
+### Community 64 - "lib/errors.ts"
 Cohesion: 0.03
-Nodes (103): ROOM_EVENTS, JoinRoomDialog(), insertMention(), Mention, mentionQuery(), MentionSeat, mentionsIn(), suggest() (+95 more)
+Nodes (78): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, وحدة `auth`: الحساب الأول، الدخول، رموز التطبيق، الاقتران بـQR، المستخدمون، مساحات العمل, audit, audit_event (global, workspace nullable), job_event (global, workspace nullable) (+70 more)
 
-### Community 56 - "Contract decisions"
-Cohesion: 0.02
-Nodes (112): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, الملفات والتأثير, عقد الواجهة التأسيسي (OpenAPI + أحداث الوقت الحقيقي), العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+104 more)
-
-### Community 57 - "DestinationID"
+### Community 65 - "runner.ts"
 Cohesion: 0.03
-Nodes (80): DestinationID, about, account, .adminOnly, agentChannels, agentConfigFiles, agentJobs, agentManager (+72 more)
+Nodes (63): `packages/server/src/modules/agents/`, المشكلة والهدف, The direct agent (ADOPTION-BACKLOG §2.15), SUBAGENT_USAGE_SUFFIX, ApprovalOption, AgentDirectoryPort, AgentGatewayGrant, AgentGatewayQuotaFailure (+55 more)
 
-### Community 58 - "sessions"
-Cohesion: 0.03
-Nodes (105): sessions(), tasks(), 5. Direction of dependency, Modules (server), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+97 more)
-
-### Community 59 - "notFound"
-Cohesion: 0.05
-Nodes (20): Operations not reached from a phone screen, Segments, notFound(), Ack, badRequest(), layers, notFound(), readRoomId() (+12 more)
-
-### Community 60 - "Lucide"
-Cohesion: 0.02
-Nodes (113): Lucide, activity, archive, archiveRestore, arrowLeft, arrowUp, arrowUpDown, bell (+105 more)
-
-### Community 61 - "engine.ts"
-Cohesion: 0.05
-Nodes (41): `packages/server/src/modules/sessions/`, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات التي غيّرها كل تشغيل، مع الفروق, الملفات والتأثير (+33 more)
-
-### Community 62 - "HubFiles.kt"
-Cohesion: 0.03
-Nodes (52): ChatAttachment, Attachment, CountingBody, Failed, FileKinds, FileLinks, FileOpen, MEDIA (+44 more)
-
-### Community 63 - "RoomModel"
+### Community 66 - "RoomModel"
 Cohesion: 0.04
 Nodes (67): .body, HandoffStrip, .body, RoomActionLabel, RoomManagement, RoomMemorySection, .body, RoomMenu (+59 more)
 
-### Community 64 - "FilesPage"
-Cohesion: 0.04
-Nodes (65): .trailing, FileDownloads, .root, FileKinds, FileLinks, FileOpen, media, picture (+57 more)
-
-### Community 65 - "ScheduleDetailView"
+### Community 67 - "agents/index.ts"
 Cohesion: 0.03
-Nodes (76): ListFilter, ListPage, ListScaffold, .narrowed, PagedList, .hasMore, RowAction, Binding (+68 more)
+Nodes (83): الملفات والتأثير, agentEnvironment(), hostEnvNames(), checkCredentials(), CredentialError, identityValue(), PLATFORMS, platformSpec (+75 more)
 
-### Community 66 - "notify/index.ts"
-Cohesion: 0.04
-Nodes (81): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, خطافات الويب تستقبل أحداث الخادم فعلًا: طابور بمحاولات، وحقول البروفايلات والمحتوى والمحاولات، وعرض التسليمات, EmitTarget, RealtimeEnvelope (+73 more)
-
-### Community 67 - "rooms/service.ts"
-Cohesion: 0.04
-Nodes (73): DAY, HOUR, iso(), MINUTE, SECOND, Conductor, Dispatched, filePartsOf() (+65 more)
-
-### Community 68 - "profile-transfer.ts"
-Cohesion: 0.04
-Nodes (68): الملفات والتأثير, 34. Profile export and import are jobs in the caller's profile, t(), ArchiveError, ArchiveProblem, ArchiveReport, ArchiveRules, ArchiveSink (+60 more)
-
-### Community 69 - "terminal/index.ts"
-Cohesion: 0.04
-Nodes (61): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, طرفية ويب للمالك وحده (+53 more)
-
-### Community 70 - "agents/index.ts"
+### Community 68 - "DestinationID"
 Cohesion: 0.03
-Nodes (75): PLATFORMS, Channel, packages_server_src_modules_agents_channels_channelerror, TelegramBot, flagOf(), HERMES_COMPRESSION_DEFAULTS, HermesCompression, HermesCompressionError (+67 more)
+Nodes (73): DestinationID, about, account, .adminOnly, agentChannels, agentConfigFiles, agentJobs, agentManager (+65 more)
 
-### Community 71 - "propagation.ts"
+### Community 69 - "StatusPill"
+Cohesion: 0.03
+Nodes (68): Data, .body, RunRow, .body, .kind, .meta, ScheduleDetailView, .agentName (+60 more)
+
+### Community 70 - ".body"
 Cohesion: 0.04
-Nodes (78): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بوابة رسائل لكل بروفايل، وموافقات الاقتران، وإلغاء ربط واتساب, الملفات والتأثير (+70 more)
+Nodes (63): WorkflowEditorPage, .body, .checkRow, LimitProblem, cost, duration, step, StepRow (+55 more)
 
-### Community 72 - "inList"
+### Community 71 - "installer.ts"
+Cohesion: 0.03
+Nodes (83): اسم تطبيق سطح المكتب «Core Hub» بمسافة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+75 more)
+
+### Community 72 - "SessionListModel"
 Cohesion: 0.04
-Nodes (90): ADR-0001, bool(), EMPTY_ARRAY, EMPTY_OBJECT, globalColumns(), inList(), json(), scopedColumns() (+82 more)
+Nodes (56): .header, .agentChips, .facts, CategoryNaming, MoveToCategorySheet, .body, ProfileBadge, .body (+48 more)
 
-### Community 73 - "agentsModule"
-Cohesion: 0.06
-Nodes (88): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الملفات والتأثير, الملفات والتأثير, 38. A channel that pairs a device says whether it is linked; who may message the agent is approved in the profile, Push, accountNote(), credentialLink, credentialPlatform() (+80 more)
-
-### Community 74 - "hubCall"
-Cohesion: 0.06
-Nodes (29): StoredSession, hubCall(), Result, T, AdminTwoOps, hub, PushProvider, FilesOps (+21 more)
-
-### Community 75 - "AgentChannelsLinkPage"
+### Community 73 - "owner-access.test.ts"
 Cohesion: 0.04
-Nodes (63): AgentsListChannels200Response, AgentCardActions, .outcome, .running, Agent, AgentCardRules, Bool, Lucide (+55 more)
+Nodes (62): sealText(), unsealText(), can(), confirmKind, ConfirmMethod, ConfirmResult, encodePowershell(), ExecResult (+54 more)
 
-### Community 76 - ".dismiss"
+### Community 74 - "Color"
+Cohesion: 0.03
+Nodes (70): Axis, .folds, Bar, .id, Bool, CGFloat, Date, Double (+62 more)
+
+### Community 75 - "requireSqlite"
+Cohesion: 0.03
+Nodes (75): requireSqlite(), overrideDevices(), RelayChange, RelayHostState, fakeFcm, FakePushService, addFormats, ajv (+67 more)
+
+### Community 76 - "core.ts"
 Cohesion: 0.04
-Nodes (62): .body, DocumentEditor, .body, DocumentRules, Bool, Error, String, Void (+54 more)
+Nodes (54): ConsentGate, ConsentQuestion, PLUGIN_VERSION, AnswerDeps, deviceAnswers(), isRecord(), outcomeBody(), ScreenService (+46 more)
 
-### Community 77 - "updates/index.ts"
-Cohesion: 0.04
-Nodes (65): ContractIndex, ContractOperationInfo, createAjv(), createContractIndex(), build(), compile(), objectSchemaFor(), parametersOf() (+57 more)
-
-### Community 78 - "contextOf"
-Cohesion: 0.05
-Nodes (32): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بوابة Hermes الطرفية: لا يقتلها حفظ مفتاح، وسبب خروجها يظهر (+24 more)
-
-### Community 79 - "ChatViewModel.kt"
-Cohesion: 0.04
-Nodes (48): AgentInstall, agentkind, agentstatus, Outgoing, ChatMessage, ChatReducer, ChatSessionInfo, ChatState (+40 more)
-
-### Community 80 - "shared/relay.ts"
-Cohesion: 0.05
-Nodes (49): CloudflaredError, cloudflaredPath(), ensureCloudflared(), EnsureOptions, fileFromTar(), sha256(), ForwarderLike, RelayManager (+41 more)
-
-### Community 81 - "Identifiable"
-Cohesion: 0.05
-Nodes (55): Action, archive, block, complete, promote, queue, reopenReview, requestReview (+47 more)
-
-### Community 82 - "modules/agents/skills.ts"
-Cohesion: 0.05
-Nodes (74): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مكتبة مهارات Core Hub: مهارات جاهزة في كل بروفايل، ومنها مهارات للصور (+66 more)
-
-### Community 83 - "TaskDetailView"
-Cohesion: 0.04
-Nodes (61): CheckLinesSection, .body, CommentsSection, .body, HermesHistorySection, .body, SubtasksSection, .body (+53 more)
-
-### Community 84 - ".body"
-Cohesion: 0.05
-Nodes (50): LimitProblem, cost, duration, step, StepRow, .id, Binding, Bool (+42 more)
-
-### Community 85 - "channel-platforms.ts"
-Cohesion: 0.04
-Nodes (71): الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+63 more)
-
-### Community 86 - "README.md"
+### Community 77 - ".direct"
 Cohesion: 0.02
-Nodes (68): Agent Map — Core Hub, First reads (in order), graphify, Hard rules, Layout, What this is, Contributing to Core Hub, ADR 0003 — Contract first, clients generated (+60 more)
+Nodes (79): Adding or changing a provider's list, Keys, Shared models catalogue, The weekly watcher, 1. CLIProxyAPI's management API is on, for the hub alone, 2. A subscription is a provider row; its accounts are CLIProxyAPI's, 3. The provider's dialog reads CLIProxyAPI, 4. Hermes uses the hub's models (+71 more)
 
-### Community 87 - "icons.tsx"
+### Community 78 - "hubCall"
+Cohesion: 0.06
+Nodes (27): agentsettingspatch, StoredSession, hubCall(), Result, T, AdminTwoOps, hub, PushProvider (+19 more)
+
+### Community 79 - "L10n"
+Cohesion: 0.04
+Nodes (51): LanguageInfo, Languages, PseudoLocale, Bool, String, AppLanguage, .allCases, .base (+43 more)
+
+### Community 80 - "LiveTools.swift"
+Cohesion: 0.05
+Nodes (60): LiveToolsAPI, LiveToolsBackend, LogLevel, .api, debug, error, .id, info (+52 more)
+
+### Community 81 - "trigger-desk.ts"
+Cohesion: 0.04
+Nodes (61): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تصدير البروفايل واستيراده (المرحلة ٢ من ADR 0014), WORKFLOW_TRIGGER_PRESETS (+53 more)
+
+### Community 82 - "workflow-engine.ts"
+Cohesion: 0.04
+Nodes (75): المشكلة والهدف, part(), chatIdOf(), reachFailure(), resultOf(), SEND_PLATFORMS, sendProblems(), SendResult (+67 more)
+
+### Community 83 - "ChipButtonStyle"
+Cohesion: 0.05
+Nodes (59): RoomManage, RoomActionLabel, DictationLanguageList, .all, .body, .found, .reader, .suggested (+51 more)
+
+### Community 84 - "ChatControls"
+Cohesion: 0.04
+Nodes (33): Action, ARCHIVE, AUTO_TITLE, COMPRESS, DELETE, EXPORT, FORK, PIN (+25 more)
+
+### Community 85 - "BackgroundTasks.tsx"
 Cohesion: 0.03
-Nodes (81): الملفات والتأثير, الملفات والتأثير, الملفات والتأثير, destinationIcons, groupIcons, IconActivity, IconAgents, IconAlert (+73 more)
+Nodes (69): الاتصال بعد إعادة تحميل صفحة في الإعدادات: «متصل» لا «غير متصل», التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+61 more)
 
-### Community 88 - "trigger-desk.ts"
-Cohesion: 0.05
-Nodes (53): القرار والموافقات, WORKFLOW_TRIGGER_PRESETS, WorkflowDeliveryStatus, workflowTriggerDeliveries, WorkflowTriggerPreset, workflowTriggers, workflowTriggerSeen, Scope (+45 more)
-
-### Community 89 - "AgentsTwoOps"
+### Community 86 - "String"
 Cohesion: 0.04
-Nodes (38): AgentsTwoOps, JsonElement, McpServerPatch, PendingWrite, Result, T, channelreplyheaderwrite, channelsettingswrite (+30 more)
+Nodes (48): Action, archive, autoTitle, compress, delete, export, fork, pin (+40 more)
 
-### Community 90 - "unit/updates.test.ts"
-Cohesion: 0.05
-Nodes (67): asarPackageJson(), checkAsar(), checkMsix(), [command, ...args], expect(), problems, checkFeedsIn(), collect() (+59 more)
-
-### Community 91 - "report.ts"
+### Community 87 - "presets.ts"
 Cohesion: 0.04
-Nodes (61): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 50. Usage and Skills usage are typed reports aggregated on the hub; a number only where one was measured, ../src/chat/ConversationBar.js, BAR_INLINE_MIN, barLayout(), ConversationBarBody(), ConversationBarProps, ADR-0016 (+53 more)
+Nodes (60): ADR 0015 — Hermes's dashboard is an internal API, started on demand, Alternatives rejected, Consequences, Context, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), ContractIndex, ContractOperationInfo, createAjv() (+52 more)
 
-### Community 92 - "workflow-engine.ts"
-Cohesion: 0.05
-Nodes (67): المشكلة والهدف, moneyOfMicro(), chatIdOf(), reachFailure(), resultOf(), SEND_PLATFORMS, sendProblems(), SendResult (+59 more)
-
-### Community 93 - "FilesRules"
+### Community 88 - "HermesDashboard"
 Cohesion: 0.04
-Nodes (38): BadName, Copy, FilesRules, HubError, HubFile, java, Session, MakeFolder (+30 more)
+Nodes (49): Decision, التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, لوحة هرمز كواجهة داخلية تُشغَّل عند الطلب, bins, boot() (+41 more)
 
-### Community 94 - "L10n"
-Cohesion: 0.05
-Nodes (44): LanguageInfo, Languages, PseudoLocale, Bool, String, AppLanguage, .allCases, .base (+36 more)
-
-### Community 95 - "sessions/trajectory.ts"
-Cohesion: 0.04
-Nodes (64): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تبويب «المسار» (Trajectory) لكل محادثة (+56 more)
-
-### Community 96 - "newUlid"
+### Community 89 - "agents/channels.ts"
 Cohesion: 0.06
-Nodes (66): newUlid(), bodyHash(), bodyText(), canonical(), compactFingerprint(), fingerprint(), generateKeys(), isPublicKey() (+58 more)
+Nodes (73): الملفات والتأثير, الملفات والتأثير, 33. An agent's pages are addressed by the agent's id; the contract does not move with the menu, credentialPlatform(), Channel, ChannelField, ChannelLink, ChannelWrite (+65 more)
 
-### Community 97 - "rememberDictation"
+### Community 90 - "ModuleDb"
 Cohesion: 0.04
-Nodes (34): Keyboards, PhoneLanguages, rememberDictation(), HubSpeech, Ready, VoiceRoute, HUB, PHONE (+26 more)
+Nodes (57): الإعدادات ← الأسرار: للمالك وحده، بكلمة المرور في كل فتح, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+49 more)
 
-### Community 98 - "DesktopController"
+### Community 91 - "ModelsScreen.tsx"
+Cohesion: 0.05
+Nodes (73): AgentSettingsScreen(), APPROVAL_FIELDS, APPROVAL_TONES, ApprovalControl, ApprovalField, composerModelOptions(), findApprovalMode(), ADR-0002 (+65 more)
+
+### Community 92 - "AgentsService"
+Cohesion: 0.08
+Nodes (24): القرار والموافقات, الملفات والتأثير, ما يعمل فعلًا وما يعمل ضد بدائل فقط, الملفات والتأثير, `agents` — الوكيل والمحوّل, القرار والموافقات, الجولة الثالثة (preview.37): Codex في محادثة جديدة لم يمرّ بالبوابة, stateInvalid() (+16 more)
+
+### Community 93 - "modules/agents/skills.ts"
+Cohesion: 0.06
+Nodes (71): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مكتبة مهارات Core Hub: مهارات جاهزة في كل بروفايل، ومنها مهارات للصور (+63 more)
+
+### Community 94 - "dsh-plugin/src/index.ts"
+Cohesion: 0.04
+Nodes (55): الملفات والتأثير, ASK_WAIT_MS, ASK_WAIT_WITH_JOB_MS, failure(), OUTPUT_SCHEMA, quote(), registerAskTools(), render() (+47 more)
+
+### Community 95 - "cli/src/main.ts"
+Cohesion: 0.05
+Nodes (69): CommandSpec, sessionTitle(), agentsGetCommand, agentsInstallCommand, agentsListCommand, agentsRemoveCommand, jobCommand(), KINDS (+61 more)
+
+### Community 96 - "src/hub.ts"
+Cohesion: 0.04
+Nodes (53): المخاطر والرجوع, 21. Three owners of settings, three resources, Agent, AgentBridge, AgentBridgeOptions, AgentSettings, HARNESS_MARK, hubText() (+45 more)
+
+### Community 97 - "RoomsTest"
+Cohesion: 0.05
+Nodes (32): approval, Mention, Query, RoomMentions, Seat, ChatMessage, Envelope, KSerializer (+24 more)
+
+### Community 98 - "RoomsScreen.tsx"
+Cohesion: 0.05
+Nodes (68): ROOM_EVENTS, insertMention(), Mention, mentionQuery(), MentionSeat, mentionsIn(), suggest(), ROOM_PAGE (+60 more)
+
+### Community 99 - "SchedulesService"
 Cohesion: 0.07
-Nodes (13): AutoInstaller, DesktopController, micStatus(), thisMachine(), ProxyServer, UpdateCheck, isolate(), WelcomeResult (+5 more)
+Nodes (18): الملفات والتأثير, القرار والموافقات, القرار والموافقات, 121. The editor's live check takes a drawing that has no name yet (`WorkflowCheck`), 52. A workflow is drawn against the hub's own check, and a run says what each step produced, conflict(), refusedByHermesCron(), cancelWorkflowRunNow() (+10 more)
 
-### Community 99 - "ModelLogic"
-Cohesion: 0.06
-Nodes (34): CatalogueNote, failed, fallback, fromAccount, refreshing, ModelLogic, Bool, IndexSet (+26 more)
-
-### Community 100 - "RoomManageTest"
-Cohesion: 0.06
-Nodes (27): Action, ARCHIVE, CLEAR_CONTEXT, DELETE, LEAVE, RENAME, SETTINGS, UNARCHIVE (+19 more)
-
-### Community 101 - "models/schema.ts"
+### Community 100 - "What works today"
 Cohesion: 0.04
-Nodes (45): المخاطر والرجوع, AuxiliaryTask, withImageCapability(), API_MODES, AUTH_KINDS, AuthKind, CATALOGUE_STATUSES, CatalogueStatus (+37 more)
+Nodes (65): 1. A second agent of the hub's own: `hermes-helper`, 2. It never runs through Hermes, 3. Three levels per conversation, asked at the start, 4. Secrets stay on the machine, 5. Limits, 6. Entry points, Decision, القرار والموافقات (+57 more)
 
-### Community 102 - "FormField"
-Cohesion: 0.05
-Nodes (50): FormField, .id, FormKind, choice, date, multiline, number, secret (+42 more)
-
-### Community 103 - "gateway.ts"
-Cohesion: 0.06
-Nodes (37): الجولة الثانية (preview.36، 2026-09-30 مساءً), سجل المالك (preview.44): مسار Claude في CLIProxyAPI وحده يرفض؛ Claude Code على نموذج Google يذهب طريق Chat, 148. A provider's refusal said for what it is: no capacity and a passing limit are not a spent quota; the chat hears what the gateway is doing, CliproxyUnavailable, GatewayUpstream, upstreamModel(), answerHeaders(), answerQuota() (+29 more)
-
-### Community 104 - "sessions/service.ts"
-Cohesion: 0.05
-Nodes (63): UsageTotals, channelLabel(), ChannelRead, continuationTitle(), fill(), peerOf(), spanOf(), stamp() (+55 more)
-
-### Community 105 - "RoomsTest"
-Cohesion: 0.05
-Nodes (25): Mention, Query, RoomMentions, Seat, ChatMessage, Envelope, KSerializer, Message (+17 more)
-
-### Community 106 - "app.js"
-Cohesion: 0.05
-Nodes (59): binary, pkg, require, result, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+51 more)
-
-### Community 107 - "PeerCard"
-Cohesion: 0.05
-Nodes (45): DateField(), FormField, FormOption, FormProblem, formProblemText(), FormRules, FormSheet(), java (+37 more)
-
-### Community 108 - "shared/config.ts"
-Cohesion: 0.05
-Nodes (58): ConfigStore, parseConfigLanguage(), chosen, paths, pendingLinks, ADR-0029, bounds(), DEFAULT_WINDOW (+50 more)
-
-### Community 109 - "McpEditorSheet"
-Cohesion: 0.05
-Nodes (53): DictationLanguageList, .all, .body, .found, .reader, .suggested, Bool, String (+45 more)
-
-### Community 110 - "ModuleDb"
+### Community 101 - "Composer.tsx"
 Cohesion: 0.04
-Nodes (50): 1. Two pieces: our gateway in front, CLIProxyAPI behind it, 2. Routes (loopback only, not the hub's API port), 3. Tokens, 4. Model selection: aliases resolved per turn, 5. Model source per agent, 6. Usage, 7. Shipping CLIProxyAPI, ADR 0029 — The model gateway: every coding agent runs on any model connected once in the hub (+42 more)
+Nodes (54): Inspirations ledger, ما نأخذه ومتى, HANDOFF_TTL_MS, Slot, takeHandOff(), attachmentKeys, AttachmentRef, attachmentsOf() (+46 more)
 
-### Community 111 - "ProfileGateways"
-Cohesion: 0.06
-Nodes (33): التسليم والخطوة التالية, الصورة تحمل اعتماديات قناتي تيليجرام وواتساب, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+25 more)
+### Community 102 - "Hub.kt"
+Cohesion: 0.04
+Nodes (46): apiBase(), AuthInterceptor, BearerInterceptor, HttpClients, OkHttpClient, StoredSession, RefreshPolicy, TokenRefresher (+38 more)
 
-### Community 112 - "cli/src/main.ts"
-Cohesion: 0.06
-Nodes (58): CommandSpec, sessionTitle(), agentsGetCommand, agentsInstallCommand, agentsListCommand, agentsRemoveCommand, jobCommand(), KINDS (+50 more)
-
-### Community 113 - "sessions/schema.ts"
+### Community 103 - "adapters/hermes-helper.ts"
 Cohesion: 0.05
-Nodes (40): ModuleDatabase, CategoryInput, CategoryRow, CategoryScope, MAX_CATEGORIES, nameKeyOf(), reorder(), SessionCategories (+32 more)
+Nodes (42): ADR 0031 — The Hermes helper: a small agent of the hub's own that looks into Hermes and, when allowed, fixes it, Consequences, Context, 4. Smoke checklist, The Hermes runtime (ADR 0008, ADR 0010), ChatMessage, ChatToolCall, clip() (+34 more)
 
-### Community 114 - "AsyncContent"
+### Community 104 - "FilesRules"
+Cohesion: 0.04
+Nodes (37): BadName, Copy, FilesRules, HubError, HubFile, java, MakeFolder, Move (+29 more)
+
+### Community 105 - "RoomsTests"
 Cohesion: 0.05
-Nodes (51): LabeledField, .body, LoginScreen, .body, .divider, .header, .pairingSection, .passwordSection (+43 more)
+Nodes (38): ChatStateTests, ChatState, Envelope, Fixture, Any, Approval, Bool, Choice (+30 more)
 
-### Community 115 - "RoomsTests"
-Cohesion: 0.06
-Nodes (32): ChatStateTests, ChatState, Envelope, Fixture, Any, Approval, Bool, Choice (+24 more)
+### Community 106 - "inList"
+Cohesion: 0.05
+Nodes (68): ADR-0001, bool(), EMPTY_ARRAY, EMPTY_OBJECT, globalColumns(), inList(), json(), scopedColumns() (+60 more)
 
-### Community 116 - ".direct"
+### Community 107 - "workflowEngineFor"
 Cohesion: 0.03
-Nodes (59): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, صف الوكلاء للمثبَّت فقط، وتغيير الوكيل تفريع، والجلسات تسمّي نفسها, التسليم والخطوة التالية (+51 more)
+Nodes (54): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سير العمل يعمل: خطوات ينفّذها المحرّك وخطوات ينفّذها وكيل (+46 more)
 
-### Community 117 - "mcp-oauth.ts"
-Cohesion: 0.06
-Nodes (46): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ربط خادم MCP عبر OAuth من الواجهة (ClickUp وأمثاله) (+38 more)
-
-### Community 118 - "schedules/service.ts"
-Cohesion: 0.05
-Nodes (60): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, فحص سير عمل جديد قبل تسميته, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+52 more)
-
-### Community 119 - "run-changes.ts"
-Cohesion: 0.05
-Nodes (47): ActiveRun, CONTEXT, countApart(), diffTexts(), hunksOf(), isBinary(), LineDiff, linesOf() (+39 more)
-
-### Community 120 - "hub-gateway.test.ts"
+### Community 108 - "catalog/index.ts"
 Cohesion: 0.04
-Nodes (56): GATEWAY_MAIN_MODEL, GATEWAY_SMALL_MODEL, ADR-0029, CliproxyLease, CliproxyOptions, CliproxyState, cliproxyConfig(), CliproxyConfigInput (+48 more)
+Nodes (53): NEVER_PASSED, claudeCode, ADR-0002, ADR-0029, codex, ADR-0029, direct, ADR-0006 (+45 more)
 
-### Community 121 - "Composer"
-Cohesion: 0.05
-Nodes (51): AnyTransition, ApprovalCard, .decisionControls, .isQuestion, .questionControls, ApprovalChoices, Composer, .canSend (+43 more)
-
-### Community 122 - "XCTestCase"
-Cohesion: 0.04
-Nodes (40): DemoHubTests, AppLanguage, McpOAuthRulesTests, ContentDirectionTests, SwipeToReplyTests, TaskDetailTests, Missing, .description (+32 more)
-
-### Community 123 - "RoomViewModel"
+### Community 109 - "DesktopController"
 Cohesion: 0.07
+Nodes (14): AutoInstaller, DesktopController, thisMachine(), MenuUpdates, ProxyServer, UpdateCheck, withRemote(), randomToken() (+6 more)
+
+### Community 110 - "modules/devices/peers.ts"
+Cohesion: 0.06
+Nodes (65): bodyHash(), bodyText(), canonical(), compactFingerprint(), fingerprint(), generateKeys(), isPublicKey(), JOIN_RECIPIENT (+57 more)
+
+### Community 111 - "controller.ts"
+Cohesion: 0.06
+Nodes (58): feedOptions, InstallCheck, PendingUpdate, ControllerPaths, micStatus(), ADR-0009, ADR-0022, ADR-0025 (+50 more)
+
+### Community 112 - "release-assets.test.ts"
+Cohesion: 0.04
+Nodes (65): asarPackageJson(), checkAsar(), checkMsix(), [command, ...args], expect(), problems, args, cli (+57 more)
+
+### Community 113 - ".image"
+Cohesion: 0.03
+Nodes (63): AgentMarks, Set, String, ADR 0009 — The desktop app has two modes and never bundles Hermes, Consequences, Context, Decision, ADR 0021 — Local mode: the embedded hub, and the Hermes it finds (+55 more)
+
+### Community 114 - "mcp-oauth.ts"
+Cohesion: 0.06
+Nodes (49): العقد, الملفات والتأثير, أدوات خادم MCP بلا ضغط «اختبار» كل مرة، واختيار الأدوات المسموحة للوكيل, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+41 more)
+
+### Community 115 - "propagation.ts"
+Cohesion: 0.05
+Nodes (59): الملفات والتأثير, الملفات والتأثير, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المزوّد لكل البروفايلات أو لبروفايل واحد، واختيار النموذج لكل بروفايل, المشكلة والهدف (+51 more)
+
+### Community 116 - "tasks/index.ts"
+Cohesion: 0.06
+Nodes (58): الملفات والتأثير, الملفات والتأثير, registerSchedulerWork(), addWorktree(), checkRepository(), createGit(), excludeRunFiles(), Git (+50 more)
+
+### Community 117 - "icons.tsx"
+Cohesion: 0.03
+Nodes (71): destinationIcons, groupIcons, IconActivity, IconAgents, IconAlert, IconApproval, IconArchive, IconArrowDown (+63 more)
+
+### Community 118 - "FormField"
+Cohesion: 0.05
+Nodes (49): FormField, .id, FormKind, choice, date, multiline, number, secret (+41 more)
+
+### Community 119 - "agents/service.ts"
+Cohesion: 0.04
+Nodes (50): الملفات والتأثير, AgentAvatars, packages_server_src_modules_agents_catalog_index_pinnedversion, GATEWAY_MAIN_MODEL, GATEWAY_SMALL_MODEL, ADR-0029, agentDirectory(), agentStatus() (+42 more)
+
+### Community 120 - "ref_yaml"
+Cohesion: 0.05
+Nodes (38): BridgeEvent, BridgeItem, BridgeListener, ChannelBridge, ChannelBridgeDeps, MAX_WAIT_SECONDS, POLLER_FRESH_MS, Waiter (+30 more)
+
+### Community 121 - "RoomManageTest"
+Cohesion: 0.06
+Nodes (26): Action, ARCHIVE, CLEAR_CONTEXT, DELETE, LEAVE, RENAME, SETTINGS, UNARCHIVE (+18 more)
+
+### Community 122 - "main/programs.ts"
+Cohesion: 0.05
+Nodes (30): ConsentAnswer, ConsentGate, ConsentQuestion, ADR-0025, HelperServerOptions, PROFILE_HEADER, CLIENT_PROTOCOL_VERSION, McpCallResult (+22 more)
+
+### Community 123 - "hermes-webhooks.ts"
+Cohesion: 0.06
+Nodes (57): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نقل صورة المركز إلى هرمز v0.22.5 (0.22.5) (+49 more)
+
+### Community 124 - "README.md"
+Cohesion: 0.03
+Nodes (55): Agent Map — Core Hub, First reads (in order), graphify, Hard rules, Layout, What this is, Contributing to Core Hub, ADR 0003 — Contract first, clients generated (+47 more)
+
+### Community 125 - "DictationUi"
+Cohesion: 0.06
+Nodes (21): DictationLanguage, Script, ARABIC, CYRILLIC, DEVANAGARI, GREEK, HAN, HANGUL (+13 more)
+
+### Community 126 - "tasksModule"
+Cohesion: 0.09
+Nodes (18): الملفات والتأثير, الملفات والتأثير, الملفات والتأثير, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, Under the agent (entered from an Agent Manager card) (+10 more)
+
+### Community 127 - "Composer"
+Cohesion: 0.05
+Nodes (53): AnyTransition, ApprovalCard, .body, .decisionControls, .isQuestion, .questionControls, ApprovalChoices, Composer (+45 more)
+
+### Community 128 - "ProfileRules"
+Cohesion: 0.05
+Nodes (22): Exported, HubError, Job, User, PeopleRules, ProfileRules, Reach, EVERY (+14 more)
+
+### Community 129 - "workspace-files.ts"
+Cohesion: 0.08
+Nodes (37): ByteRangeAnswer, byteRangeOf(), rangeNotSatisfiable(), rangeReply(), RFC-9110, checkName(), EntryKind, etagOf() (+29 more)
+
+### Community 130 - "AgentCardActions"
+Cohesion: 0.05
+Nodes (46): AgentCardActions, .body, .outcome, .running, Agent, AgentCardRules, Bool, Job (+38 more)
+
+### Community 131 - "RoomViewModel"
+Cohesion: 0.06
 Nodes (23): Project, Room, RoomManage, RoomMemory, RoomPatch, Seat, SeatPatch, RoomActions (+15 more)
 
-### Community 124 - "audit/live.ts"
+### Community 132 - "TaskDetailView"
 Cohesion: 0.05
-Nodes (37): الملفات والتأثير, cpuTimesOf(), HermesProcessInfo, HermesProcessKind, HistoryPoint, LIVE_HISTORY_POINTS, LIVE_INTERVAL_SECONDS, LivePerformance (+29 more)
+Nodes (50): CheckLinesSection, .body, CommentsSection, .body, HermesHistorySection, .body, SubtasksSection, .body (+42 more)
 
-### Community 125 - "schedules/index.ts"
+### Community 133 - "page.ts"
 Cohesion: 0.06
-Nodes (60): الملفات والتأثير, ULID_PATTERN, cleanConversationId(), CONVERSATION_MODES, conversationProblems(), conversationTemplates(), isConversationId(), isTemplate() (+52 more)
+Nodes (54): Answer(), directBlocks(), labelCache, markdownLabels(), packages_dsh_plugin_src_client_api_settingspatch, packages_dsh_plugin_src_client_api_statusview, browserLanguages(), CommandCardProps (+46 more)
 
-### Community 126 - "mcp.ts"
+### Community 134 - "sessions"
+Cohesion: 0.05
+Nodes (58): answers(), sessions(), tasks(), Modules (server), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات (+50 more)
+
+### Community 135 - "this-computer.ts"
+Cohesion: 0.06
+Nodes (25): DeviceLink, DeviceLinkOptions, DeviceRequestView, HelperReport, LinkStatus, MAX_SEND_BYTES, MIME, mimeOf() (+17 more)
+
+### Community 136 - ".call"
+Cohesion: 0.06
+Nodes (34): CGRect, Path, FilesOps, FilesRules, PromptKind, copy, move, newFile (+26 more)
+
+### Community 137 - "channel-platforms.ts"
+Cohesion: 0.06
+Nodes (57): AccountIdentity, accountNote(), CredentialKind, credentialLink, CredentialSpec, credentialsPresent(), DISCORD_OPTIONS, displayOptions() (+49 more)
+
+### Community 138 - "mcp.ts"
 Cohesion: 0.08
 Nodes (43): CODING_AGENT_MCP, CodingAgentMcpOptions, CodingAgentMcpStore, inside(), isBlock(), Located, managesCodingAgentMcp(), McpFileSpec (+35 more)
 
-### Community 127 - ".call"
+### Community 139 - "TasksTwoTest"
 Cohesion: 0.06
-Nodes (33): CGRect, Path, FilesOps, FilesRules, PromptKind, copy, move, newFile (+25 more)
+Nodes (26): BulkRules, CheckLines, Kind, CONSTRAINTS, DONE, BulkResult, Project, ProjectStatus (+18 more)
 
-### Community 128 - "runner.ts"
-Cohesion: 0.04
-Nodes (48): The direct agent (ADOPTION-BACKLOG §2.15), ApprovalOption, AgentDirectoryPort, AgentGatewayGrant, AgentGatewayQuotaFailure, AgentGatewayTurn, AgentGatewayUsage, AgentInfo (+40 more)
+### Community 140 - "TaskRules"
+Cohesion: 0.05
+Nodes (34): BulkRules, CheckLines, Kind, constraints, done, ProjectRules, SubtaskRules, Bool (+26 more)
 
-### Community 129 - "welcome.ts"
-Cohesion: 0.07
-Nodes (41): apps_desktop_src_i18n_ar, CATALOGUES, ADR-0028, apps_desktop_src_i18n_en, appMenuTemplate(), MenuActions, MenuUpdates, T (+33 more)
-
-### Community 130 - "controller.ts"
+### Community 141 - "ProviderDetailView"
 Cohesion: 0.06
-Nodes (48): feedOptions, InstallCheck, PendingUpdate, ControllerPaths, sealText(), ADR-0009, ADR-0022, ADR-0025 (+40 more)
+Nodes (39): ProviderAccountsSection, .body, SubscriptionVendorsSection, .body, Bool, Date, Provider, ProviderScope (+31 more)
 
-### Community 131 - "image-edit/scripts/image_api.py"
+### Community 142 - "agents/memory.ts"
+Cohesion: 0.05
+Nodes (57): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة الذاكرة تقرأ وتكتب حيث يقرأ هرمز ويكتب, التسليم والخطوة التالية (+49 more)
+
+### Community 143 - "report.ts"
+Cohesion: 0.06
+Nodes (49): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 50. Usage and Skills usage are typed reports aggregated on the hub; a number only where one was measured, TEXT_SCALES, usePreferences(), useSavePreferences(), DisplayTab(), ADR-0028, activeDays() (+41 more)
+
+### Community 144 - "schedules/service.ts"
+Cohesion: 0.05
+Nodes (60): الملفات والتأثير, المشكلة والهدف, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), ULID_PATTERN, cleanConversationId(), CONVERSATION_MODES, conversationProblems(), conversationTemplates() (+52 more)
+
+### Community 145 - "image-generate/scripts/image_api.py"
 Cohesion: 0.07
 Nodes (59): datetime, mimetypes, os, call(), chat_call(), chat_images(), check_images(), codex_account() (+51 more)
 
-### Community 132 - "AgentsService"
-Cohesion: 0.10
-Nodes (11): الملفات والتأثير, `agents` — الوكيل والمحوّل, المشكلة والهدف, الجولة الثالثة (preview.37): Codex في محادثة جديدة لم يمرّ بالبوابة, stateInvalid(), AgentRow, AgentSettingsRow, ContractAgent (+3 more)
+### Community 146 - ".code"
+Cohesion: 0.03
+Nodes (54): RoomLinks, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+46 more)
 
-### Community 133 - "NavigationParityTest"
+### Community 147 - "commands/chat.ts"
+Cohesion: 0.06
+Nodes (43): BY_NUMBER, Decision, DECISION_OF, DECISIONS, parseAnswer(), parseDecision(), belongsToSession(), Chunk (+35 more)
+
+### Community 148 - "ChatViewModel"
 Cohesion: 0.04
-Nodes (24): Route, Session, SearchHits, ResourceRef, Route, SettingsList, Assignee, BadgeTone (+16 more)
+Nodes (26): HubAttachmentBackend, ChatNotice, ChatUi, ChatViewModel, Compressed, Compressing, Approval, ApprovalDecision (+18 more)
 
-### Community 134 - "String"
-Cohesion: 0.07
-Nodes (28): ApprovalField, ApprovalState, loading, ready, unsupported, ChatActions, ChatControls, ChatControlsModel (+20 more)
-
-### Community 135 - "FilesTool.tsx"
+### Community 149 - "main/helper.ts"
 Cohesion: 0.06
-Nodes (49): Schemas, HastElement, HastNode, HastText, highlight(), HIGHLIGHT_LIMIT, lowlight, render() (+41 more)
+Nodes (45): AnswerDeps, deviceAnswers(), isRecord(), outcomeBody(), ADR-0025, callTool(), HelperEnv, HelperServer (+37 more)
 
-### Community 136 - "AgentSettingsEditPage"
+### Community 150 - "ProfileGateways"
 Cohesion: 0.08
-Nodes (33): AgentSignInSection, .body, CompressionSection, .body, PendingWriteRow, PendingWritesSection, .body, SettingTextSheet (+25 more)
+Nodes (22): التسليم والخطوة التالية, الصورة تحمل اعتماديات قناتي تيليجرام وواتساب, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+14 more)
 
-### Community 137 - "What works today"
-Cohesion: 0.05
-Nodes (53): أدوات هرمز الحيّة: فحص خادم MCP، ربط القناة برمز QR، واستيراد حزمة مهارات, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+45 more)
-
-### Community 138 - "schedule-runs.ts"
-Cohesion: 0.07
-Nodes (32): القرار والموافقات, 35. The hub fires its own schedules; a workflow step can wait for a person, 13. Schedules keep their own tick ledger (`schedule_runs`), Fired, HOLD, reasonOf(), REPLACED, RESTARTED (+24 more)
-
-### Community 139 - "sign-in.ts"
-Cohesion: 0.05
-Nodes (45): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, قائمة نماذج اشتراك ChatGPT كاملة: نسأل بإصدار Codex CLI لا بـ 0.0.0 (+37 more)
-
-### Community 140 - "chat.ts"
-Cohesion: 0.07
-Nodes (48): BY_NUMBER, Decision, DECISION_OF, DECISIONS, parseAnswer(), parseDecision(), belongsToSession(), Chunk (+40 more)
-
-### Community 141 - "WorkflowFlowRules"
+### Community 151 - "profile-transfer.test.ts"
 Cohesion: 0.06
-Nodes (16): android, java, BadgeTone, WorkflowRun, WorkflowTriggerDelivery, WorkflowTriggerDeliveryStatus, WorkflowFlowRules, Dispatcher (+8 more)
+Nodes (41): out(), root, ProfileArchiveRefusal, ProfileArchiveRuntime, registerProfileTransfer(), fakeProfileRuntime, ADR-0014, header() (+33 more)
 
-### Community 142 - "SchedulesService"
+### Community 152 - "Combobox.tsx"
+Cohesion: 0.05
+Nodes (49): 1. Where it is offered, 2. Two kinds of Ollama, 3. What is downloaded, 4. Models, 5. Lifecycle, ADR 0032 — Local models: the desktop hub installs, runs and manages Ollama, Consequences, Context (+41 more)
+
+### Community 153 - "AgentSettingsEditPage"
 Cohesion: 0.08
-Nodes (5): الملفات والتأثير, القرار والموافقات, registerScheduleRunner(), updateThroughHermes(), SchedulesService
+Nodes (33): AgentSignInSection, .body, CompressionSection, .body, PendingWriteRow, .body, PendingWritesSection, .body (+25 more)
 
-### Community 143 - "sessions/files.ts"
+### Community 154 - "ModelLogic"
+Cohesion: 0.07
+Nodes (26): CatalogueNote, failed, fallback, fromAccount, refreshing, ModelLogic, Bool, JSONValue (+18 more)
+
+### Community 155 - "shared/config.ts"
+Cohesion: 0.07
+Nodes (46): ConfigStore, parseConfigLanguage(), chosen, paths, pendingLinks, ADR-0029, bounds(), DEFAULT_WINDOW (+38 more)
+
+### Community 156 - "schedule-runs.ts"
+Cohesion: 0.07
+Nodes (31): القرار والموافقات, 40. A schedule says whether a missed time runs, and what happens when its previous run is still going, Fired, HOLD, reasonOf(), REPLACED, RESTARTED, ScheduleRunPorts (+23 more)
+
+### Community 157 - "sign-in.ts"
+Cohesion: 0.05
+Nodes (44): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, قائمة نماذج اشتراك ChatGPT كاملة: نسأل بإصدار Codex CLI لا بـ 0.0.0 (+36 more)
+
+### Community 158 - "shared/programs.ts"
+Cohesion: 0.07
+Nodes (47): claudeDesktopDir(), claudeDesktopDirs(), discoverPrograms(), discoveryFiles(), extensions(), isRecord(), parse(), pathFor() (+39 more)
+
+### Community 159 - "screen.ts"
 Cohesion: 0.06
-Nodes (49): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, معاينة ملفات المحادثة بجانبها (+41 more)
+Nodes (39): إضافة DeepSeek Harness على الهارنس 0.3.0-rc.4, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+31 more)
 
-### Community 144 - "ChatViewModel"
-Cohesion: 0.04
-Nodes (26): ChatNotice, ChatUi, ChatViewModel, Compressed, Compressing, Approval, ApprovalDecision, QueuedMessage (+18 more)
-
-### Community 145 - "image-generate/scripts/image_api.py"
+### Community 160 - "image-edit/scripts/image_api.py"
 Cohesion: 0.08
 Nodes (53): call(), chat_call(), chat_images(), check_images(), codex_account(), codex_call(), codex_credentials(), codex_draw() (+45 more)
 
-### Community 146 - "block.ts"
+### Community 161 - "ChannelSendRules"
 Cohesion: 0.06
-Nodes (32): BridgeEvent, BridgeItem, BridgeListener, ChannelBridge, ChannelBridgeDeps, MAX_WAIT_SECONDS, POLLER_FRESH_MS, Waiter (+24 more)
+Nodes (36): ChannelChat, ChannelBottom, composer, readOnly, unavailable, ChannelSending, ChannelSendRefusal, channel (+28 more)
 
-### Community 147 - "lucide-web.mjs"
-Cohesion: 0.04
-Nodes (49): ADR 0016 — Lists gather every profile; the top selector is the profile you are in, Consequences, Context, Decision, Stages, The owner's words (2026-09-24), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+41 more)
+### Community 162 - "RealtimeClient"
+Cohesion: 0.08
+Nodes (26): RealtimeClient, .state, RealtimeError, offline, refused, timedOut, RealtimeNamespace, Any (+18 more)
 
-### Community 148 - "workspace-files.ts"
-Cohesion: 0.11
-Nodes (29): ByteRangeAnswer, byteRangeOf(), rangeNotSatisfiable(), rangeReply(), RFC-9110, checkName(), EntryKind, etagOf() (+21 more)
-
-### Community 149 - "subscriptions.ts"
-Cohesion: 0.09
-Nodes (28): redactSecrets(), GatewaySignIn, ManagementCredential, accountMarker(), bucketsOf(), CheckFailure, CLAUDE_WINDOWS, ContractUsageWindow (+20 more)
-
-### Community 150 - "device-cards.test.tsx"
+### Community 163 - "The kit (owner decision, 2026-09-22)"
 Cohesion: 0.05
-Nodes (44): الاتصال بعد إعادة تحميل صفحة في الإعدادات: «متصل» لا «غير متصل», التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, الملفات والتأثير, ../src/realtime/context.js (+36 more)
+Nodes (35): الطقم (جديد في `packages/web/src/ui/`), تغييرات سلوك ظاهرة للمستخدم (مقصودة), أخطاء حقيقية ظهرت أثناء العمل وأُصلحت, الملفات والتأثير, ٢) الملحن يتوسّط ثم يرسو, ٥) سياسة الواجهة, ٦) و٧) الفائض والكثافة, ٨) منتقي نماذج قابل للبحث (طلب المالك بعد رؤية 443 نموذجًا من OpenRouter) (+27 more)
 
-### Community 151 - "routes.tsx"
-Cohesion: 0.04
-Nodes (51): preAuthRouteOf(), elementFor(), HOME_PATH, LOGIN_PATH, RouteEntry, routes, SETUP_PATH, SPECIAL (+43 more)
-
-### Community 152 - "Main table"
-Cohesion: 0.04
-Nodes (46): prompt(), HermesInstaller, hooks(), ADR 0013 — Hermes conversations over its TUI gateway, not the API server's run surface, Alternatives rejected, Consequences, Context, Decision (+38 more)
-
-### Community 153 - "LiveTools.swift"
+### Community 164 - "run-changes.ts"
 Cohesion: 0.07
-Nodes (39): LiveToolsAPI, LiveToolsBackend, LogLevel, .api, debug, error, .id, info (+31 more)
+Nodes (38): CONTEXT, countApart(), diffTexts(), hunksOf(), isBinary(), LineDiff, linesOf(), MAX_EDITS (+30 more)
 
-### Community 154 - "RoomState"
+### Community 165 - "senders.ts"
 Cohesion: 0.07
-Nodes (41): .messages, ApprovalBox, ChainBox, DeltaBox, MemberBox, MemoryBox, MessageBox, NewRoom (+33 more)
+Nodes (42): RFC-7515, RFC-8030, RFC-8188, RFC-8292, cleanups, message, RFC-8291, ApnsCredentials (+34 more)
 
-### Community 155 - "NewChatScreen"
-Cohesion: 0.05
-Nodes (31): NewChatScreen, .body, .chosen, .usable, Starters, Agent, AppLanguage, AttachmentTray (+23 more)
-
-### Community 156 - "agents/memory.ts"
-Cohesion: 0.07
-Nodes (47): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة الذاكرة تقرأ وتكتب حيث يقرأ هرمز ويكتب, التسليم والخطوة التالية (+39 more)
-
-### Community 157 - "lib/errors.ts"
-Cohesion: 0.05
-Nodes (39): API_PREFIX, DEFAULT_PROFILE, fastify, FastifyRequest, LOCALES, PROFILE_HEADER, registerRoutes(), RoutesReport (+31 more)
-
-### Community 158 - "ChannelSendRules"
+### Community 166 - "main/hermes.ts"
 Cohesion: 0.06
-Nodes (33): ChannelChat, ChannelBottom, composer, readOnly, unavailable, ChannelSending, ChannelSendRefusal, channel (+25 more)
+Nodes (41): ANSI, findHermes(), HERMES_GATEWAY_HEALTH, HermesFound, installHermes(), InstallOptions, InstallResult, probeGateway() (+33 more)
 
-### Community 159 - "QRCameraController"
+### Community 167 - "XCTestCase"
+Cohesion: 0.05
+Nodes (25): AboutLinksTests, McpOAuthRulesTests, ContentDirectionTests, SectionParityTests, SwipeToReplyTests, TaskDetailTests, Missing, .description (+17 more)
+
+### Community 168 - "QRCameraController"
 Cohesion: 0.06
 Nodes (25): QRCameraController, QRCameraView, QRScannerSheet, .body, Bool, String, Void, ShareInbox (+17 more)
 
-### Community 160 - "ChannelConversationModel"
+### Community 169 - ".row"
 Cohesion: 0.07
-Nodes (37): ChannelConversationModel, .following, ChannelConversationScreen, .body, .bottom, .channelName, .composer, .peer (+29 more)
+Nodes (30): ChatLook, .padding, ChatLookKey, EnvironmentValues, .chatLook, Bool, CGFloat, Preferences (+22 more)
 
-### Community 161 - "src/errors.ts"
+### Community 170 - "hermes-cron.ts"
+Cohesion: 0.06
+Nodes (24): أدوات الجدولة عند الوكيل: سبب فشل آخر تشغيل, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+16 more)
+
+### Community 171 - "schedules/index.ts"
+Cohesion: 0.06
+Nodes (49): CronError, CronFields, instantOf(), nextCron(), nextRunAt(), parseCron(), parseField(), partsIn() (+41 more)
+
+### Community 172 - "KnowledgeReportsTest"
 Cohesion: 0.07
-Nodes (32): anonymousClient(), authenticatedClient, doRefresh(), ClientOptions, expiresAt(), normaliseServer(), askKey(), findProvider() (+24 more)
+Nodes (18): Draft, Job, NotifyWebhookRules, NotifyWebhookRules, SecretChoice, KEEP, NEW, NONE (+10 more)
 
-### Community 162 - ".system"
-Cohesion: 0.06
-Nodes (27): MessageTime, Digits, AppLanguage, DigitsTest, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات (+19 more)
+### Community 173 - "TrajectoryView.tsx"
+Cohesion: 0.08
+Nodes (44): failureReasons(), Axis, axisOf(), durationOf(), filterSteps(), FOLD_MS, formatMs(), haystackOf() (+36 more)
 
-### Community 163 - "PushCenter"
-Cohesion: 0.06
-Nodes (27): PushState, NotificationAsk, PushStatus, NotificationStatusTest, PermissionPrompt, PushCenter, .heldToken, .isActive (+19 more)
+### Community 174 - "AgentsTwoOps"
+Cohesion: 0.07
+Nodes (16): agentsapi, AgentsTwoOps, JsonElement, McpServerPatch, PendingWrite, Result, T, ChannelModeWrite (+8 more)
 
-### Community 164 - ".owner"
+### Community 175 - "ChannelSendTest"
+Cohesion: 0.08
+Nodes (18): Applied, Channel, ChannelSending, ChannelSendRefusal, ChannelSendRules, ChannelUpdate, ChannelConversation, ChannelMessage (+10 more)
+
+### Community 176 - "RoomState"
+Cohesion: 0.08
+Nodes (39): SubagentBox, ApprovalBox, ChainBox, DeltaBox, MemberBox, MemoryBox, MessageBox, RoomBox (+31 more)
+
+### Community 177 - "CoreHub"
+Cohesion: 0.08
+Nodes (15): الفحوص (الأوامر ونواتجها الفعلية), بعد أول تجربة على ماك المالك (2026-11-22، ⁨feat/dsh-plugin⁩), claimReason(), CoreHub, CoreOptions, harnessVersion(), rowIs(), safe() (+7 more)
+
+### Community 178 - "model-gateway.real.test.ts"
 Cohesion: 0.05
-Nodes (39): ADR 0011 — First-run setup in the browser, behind a claim token, Consequences, Context, Decision, Rejected, التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية) (+31 more)
+Nodes (37): antigravityCalls, antigravityThinking, ARABIC_TOKENS, ChatTool, EXHAUSTED_BODY, fakeChatProvider(), JsonSchema, OTHER_MODELS (+29 more)
 
-### Community 165 - ".image"
-Cohesion: 0.04
-Nodes (43): AgentMarks, Set, String, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, المخاطر والرجوع (+35 more)
+### Community 179 - "hermes-mirror.ts"
+Cohesion: 0.07
+Nodes (19): fromHermesPriority(), HermesCardApi, HermesComment, HubPriority, toHermesPriority(), HERMES_STATUSES, HermesKanban, ARCHIVE_AFTER_MS (+11 more)
 
-### Community 166 - "compat.test.ts"
-Cohesion: 0.08
-Nodes (43): run(), base(), Break, breaksAfter(), event(), eventBreaksAfter(), eventText, fixtures (+35 more)
+### Community 180 - "KeyboardDismissTest.kt"
+Cohesion: 0.06
+Nodes (38): BrandMark(), BrandName(), EmptyState(), Modifier, Loading(), ProfileBadge(), dismissKeyboardOnTap(), DismissKeyboardWhenDrawerMoves() (+30 more)
 
-### Community 167 - "hermes-webhooks.ts"
-Cohesion: 0.10
-Nodes (40): addWebhook(), disableUnusedListener(), ensureWebhookListener(), extraOf(), findWebhook(), FORWARDED_HEADERS, HERMES_WEBHOOK_PORT, HermesWebhookRoute (+32 more)
-
-### Community 168 - "WorkflowEngine"
-Cohesion: 0.11
-Nodes (15): Context, dollars(), duration(), WorkflowBudgetUse, WorkflowNode, hasSend(), NodeRunRow, WorkflowRow (+7 more)
-
-### Community 169 - "TrajectoryView.tsx"
-Cohesion: 0.08
-Nodes (43): Axis, axisOf(), durationOf(), filterSteps(), FOLD_MS, formatMs(), haystackOf(), IDLE_MS (+35 more)
-
-### Community 170 - "سياسة الخصوصية لكور هب"
+### Community 181 - "سياسة الخصوصية لكور هب"
 Cohesion: 0.04
 Nodes (43): الأذونات التي يطلبها التطبيق ولماذا, الأطفال, الإشعارات, الإملاء وقراءة الردود, التغييرات والتواصل, المشاركة إلى كور هب, باختصار, تحديثات تطبيق أندرويد (+35 more)
 
-### Community 171 - "main"
+### Community 182 - "MainActivity.kt"
+Cohesion: 0.05
+Nodes (37): Bundle, AgentPage, Chat, GlobalAgent, Navigator, NewChat, Room, Route (+29 more)
+
+### Community 183 - "BackgroundRow"
 Cohesion: 0.06
-Nodes (28): parseQrPayload(), legacyConfigPath(), CLI_ENV_SUFFIXES, invokedByLegacyName(), LegacyEnv, renamedEnv(), ADR-0017, withLegacyEnv() (+20 more)
+Nodes (22): Focus, ResourceRef, BackgroundButton(), BackgroundRow(), BackgroundRules, BackgroundViewModel, kindLabel(), BackgroundItem (+14 more)
 
-### Community 172 - "AttachmentTray"
+### Community 184 - "LiveTools.kt"
 Cohesion: 0.07
-Nodes (14): AttachmentBackend, AttachmentTray, Failed, HubAttachmentBackend, Item, Attachment, Ready, State (+6 more)
+Nodes (26): LogLine, LogLinesPage, Result, StateFlow, LogLevel, DEBUG, ERROR, INFO (+18 more)
 
-### Community 173 - ".code"
-Cohesion: 0.04
-Nodes (42): RoomLinks, 1. One registry: `locales/languages.json`, 2. Fallback, never a raw key, 3. Plurals and formatting, 4. Space rules, measured, 5. The web and desktop UI itself, 6. Pseudo-locales, tests only, 7. Contributors (+34 more)
-
-### Community 174 - "WebhooksTab.tsx"
+### Community 185 - "WebhooksTab.tsx"
 Cohesion: 0.08
-Nodes (43): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), canRedeliver(), clampRetries(), DEFAULT_MAX_RETRIES, DeliveryStatus, FINISHED, JobState, MAX_RETRIES_LIMIT (+35 more)
+Nodes (43): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الملفات والتأثير, canRedeliver(), clampRetries(), DEFAULT_MAX_RETRIES, DeliveryStatus, FINISHED, JobState (+35 more)
 
-### Community 175 - "SlashCommands"
-Cohesion: 0.07
-Nodes (21): Argument, NONE, OPTIONAL, REQUIRED, Command, Kind, ACTION, HUB (+13 more)
-
-### Community 176 - ".route"
-Cohesion: 0.07
-Nodes (19): AppPaths, Route, PathTarget, Pattern, Focus, FocusItem, Kind, SCHEDULE (+11 more)
-
-### Community 177 - "BoardRules"
-Cohesion: 0.07
-Nodes (34): Action, ARCHIVE, BLOCK, COMPLETE, PROMOTE, QUEUE, REOPEN_REVIEW, REQUEST_REVIEW (+26 more)
-
-### Community 178 - "SelfSufficientTest"
+### Community 186 - "ask-runs.ts"
 Cohesion: 0.08
-Nodes (14): Category, Channel, ChatGroup, ChatGroupsRules, ChannelConversation, Session, SessionPatch, Rest (+6 more)
+Nodes (24): AskBridge, AskCall, AskEntry, AskPhase, AskReply, AskRuns, AskRunsOptions, errorText() (+16 more)
 
-### Community 179 - "shared/programs.ts"
+### Community 187 - "ChatReducerTest"
+Cohesion: 0.09
+Nodes (15): ChatReducer, ChatSessionInfo, ChatState, Approval, Envelope, KSerializer, Message, Run (+7 more)
+
+### Community 188 - "WorkflowEngine"
+Cohesion: 0.12
+Nodes (13): Context, dollars(), duration(), WorkflowBudgetUse, WorkflowLimits, WorkflowNode, hasSend(), NodeRunRow (+5 more)
+
+### Community 189 - "FakeUploads"
+Cohesion: 0.07
+Nodes (20): AsyncGate, AttachmentTests, FakeUploads, PhotoQualityTests, Attachment, Bool, CheckedContinuation, Int (+12 more)
+
+### Community 190 - "sessions/routes.ts"
+Cohesion: 0.06
+Nodes (39): RFC-6266, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+31 more)
+
+### Community 191 - "src/errors.ts"
+Cohesion: 0.08
+Nodes (29): anonymousClient(), authenticatedClient, doRefresh(), ClientOptions, expiresAt(), normaliseServer(), ConfigFile, ConfigStore (+21 more)
+
+### Community 192 - "welcome.ts"
 Cohesion: 0.10
-Nodes (38): claudeDesktopDir(), claudeDesktopDirs(), discoverPrograms(), discoveryFiles(), extensions(), isRecord(), parse(), pathFor() (+30 more)
+Nodes (32): bridge, Child, chooseView(), connect(), errorBox(), h(), header(), install() (+24 more)
 
-### Community 180 - "The kit (owner decision, 2026-09-22)"
-Cohesion: 0.06
-Nodes (26): The kit (owner decision, 2026-09-22), Body, Avatar(), AvatarSize, initialOf(), Breadcrumb(), Crumb, Card() (+18 more)
+### Community 193 - ".data"
+Cohesion: 0.08
+Nodes (29): EngineIOHandshake, EngineIOPacket, close, .encoded, message, noop, open, ping (+21 more)
 
-### Community 181 - "src/languages.ts"
+### Community 194 - "src/languages.ts"
 Cohesion: 0.08
 Nodes (43): ACCENTED, baseLanguageOf(), byCode, Catalogue, createTranslate(), directionOfLanguage(), fallbackChain(), interpolate() (+35 more)
 
-### Community 182 - "hermes-settings.ts"
-Cohesion: 0.07
-Nodes (36): SettingsChoice, SettingsField, values(), ChoiceSpec, EFFORT_LABELS, EFFORTS, ensureParents(), FALSY (+28 more)
-
-### Community 183 - "WorkflowDraft"
-Cohesion: 0.12
-Nodes (7): hub, Workflow, WorkflowNodePosition, WorkflowValidation, WorkflowDraft, WorkflowDraftRules, WorkflowWrite
-
-### Community 184 - "الملفات والتأثير"
-Cohesion: 0.05
-Nodes (31): FamilyTests, LeftoversTests, Attachment, BackgroundItem, Date, JobKind, ResourceRef, String (+23 more)
-
-### Community 185 - "skill-library.ts"
-Cohesion: 0.11
-Nodes (40): seedSkillLibraryOfEveryProfile(), categoryDir(), emptyReport(), filesUnder(), fresh(), hashOf(), Library, LIBRARY_CATEGORY (+32 more)
-
-### Community 186 - "ThisComputerService"
-Cohesion: 0.11
-Nodes (6): DeviceLink, HelperActivity, ResolveReadiness, ConfigAccess, ThisComputerService, DesktopDeviceState
-
-### Community 187 - "webhook"
-Cohesion: 0.05
-Nodes (38): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ربط منصات مراسلة أخرى من صفحة القنوات، مثل تيليجرام (+30 more)
-
-### Community 188 - "SessionsRealtime"
+### Community 195 - ".locations"
 Cohesion: 0.08
-Nodes (19): JournalEntry, JournalOptions, ReplaySlice, ResumeJournal, SessionLog, firstExchange(), SessionNamer, SessionNamerDeps (+11 more)
+Nodes (19): DeviceRequest, DeviceRequestResponse, Envelope, JsonElement, Locating, LocationRequests, Next, ANSWER (+11 more)
 
-### Community 189 - "OfficePreview.tsx"
-Cohesion: 0.13
-Nodes (32): OfficePreview, Block, on(), paragraphOf(), readDocx(), Run, runsOf(), paragraphsOf() (+24 more)
-
-### Community 190 - "WorkflowEditRules"
-Cohesion: 0.11
-Nodes (11): Condition, ChatControls, Double, Int, Session, Set, String, WorkflowSendResult (+3 more)
-
-### Community 191 - "demo-fixtures.mjs"
-Cohesion: 0.08
-Nodes (40): AGENTS, answers(), at(), CHAT, check, DEMO, generated(), here (+32 more)
-
-### Community 192 - "lib.mjs"
-Cohesion: 0.07
-Nodes (34): القرار والموافقات, 116. An archive can replace the default profile; the old default is kept as `default-backup`, allowed, appsDir, args, CLIENT_EXTENSIONS, clientRoots, doc (+26 more)
-
-### Community 193 - "PushService"
-Cohesion: 0.12
-Nodes (10): contentOrFile(), PushConfigError, PushService, relayDigest(), SenderView, RelayPlatform, RelayStatusView, devices (+2 more)
-
-### Community 194 - "owner-access.ts"
+### Community 196 - "TasksScreen.kt"
 Cohesion: 0.09
-Nodes (22): ConfirmResult, Ask, isTokenPair(), OwnerAccessOptions, OwnerAccessService, PROMPTS_MAX, PROMPTS_WINDOW_MS, refusal() (+14 more)
+Nodes (20): ResourceRef, Route, androidx, Job, StateFlow, Task, TaskBulkUpdatePatch, TaskColumns (+12 more)
 
-### Community 195 - "Dictation"
+### Community 197 - "Hashable"
+Cohesion: 0.07
+Nodes (34): LabeledField, .body, LoginScreen, .divider, .pairingSection, .passwordSection, SetupScreen, .body (+26 more)
+
+### Community 198 - ".error"
+Cohesion: 0.05
+Nodes (37): التسليم والخطوة التالية, السجلات والأداء مباشرةً, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, Hermes الأحدث: بوابة واحدة لكل جهاز تخدم كل البروفايلات (+29 more)
+
+### Community 199 - "hermes-settings.ts"
+Cohesion: 0.07
+Nodes (35): SettingsChoice, SettingsField, values(), ChoiceSpec, EFFORT_LABELS, EFFORTS, ensureParents(), FALSY (+27 more)
+
+### Community 200 - ".system"
+Cohesion: 0.08
+Nodes (21): CoreHubApp, Digits, AppLanguage, DigitsTest, Configuration, القرار والموافقات, القرار والموافقات, الملفات والتأثير (+13 more)
+
+### Community 201 - ".respondApproval"
+Cohesion: 0.05
+Nodes (34): القرار والموافقات, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المجلس يُطلق جداوله بنفسه، وخطوة «الموافقة» في سير العمل تنتظر شخصًا, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+26 more)
+
+### Community 202 - "expr.ts"
+Cohesion: 0.09
+Nodes (37): path, «أرسل رسالة تجريبية» يملأ متغيرات الخطوة قبل الإرسال, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+29 more)
+
+### Community 203 - ".route"
+Cohesion: 0.08
+Nodes (18): AppPaths, Route, PathTarget, Pattern, FocusItem, Kind, SCHEDULE, TASK (+10 more)
+
+### Community 204 - "profile-archive.ts"
+Cohesion: 0.08
+Nodes (24): ArchiveError, ArchiveProblem, ArchiveReport, ArchiveRules, ArchiveSink, checksumMatches(), CREDENTIAL_FILES, cString() (+16 more)
+
+### Community 205 - "Dictation"
 Cohesion: 0.10
 Nodes (24): Dictation, Feed, .request, State, failed, idle, listening, transcribing (+16 more)
 
-### Community 196 - "PeopleNativePage"
-Cohesion: 0.11
-Nodes (26): AddPersonView, .body, PeopleNativePage, .list, .me, PersonProfilesView, .body, Placing (+18 more)
-
-### Community 197 - "TerminalScreenBuffer"
+### Community 206 - "TerminalScreenBuffer"
 Cohesion: 0.15
 Nodes (10): Character, Int, Set, Unicode, Void, TermCell, TerminalScreenBuffer, .allLines (+2 more)
 
-### Community 198 - "rtl_md.py"
-Cohesion: 0.08
-Nodes (34): argparse, collections, cron_jobs, hermes_cli_kanban, hermes_cli_kanban_parser, fail(), main(), Prepare an image so a vision model can read it: upright, legible, and in pieces… (+26 more)
+### Community 207 - "config-files.ts"
+Cohesion: 0.09
+Nodes (24): agentOwnModel(), dirOf(), json(), modelOf(), named(), read(), AgentFiles, CONFIG_FILE_BACKUPS (+16 more)
 
-### Community 199 - "LiveToolsTest"
-Cohesion: 0.08
-Nodes (19): LogLine, LogLinesPage, Result, LogLevel, DEBUG, ERROR, INFO, WARN (+11 more)
-
-### Community 200 - "DictationLanguage"
+### Community 208 - "skill-library.ts"
 Cohesion: 0.12
-Nodes (17): DictationLanguage, Script, arabic, cyrillic, devanagari, greek, hangul, hebrew (+9 more)
+Nodes (37): categoryDir(), emptyReport(), filesUnder(), fresh(), hashOf(), Library, LIBRARY_CATEGORY, LIBRARY_MANIFEST (+29 more)
 
-### Community 201 - "SessionEvent"
+### Community 209 - ".api"
+Cohesion: 0.10
+Nodes (13): ChatExtras, ChatGroupsOps, ChannelUpdate, hub, java, Job, Result, SessionCategoryInput (+5 more)
+
+### Community 210 - "SessionEvent"
 Cohesion: 0.07
 Nodes (38): ApprovalBox, ContextBox, DeltaBox, Envelope, IDBox, MessageBox, RunBox, RunCompletedBox (+30 more)
 
-### Community 202 - "push.test.ts"
-Cohesion: 0.09
-Nodes (28): RFC-7515, RFC-8188, RFC-8292, cleanups, message, RFC-8291, webPushSender(), FakeApns (+20 more)
+### Community 211 - "sys"
+Cohesion: 0.08
+Nodes (33): argparse, collections, cron_jobs, hermes_cli_kanban, hermes_cli_kanban_parser, fail(), main(), Prepare an image so a vision model can read it: upright, legible, and in pieces… (+25 more)
 
-### Community 203 - "Segmented.tsx"
-Cohesion: 0.06
-Nodes (30): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, قاعدة «لا تغيير يكسر ما يعمل» — قرار مكتوب وحارسان في CI, Codex على «افتراضي · gemini-3.8-flash-high» يفشل فورًا ببطاقة «يحتاج مفتاح OpenAI أو تسجيل دخول ChatGPT» (+22 more)
+### Community 212 - "main"
+Cohesion: 0.08
+Nodes (25): parseQrPayload(), legacyConfigPath(), CLI_ENV_SUFFIXES, invokedByLegacyName(), LegacyEnv, renamedEnv(), ADR-0017, withLegacyEnv() (+17 more)
 
-### Community 204 - "hermes-cron.ts"
-Cohesion: 0.07
-Nodes (19): أدوات الجدولة عند الوكيل: سبب فشل آخر تشغيل, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+11 more)
-
-### Community 205 - "contracts/package.json"
+### Community 213 - "contracts/package.json"
 Cohesion: 0.05
 Nodes (39): dependencies, yaml, description, devDependencies, ajv, ajv-formats, openapi-typescript, @openapitools/openapi-generator-cli (+31 more)
 
-### Community 206 - "sidebar-rail.test.tsx"
+### Community 214 - "AgentPagesTest"
 Cohesion: 0.08
-Nodes (24): FOLD_STORAGE, foldShortcutAria(), isFoldShortcut(), Keys, readFolded(), Store, useSidebarFold(), WIDE_QUERY (+16 more)
+Nodes (13): ChannelLinks, Channel, ChannelCredentialField, ChannelTokenLink, unlinkBody(), JsonElement, SettingsField, SettingValues (+5 more)
 
-### Community 207 - "OwnSettingsTest"
+### Community 215 - "OwnSettingsTest"
 Cohesion: 0.08
 Nodes (11): Inbox, ByteArray, OwnSettingsRules, PasswordProblem, MISMATCH, SHORT, Dispatcher, MockResponse (+3 more)
 
-### Community 208 - "channel-validate.ts"
-Cohesion: 0.12
-Nodes (31): RFC-3501, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, محادثات تيليجرام وواتساب في قائمة المحادثات (للقراءة فقط) (+23 more)
+### Community 216 - "channel-validate.ts"
+Cohesion: 0.13
+Nodes (30): RFC-3501, القرار والموافقات, 61. Channel conversations are Hermes's, read through its server, never copied into the hub, 2) الجلسات (user-guide/sessions), ask(), base(), discord(), email() (+22 more)
 
-### Community 209 - "gateway-config.ts"
+### Community 217 - "tasks/service.ts"
+Cohesion: 0.08
+Nodes (34): 104. A task's definition of done and constraints, append(), between(), HIGH, LOW, ASSIGNEE_KINDS, PROJECT_STATUSES, projects (+26 more)
+
+### Community 218 - "modules/sessions/categories.ts"
+Cohesion: 0.09
+Nodes (18): 1. Start the language, 2. Translate, 3. Check it, 4. Open a pull request, Add your language, For maintainers, ModuleDatabase, zero() (+10 more)
+
+### Community 219 - "lib.mjs"
+Cohesion: 0.07
+Nodes (31): allowed, appsDir, args, CLIENT_EXTENSIONS, clientRoots, doc, docPath, existingRoots (+23 more)
+
+### Community 220 - "sessions/realtime.ts"
+Cohesion: 0.08
+Nodes (19): JournalEntry, JournalOptions, ReplaySlice, ResumeJournal, SessionLog, badRequest(), Envelope, ErrorAck (+11 more)
+
+### Community 221 - "McpRules"
 Cohesion: 0.10
-Nodes (32): agentOwnModel(), dirOf(), json(), modelOf(), named(), read(), homes, GatewayConfigKind (+24 more)
+Nodes (16): Kind, COMMAND, URL, ChannelField, JsonObject, McpServer, McpServerPatch, McpServerWrite (+8 more)
 
-### Community 210 - "ChannelSendTest"
-Cohesion: 0.11
-Nodes (9): Applied, ChannelSendRules, ChannelUpdate, ChannelConversation, ChannelMessage, ChannelOutgoing, Envelope, Split (+1 more)
+### Community 222 - "WorkflowFlow.kt"
+Cohesion: 0.10
+Nodes (14): Result, Session, StateFlow, T, WorkflowRun, WorkflowSendTest, WorkflowStepTest, WorkflowTrigger (+6 more)
 
-### Community 211 - "LocationRequests"
+### Community 223 - "LocationRequests"
 Cohesion: 0.10
 Nodes (21): Locating, LocationChoice, always, ask, .id, never, LocationRequests, Next (+13 more)
 
-### Community 212 - "String"
-Cohesion: 0.13
-Nodes (11): Exported, ProfileRules, SlugProblem, bad, taken, Bool, Int, JSONValue (+3 more)
-
-### Community 213 - "DictationLanguage"
-Cohesion: 0.10
-Nodes (13): DictationLanguage, Script, ARABIC, CYRILLIC, DEVANAGARI, GREEK, HAN, HANGUL (+5 more)
-
-### Community 214 - "WorkflowFlow.kt"
+### Community 224 - "TypedLanguageTests"
 Cohesion: 0.11
-Nodes (14): Result, Session, StateFlow, T, WorkflowRule, WorkflowSendTest, WorkflowStepTest, WorkflowTrigger (+6 more)
+Nodes (13): KeyboardEvidence, .readingIsLive, .thirdParty, Keystroke, Bool, DictationLanguage, Int, Set (+5 more)
 
-### Community 215 - "ScheduleRules"
-Cohesion: 0.12
-Nodes (17): ScheduleDraft, ScheduleProblem, agent, name, trigger, ScheduleRules, ScheduleRunItem, .id (+9 more)
+### Community 225 - "ChannelSendTests"
+Cohesion: 0.09
+Nodes (16): ChannelSendTests, Any, ChannelConversation, ChannelMessage, ChannelOutgoing, ChannelUpdate, Int, String (+8 more)
 
-### Community 216 - "TerminalModel"
+### Community 226 - "agent-credentials.ts"
+Cohesion: 0.06
+Nodes (31): 1. Two pieces: our gateway in front, CLIProxyAPI behind it, 2. Routes (loopback only, not the hub's API port), 3. Tokens, 4. Model selection: aliases resolved per turn, 5. Model source per agent, 6. Usage, 7. Shipping CLIProxyAPI, ADR 0029 — The model gateway: every coding agent runs on any model connected once in the hub (+23 more)
+
+### Community 227 - "push.ts"
+Cohesion: 0.07
+Nodes (28): DeliveryResult, PushEnvInput, PushServiceOptions, Resolved, Sealer, SenderSource, SenderState, SenderUpdate (+20 more)
+
+### Community 228 - "الملفات والتأثير"
+Cohesion: 0.07
+Nodes (19): SidebarGroupState, .closed, Set, UserDefaults, FamilyTests, SidebarGroupStateTests, UserDefaults, OwnSettingsTests (+11 more)
+
+### Community 229 - "String"
+Cohesion: 0.13
+Nodes (14): ChannelSettingRules, Default, choice, none, on, text, JSONCoding, NameProblem (+6 more)
+
+### Community 230 - "TerminalModel"
 Cohesion: 0.11
 Nodes (20): Bool, Data, Int, RealtimeNamespace, String, UUID, Tab, TerminalAck (+12 more)
 
-### Community 217 - "agents"
-Cohesion: 0.06
-Nodes (33): القرار والموافقات, الإعدادات المحفوظة (Presets) والمراكز المرتبطة (ربط كور هب بكور هب آخر), التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, الملفات والتأثير, A coding agent's config files (contract decision §78) (+25 more)
+### Community 231 - "sessions/files.ts"
+Cohesion: 0.07
+Nodes (35): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, معاينة ملفات المحادثة بجانبها (+27 more)
 
-### Community 218 - "compat.mjs"
+### Community 232 - "compat.mjs"
 Cohesion: 0.14
 Nodes (25): admits(), compareEvents(), compareOpenApi(), deref(), Diff, enumOf(), eventKey(), flatten() (+17 more)
 
-### Community 219 - "ManagementClient"
-Cohesion: 0.08
-Nodes (20): GATEWAY_SUBSCRIPTIONS, credentialOf(), errorEventOf(), ManagementApiCallResult, ManagementClient, ManagementClientOptions, ManagementError, ManagementErrorEvent (+12 more)
-
-### Community 220 - "LogsTool.tsx"
-Cohesion: 0.09
-Nodes (27): appendTail(), LogLine, logText(), saveText(), sparklineRuns(), usePageVisible(), Level, LIMITS (+19 more)
-
-### Community 221 - "MarkdownView"
-Cohesion: 0.10
-Nodes (23): .body, CodeBlockView, .body, MarkdownBlock, bullet, code, heading, numbered (+15 more)
-
-### Community 222 - "SwipeToReply"
-Cohesion: 0.07
-Nodes (30): Bool, CGFloat, Content, LayoutDirection, View, Void, SwipeReplyRules, SwipeToReply (+22 more)
-
-### Community 223 - ".body"
+### Community 233 - "migrations-guard.mjs"
 Cohesion: 0.11
-Nodes (23): Axis, .folds, Bar, .id, Bool, CGFloat, Date, Double (+15 more)
+Nodes (33): run(), applyApprovals(), approvalOf(), APPROVALS_FILE, argValue(), compareReleaseTags(), git(), latestReleaseTag() (+25 more)
 
-### Community 224 - "AgentsContext"
-Cohesion: 0.08
-Nodes (23): الملفات والتأثير, إصلاح ربط ClickUp عبر OAuth مع هرمز الحقيقي، وإضافة خادم بعنوانه وتسجيل الدخول, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+15 more)
+### Community 234 - "panel.ts"
+Cohesion: 0.10
+Nodes (18): Fetcher, Outcome, PanelApi, CoreHubPageProps, Outcome, SettingsPatch, StatusView, cleanPatch() (+10 more)
 
-### Community 225 - "generate-native.mjs"
+### Community 235 - "PushService"
+Cohesion: 0.14
+Nodes (7): contentOrFile(), PushConfigError, PushService, relayDigest(), RelayPlatform, parseServiceAccount(), PushProvider
+
+### Community 236 - "PushSenderRules"
+Cohesion: 0.10
+Nodes (22): AccountCheck, AccountProblem, GOOGLE_SERVICES, MISSING, NOT_JSON, NOT_SERVICE_ACCOUNT, Form, Key (+14 more)
+
+### Community 237 - "Segmented.tsx"
+Cohesion: 0.07
+Nodes (26): ١) عنصر المقاطع المشترك, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, قاعدة «لا تغيير يكسر ما يعمل» — قرار مكتوب وحارسان في CI (+18 more)
+
+### Community 238 - "generate-native.mjs"
 Cohesion: 0.10
 Nodes (31): KOTLIN_BODY, KOTLIN_BODY_ANCHOR, KOTLIN_EXPLICIT_NULLS_FILE, kotlinCase(), kotlinHeld(), kotlinModelsToPatch(), kotlinProperties(), METHODS (+23 more)
 
-### Community 226 - "contracts/src/index.ts"
-Cohesion: 0.11
-Nodes (30): ContractOperation, contractsRoot(), HTTP_METHODS, HttpMethod, isScaffoldStub(), listOperations(), loadOpenApiDocument(), OpenApiDocument (+22 more)
-
-### Community 227 - "src/relay.ts"
-Cohesion: 0.17
-Nodes (33): numberVar(), admin(), authenticate(), bind(), BindingRow, bump(), handle(), dayOf() (+25 more)
-
-### Community 228 - "ReleaseRules"
-Cohesion: 0.09
-Nodes (17): Answer, CheckResult, AVAILABLE, DISABLED, NOT_DUE, RATE_LIMITED, UNREACHABLE, UP_TO_DATE (+9 more)
-
-### Community 229 - "BackgroundRow"
-Cohesion: 0.09
-Nodes (16): BackgroundButton(), BackgroundRow(), BackgroundRules, BackgroundViewModel, kindLabel(), BackgroundItem, BadgeTone, HubError (+8 more)
-
-### Community 230 - "The wrappers that exist"
+### Community 239 - "MemoryPrefs"
 Cohesion: 0.08
-Nodes (26): Direction, leftToRight, rightToLeft, Double, أخطاء حقيقية ظهرت أثناء العمل وأُصلحت, ٥) سياسة الواجهة, How it is enforced, One of everything (+18 more)
+Nodes (13): SecureStore, DeviceChoices, DeviceSettings, StateFlow, ByteArray, Sealer, SecureStoreTest, Sealer (+5 more)
 
-### Community 231 - ".describe"
+### Community 240 - "WorkflowDraft"
+Cohesion: 0.15
+Nodes (5): hub, WorkflowNodePosition, WorkflowValidation, WorkflowDraft, WorkflowDraftRules
+
+### Community 241 - "Sendable"
+Cohesion: 0.09
+Nodes (23): DemoFixtures, Route, String, DemoDecodableRequestBuilder, DemoHub, .isOn, .openPath, DemoRequestBuilder (+15 more)
+
+### Community 242 - "String"
+Cohesion: 0.10
+Nodes (17): Draft, KnowledgeRules, NotifyWebhookRules, SecretChoice, keep, new, unsigned, Bool (+9 more)
+
+### Community 243 - ".describe"
 Cohesion: 0.11
 Nodes (23): FingerprintRow, .body, LinkedHubsPage, .body, LinkedHubsRules, Loaded, PeerAgentsPage, .body (+15 more)
 
-### Community 232 - "TerminalInputView"
+### Community 244 - "TerminalInputView"
 Cohesion: 0.08
 Nodes (28): Bool, CGFloat, CGSize, Lucide, String, Void, TerminalAvailability, .isOn (+20 more)
 
-### Community 233 - "SidebarShell.tsx"
+### Community 245 - "table_chart.py"
+Cohesion: 0.11
+Nodes (33): csv, القرار والموافقات, قرارات للمالك (مقترحة — للتأكيد), math, aggregate(), cmd_chart(), cmd_inspect(), cmd_stats() (+25 more)
+
+### Community 246 - "marks.tsx"
 Cohesion: 0.06
-Nodes (26): الأنماط, الاختبارات والحارس, الرموز, الشاشات المُعاد بناؤها من الطقم, الطقم (جديد في `packages/web/src/ui/`), الملفات والتأثير, الوثائق, تغييرات سلوك ظاهرة للمستخدم (مقصودة) (+18 more)
+Nodes (23): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, علامات الوكلاء: كل وكيل يلبس علامته بدل حرف (+15 more)
 
-### Community 234 - "LinkedHubsScreen.tsx"
-Cohesion: 0.13
-Nodes (32): القرار والموافقات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), 101. Linked hubs: invite, approve, signed calls, shared agents and one tool-free question, describePeerError(), Peer, PeerAgent, PeerEvent, PeerInvite (+24 more)
-
-### Community 235 - "lists-across-profiles.test.ts"
-Cohesion: 0.08
-Nodes (22): hermesRuntimeFor(), create(), jobs(), Json, list(), createHermesJobs(), HermesJob, registerHermesCron() (+14 more)
-
-### Community 236 - "خريطة التنقّل الموحّدة لعملاء Core Hub (عقد إلزامي)"
-Cohesion: 0.07
-Nodes (29): Agents, Schedules, Search, Tasks, إعادة تسمية قسم «اللوحة» إلى «المهام» (Tasks), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية) (+21 more)
-
-### Community 237 - "expr.ts"
-Cohesion: 0.13
-Nodes (29): path, Condition, ConditionError, evaluate(), evaluateRules(), hasRules(), isEmpty(), isPath() (+21 more)
-
-### Community 238 - "PushRegistrar"
-Cohesion: 0.13
-Nodes (15): DevicePatch, HubPushBackend, Outcome, failed, noSender, registered, PushBackend, PushRegistrar (+7 more)
-
-### Community 239 - "WorkflowEditorTests"
+### Community 247 - "app.js"
 Cohesion: 0.14
-Nodes (10): Draft, Workflow, WorkflowCheck, WorkflowNodePosition, WorkflowWrite, Any, Encodable, String (+2 more)
+Nodes (28): applyLanguage(), applyPlatform(), applyRelease(), applyStores(), byId(), main(), PRIMARY, render() (+20 more)
 
-### Community 240 - "String"
-Cohesion: 0.11
-Nodes (17): Draft, KnowledgeRules, NotifyWebhookRules, SecretChoice, keep, new, unsigned, AppLanguage (+9 more)
+### Community 248 - ".call"
+Cohesion: 0.10
+Nodes (14): agentpatch, agentsinstallpluginrequest, AgentToolOps, AgentCardRules, Job, Result, Skill, T (+6 more)
 
-### Community 241 - "asc-prepare-submission.mjs"
+### Community 249 - "ModelOps"
 Cohesion: 0.12
-Nodes (30): AGE_RATING, applyAgeRating(), BASE_TERRITORY, EDITABLE, editableAppInfo(), ensureAvailability(), ensureFree(), EXCLUDED_TERRITORIES (+22 more)
+Nodes (5): hub, Provider, Result, T, ModelOps
 
-### Community 242 - "Combobox.tsx"
-Cohesion: 0.11
-Nodes (28): البحث يفتح المحادثة عند الكلمة لا في آخرها, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, 90. A video plays from a one-attachment stream ticket (+20 more)
+### Community 250 - "WorkflowEditRules"
+Cohesion: 0.15
+Nodes (9): Condition, Draft, Double, Int, Set, String, WorkflowNodePosition, WorkflowRule (+1 more)
 
-### Community 243 - "scripts"
+### Community 251 - "String"
+Cohesion: 0.15
+Nodes (10): Exported, ProfileRules, SlugProblem, bad, taken, Int, Job, JSONValue (+2 more)
+
+### Community 252 - "scripts"
 Cohesion: 0.06
 Nodes (34): scripts, build, change-record:check, cliproxy:fetch, contract:test, contracts:check-clients, contracts:compat, contracts:generate (+26 more)
 
-### Community 244 - "harness.ts"
+### Community 253 - "src/programs.ts"
 Cohesion: 0.10
-Nodes (24): sha256Hex(), D1Database, D1PreparedStatement, D1Result, Env, signingInput(), APNS_TOKEN, APNS_TOKEN_2 (+16 more)
+Nodes (20): CallOutcome, cleanProgramProfiles(), firstText(), HarnessMcp, HarnessServer, Program, PROGRAM_LIMIT, ProgramActivity (+12 more)
 
-### Community 245 - "config-files.ts"
-Cohesion: 0.11
-Nodes (18): AgentFiles, CONFIG_FILE_BACKUPS, CONFIG_FILE_MAX_BYTES, CONFIG_FILES, ConfigFileError, ConfigFileFault, ConfigFileLanguage, ConfigFileSpec (+10 more)
+### Community 254 - "src/relay.ts"
+Cohesion: 0.18
+Nodes (31): numberVar(), admin(), bind(), BindingRow, bump(), handle(), dayOf(), HttpError (+23 more)
 
-### Community 246 - "gateway.test.ts"
-Cohesion: 0.09
-Nodes (21): NO_KEY, lowerThinking(), CliproxyYaml, FAKE, Harness, log, open, ADR-0029 (+13 more)
+### Community 255 - "AgentSkillsPage"
+Cohesion: 0.15
+Nodes (20): AgentsListSkills200Response, AgentSkillsPage, .body, NewSkillSheet, OpenSkill, .id, SkillLibraryCard, .line (+12 more)
 
-### Community 247 - "LocalNotices"
-Cohesion: 0.11
-Nodes (18): AnyHashable, Keys, LocalNotices, NoticeBox, NoticeRouting, Any, Bool, RealtimeNamespace (+10 more)
-
-### Community 248 - "Markdown.kt"
-Cohesion: 0.06
-Nodes (32): AnnotatedString, blockquote, buildannotatedstring, bulletlist, emphasis, fencedcodeblock, fontstyle, hardlinebreak (+24 more)
-
-### Community 249 - "ModelOps"
-Cohesion: 0.13
-Nodes (5): hub, Provider, Result, T, ModelOps
-
-### Community 250 - "DeviceProof"
+### Community 256 - "DeviceProof"
 Cohesion: 0.11
 Nodes (17): DeviceProof, KeychainProofKeyStore, .baseQuery, ProofKeyStore, Any, Bool, Data, Date (+9 more)
 
-### Community 251 - "push.ts"
-Cohesion: 0.09
-Nodes (28): RFC-8030, DeliveryResult, PushEnvInput, PushServiceOptions, Resolved, SenderSource, SenderState, ADR-0024 (+20 more)
+### Community 257 - "WorkflowEditorTests"
+Cohesion: 0.12
+Nodes (14): .alertSection, StepTestProblem, badJSON, Bool, Result, Workflow, WorkflowCheck, WorkflowStepTest (+6 more)
 
-### Community 252 - "marks.tsx"
-Cohesion: 0.06
-Nodes (21): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, علامات الوكلاء: كل وكيل يلبس علامته بدل حرف (+13 more)
-
-### Community 253 - "cli/package.json"
+### Community 258 - "cli/package.json"
 Cohesion: 0.06
 Nodes (32): bin, corehub, majlis, dependencies, ajv, ajv-formats, @corehub/contracts, qrcode-generator (+24 more)
 
-### Community 254 - "DeviceProofTest.kt"
+### Community 259 - "__init__.py"
+Cohesion: 0.08
+Nodes (24): agent_image_gen_provider, base64, اختبار الإملاء الصوتي المتقلّب، ونموذج الصور في دور هرمز حقيقي, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+16 more)
+
+### Community 260 - "DeviceProofTest.kt"
 Cohesion: 0.11
 Nodes (16): DeviceProof, KeystoreProofKeys, ByteArray, PushRelayProof, ProofKeys, DeviceProofTest, assertarrayequals, biginteger (+8 more)
 
-### Community 255 - "McpRules"
-Cohesion: 0.13
-Nodes (12): Draft, Kind, COMMAND, URL, McpServer, McpRules, Problem, COMMAND_REQUIRED (+4 more)
+### Community 261 - "hermes-watch.mjs"
+Cohesion: 0.16
+Nodes (29): releases(), القرار والموافقات, argsOf(), botBranch(), bumpTexts(), compareVersions(), failingTests(), fetchReleases() (+21 more)
 
-### Community 256 - ".api"
-Cohesion: 0.13
-Nodes (9): ChatExtras, ChatGroupsOps, ChannelUpdate, hub, java, Result, SessionCategoryInput, StateFlow (+1 more)
+### Community 262 - "SwipeToReply"
+Cohesion: 0.08
+Nodes (26): Bool, CGFloat, Content, LayoutDirection, View, Void, SwipeReplyRules, SwipeToReply (+18 more)
 
-### Community 257 - "hermes-plugins.ts"
-Cohesion: 0.10
-Nodes (26): BadgeTone, WorktreeRules, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+18 more)
-
-### Community 258 - "TriggerEditor"
+### Community 263 - "TriggerEditor"
 Cohesion: 0.12
 Nodes (23): EveryUnit, hours, minutes, Date, Result, ScheduleTrigger, String, TimeZoneList (+15 more)
 
-### Community 259 - "table_chart.py"
-Cohesion: 0.13
-Nodes (30): csv, math, aggregate(), cmd_chart(), cmd_inspect(), cmd_stats(), cmd_table(), column_index() (+22 more)
+### Community 264 - "PushSenderRules"
+Cohesion: 0.11
+Nodes (18): KeyProblem, notAKey, notP8, KeyProblemError, Outcome, incomplete, refused, valid (+10 more)
 
-### Community 260 - "مفاتيح المزوّدين واختيار النموذج (ADR 0010)"
+### Community 265 - "SenderSetupView"
+Cohesion: 0.14
+Nodes (19): PushSendersSection, .body, SenderItem, .id, SenderSetupView, .body, .fcm, .fileState (+11 more)
+
+### Community 266 - "demo-fixtures.mjs"
+Cohesion: 0.11
+Nodes (31): AGENTS, at(), CHAT, check, DEMO, generated(), here, installFor() (+23 more)
+
+### Community 267 - "harness.ts"
+Cohesion: 0.10
+Nodes (22): resetDeliveryCaches(), D1Database, D1PreparedStatement, D1Result, Env, APNS_TOKEN, APNS_TOKEN_2, deviceKey() (+14 more)
+
+### Community 268 - "PickedFiles"
+Cohesion: 0.12
+Nodes (15): android, android, Intent, Share, SharedFile, addPhoto(), Bitmap, Uri (+7 more)
+
+### Community 269 - "Markdown.kt"
 Cohesion: 0.06
-Nodes (28): 1) البروتوكولات الثلاث (developer-guide/programmatic-integration), 3) الذاكرة (user-guide/features/memory), 4) المهارات (user-guide/features/skills), 5) المهام المجدولة (user-guide/features/cron), 6) قنوات المراسلة (user-guide/messaging, developer-guide/gateway-internals), 7) Kanban والتفويض والملفات الشخصية, 8) اللوحة والأمان, Hermes Agent (وقت التشغيل الذي نقوده) (+20 more)
+Nodes (30): blockquote, buildannotatedstring, bulletlist, emphasis, fencedcodeblock, fontstyle, hardlinebreak, heading (+22 more)
 
-### Community 261 - "__init__.py"
-Cohesion: 0.08
-Nodes (23): agent_image_gen_provider, base64, اختبار الإملاء الصوتي المتقلّب، ونموذج الصور في دور هرمز حقيقي, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+15 more)
+### Community 270 - "ChannelRules"
+Cohesion: 0.10
+Nodes (17): Action, CLEAR, FIELDS, LINK, MODE, PAIR, REPLY_HEADER, SETTINGS (+9 more)
 
-### Community 262 - "ChatState"
+### Community 271 - "JsonElement"
+Cohesion: 0.11
+Nodes (13): ChannelSettingRules, Choice, Default, hub, JsonElement, None, On, Saved (+5 more)
+
+### Community 272 - "ChatState"
 Cohesion: 0.10
 Nodes (21): ChatState, .activeRun, .isBusy, .pendingApprovals, Message, .isEmpty, .text, Approval (+13 more)
 
-### Community 263 - "RealtimeClient"
+### Community 273 - "String"
 Cohesion: 0.14
-Nodes (11): RealtimeClient, .state, Bool, CheckedContinuation, Date, Int, Never, RealtimeNamespace (+3 more)
+Nodes (13): HubPushBackend, Outcome, failed, noSender, registered, PushBackend, DevicePatch, DeviceRegistration (+5 more)
 
-### Community 264 - "String"
-Cohesion: 0.15
-Nodes (12): Draft, Kind, command, .id, url, McpRules, Row, Bool (+4 more)
+### Community 274 - "testflight-public.mjs"
+Cohesion: 0.10
+Nodes (23): githubLog, groupKey(), addBuildToGroup(), blank(), DEFAULT_GROUP, DEFAULT_LINK_LIMIT, ensurePublicGroup(), main() (+15 more)
 
-### Community 265 - "hermes-watch.mjs"
-Cohesion: 0.17
-Nodes (28): القرار والموافقات, argsOf(), botBranch(), bumpTexts(), compareVersions(), failingTests(), fetchReleases(), FILES (+20 more)
+### Community 275 - "Bool"
+Cohesion: 0.11
+Nodes (14): Action, clear, fields, link, mode, pair, replyHeader, settings (+6 more)
 
-### Community 266 - "AgentRunner"
-Cohesion: 0.14
-Nodes (9): RunnerAskRequest, RunnerEvent, RunnerRunRequest, AgentRunner, approvalChoices(), isClosed(), limitWords(), quotaSentence() (+1 more)
-
-### Community 267 - "ChannelSendTests"
-Cohesion: 0.13
-Nodes (9): ChannelSendTests, Any, ChannelConversation, ChannelMessage, ChannelOutgoing, ChannelUpdate, Int, String (+1 more)
-
-### Community 268 - "generate-swift.mjs"
+### Community 276 - "generate-swift.mjs"
 Cohesion: 0.11
 Nodes (28): appDir, check, HEADER(), here, infoPlistStrings(), iosRoot, languagesSwift(), main() (+20 more)
 
-### Community 269 - "AgentModelsPort"
-Cohesion: 0.07
-Nodes (18): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تحديث لاحق (المنسّق، 2026-09-22), ما بقي 501، ولماذا, ما يحتاج مفاتيح المالك الحقيقية للتحقّق (+10 more)
-
-### Community 270 - "إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه"
-Cohesion: 0.07
-Nodes (28): (أ) يُبنى الآن, إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه, التسليم والخطوة التالية, الجرد (قيس على فرع الليلة، ٢٠٢٦-٠٩-٢٦), العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المجموعة ١ — رحلة الوكيل (`agents.getJourney`) (+20 more)
-
-### Community 271 - "image_tools.py"
+### Community 277 - "image_tools.py"
 Cohesion: 0.18
 Nodes (27): cmd_compress(), cmd_convert(), cmd_crop(), cmd_flip(), cmd_info(), cmd_pad(), cmd_resize(), cmd_rotate() (+19 more)
 
-### Community 272 - "new.mjs"
+### Community 278 - "codex-subscription.test.ts"
+Cohesion: 0.09
+Nodes (21): hermesPythonRunner(), inVenv(), isFile(), printedRuntimeCommand(), resolveHermesPython(), dirs, executable(), venv() (+13 more)
+
+### Community 279 - "SubagentBook"
+Cohesion: 0.11
+Nodes (5): ChannelHides, isRecord(), SubagentBook, SubagentBookDeps, setup()
+
+### Community 280 - "new.mjs"
 Cohesion: 0.10
 Nodes (23): prettier, ./${code}.json, ADR-0028, staleIndexes(), blank(), code, direction, entry (+15 more)
 
-### Community 273 - "DictationUi"
+### Community 281 - "FilesKit.kt"
+Cohesion: 0.09
+Nodes (21): Profile, CountingRequestBody, ForwardingSink, FilesApis, Attachment, KnowledgeApi, MediaType, Session (+13 more)
+
+### Community 282 - "AgentsTwoTest"
+Cohesion: 0.11
+Nodes (10): NameProblem, INVALID, TAKEN, WebhookRules, AgentsTwoTest, Dispatcher, Dispatcher, JsonObject (+2 more)
+
+### Community 283 - "WorkflowFlowRules"
 Cohesion: 0.13
-Nodes (6): Dictations, DictationUi, Intent, Result, Recording, MediaRecorder
+Nodes (5): BadgeTone, WorkflowRule, WorkflowTriggerDelivery, WorkflowTriggerDeliveryStatus, WorkflowFlowRules
 
-### Community 274 - "ModelRules"
-Cohesion: 0.12
-Nodes (10): CatalogueNote, Failed, Fallback, FromAccount, JsonElement, ProviderHost, ProviderPreset, ProviderScope (+2 more)
+### Community 284 - "PushCenter"
+Cohesion: 0.09
+Nodes (20): PermissionPrompt, PushCenter, .heldToken, .isActive, PushState, active, failed, idle (+12 more)
 
-### Community 275 - "ProfileRules"
-Cohesion: 0.13
-Nodes (6): Exported, HubError, ProfileRules, SlugProblem, BAD, TAKEN
-
-### Community 276 - "main/hermes.ts"
-Cohesion: 0.13
-Nodes (22): ANSI, findHermes(), HERMES_GATEWAY_HEALTH, HermesFound, installHermes(), InstallOptions, InstallResult, probeGateway() (+14 more)
-
-### Community 277 - "RoomManageTests"
+### Community 285 - "RoomManageTests"
 Cohesion: 0.12
 Nodes (11): RoomManageTests, Agent, AgentStatus, Any, Bool, Envelope, Int, RoomState (+3 more)
 
-### Community 278 - "DictationLanguageTests"
+### Community 286 - "AgentModelsPort"
 Cohesion: 0.07
-Nodes (15): DictationLanguageTests, الفحوص (الأوامر ونواتجها الفعلية), iOS: لغة الإملاء «تلقائي» مع لوحات مفاتيح الطرف الثالث (Gboard) وتبديل اللغة من شريط التسجيل, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+7 more)
+Nodes (16): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تحديث لاحق (المنسّق، 2026-09-22), ما بقي 501، ولماذا, ما يحتاج مفاتيح المالك الحقيقية للتحقّق (+8 more)
 
-### Community 279 - "image-sealed-check.mjs"
+### Community 287 - "image-sealed-check.mjs"
 Cohesion: 0.08
-Nodes (25): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تقليص صورة Docker بلا تغيير في السلوك (+17 more)
+Nodes (24): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تقليص صورة Docker بلا تغيير في السلوك, strip() (+16 more)
 
-### Community 280 - "models/crypto.ts"
+### Community 288 - "«بروفايل» بدل «مساحة العمل» في نصوص الواجهة"
+Cohesion: 0.07
+Nodes (26): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, «بروفايل» بدل «مساحة العمل» في نصوص الواجهة (+18 more)
+
+### Community 289 - "webhook"
+Cohesion: 0.07
+Nodes (26): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ربط منصات مراسلة أخرى من صفحة القنوات، مثل تيليجرام (+18 more)
+
+### Community 290 - "web/package.json"
+Cohesion: 0.07
+Nodes (26): description, @corehub/contracts, @corehub/ui-tokens, @playwright/test, qrcode-generator, socket.io-client, tsx, @types/node (+18 more)
+
+### Community 291 - ".createWebhook"
+Cohesion: 0.08
+Nodes (22): آخر صفحتين في الإعدادات على الويب: خطافات الويب والخصوصية، مع «بروفايل» في رسائل الخادم وطيّ بطاقة وقت التشغيل, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+14 more)
+
+### Community 292 - "hermes-plugins.ts"
 Cohesion: 0.12
-Nodes (13): DataKeyFile, DataKeyRing, hintOf(), MASKED, maskSecret(), newRing(), nextKeyId(), parseRing() (+5 more)
+Nodes (25): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحتا «المهام المجدولة» و«الإضافات» للوكيل، ومهارات هرمز في مجلدات التصنيف (+17 more)
 
-### Community 281 - "sessions/subagents.ts"
-Cohesion: 0.13
-Nodes (9): clip(), FINISHED_WINDOW_MS, isRecord(), KEPT_SUBAGENTS, KEPT_TOOLS, SubagentBook, SubagentBookDeps, SubagentToolRecord (+1 more)
+### Community 293 - "AuthTest"
+Cohesion: 0.16
+Nodes (11): AuthTest, Dispatcher, Dispatcher, Dispatcher, Dispatcher, Dispatcher, Dispatcher, MockResponse (+3 more)
 
-### Community 282 - "MemoryPrefs"
-Cohesion: 0.10
-Nodes (10): SecureStore, ByteArray, Sealer, SecureStoreTest, Sealer, ByteArray, Sealer, MemoryPrefs (+2 more)
-
-### Community 283 - "AgentOps"
-Cohesion: 0.12
-Nodes (7): AgentOps, ConfigFile, JsonElement, Result, T, المشكلة والهدف, 80. The relay, presets and hub peers stay in the contract, parked
-
-### Community 284 - "ModelsExtrasTest"
-Cohesion: 0.12
-Nodes (8): Model, Dispatcher, JsonObject, MockResponse, Provider, RecordedRequest, ModelsExtrasTest, Dispatcher
-
-### Community 285 - "ToolActivity"
+### Community 294 - "ToolActivity"
 Cohesion: 0.14
 Nodes (14): PluralCategory, AppLanguage, Bool, Int, String, ToolCall, ToolActivity, ToolActivitySummary (+6 more)
 
-### Community 286 - "InboxModel"
-Cohesion: 0.13
-Nodes (11): InboxList, .body, InboxModel, Bool, NotifyListNotices200Response, String, Void, OwnSettingsTests (+3 more)
+### Community 295 - "HubDataRulesTests"
+Cohesion: 0.10
+Nodes (12): days, stopped, HubDataRulesTests, Any, Bool, Date, Int, Job (+4 more)
 
-### Community 287 - "الملفات والتأثير"
-Cohesion: 0.08
-Nodes (19): AgentPagesTests, ChannelCredentialField, Choice, Double, JSONValue, SettingsField, String, LocateTests (+11 more)
-
-### Community 288 - "testflight-public.mjs"
-Cohesion: 0.11
-Nodes (20): addBuildToGroup(), blank(), DEFAULT_GROUP, DEFAULT_LINK_LIMIT, ensurePublicGroup(), main(), parseLinkLimit(), publish() (+12 more)
-
-### Community 289 - "agent-marks-mobile.mjs"
-Cohesion: 0.07
-Nodes (22): ADR, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+14 more)
-
-### Community 290 - "ChatOrder"
-Cohesion: 0.11
-Nodes (10): T, ChatOrder, ChatOrderStore, Session, StateFlow, Move, None, Outcome (+2 more)
-
-### Community 291 - ".call"
-Cohesion: 0.12
-Nodes (6): AdminOps, AdminRules, Device, NotifyPreferencesEventsValue, Result, T
-
-### Community 292 - "HubDataRulesTests"
-Cohesion: 0.11
-Nodes (11): days, stopped, HubDataRulesTests, Any, Bool, Date, Int, JSONValue (+3 more)
-
-### Community 293 - "JSONValue"
+### Community 296 - "SelfSufficientTests"
 Cohesion: 0.14
-Nodes (9): ChannelSettingRules, Default, choice, none, on, text, JSONCoding, SettingsCardRules (+1 more)
+Nodes (8): Int, SelfSufficientTests, Bool, ChannelConversation, Int, Session, SessionSource, String
 
-### Community 294 - "SessionGroups"
-Cohesion: 0.17
-Nodes (13): Kind, category, channel, rest, SessionGroup, SessionGroups, Bool, ChannelConversation (+5 more)
-
-### Community 295 - "cron.ts"
+### Community 297 - "testflight-distribute.mjs"
 Cohesion: 0.13
-Nodes (22): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, حدود تشغيل سير العمل، وجداول شائعة مع المرات القادمة (+14 more)
+Nodes (21): EDITABLE, ensureReviewDetail(), ensureVersion(), main(), addToGroups(), API, b64url(), createClient() (+13 more)
 
-### Community 296 - "ملفات الرد تظهر عليه: الصورة التي تركها الوكيل تُرسم في المحادثة"
+### Community 298 - "SidebarShell.tsx"
+Cohesion: 0.07
+Nodes (20): الإشعارات تحدث فعلًا: منتِج، وبثّ، وصفحة, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+12 more)
+
+### Community 299 - "runs.ts"
+Cohesion: 0.09
+Nodes (14): checkListsBrief(), Emit, reasonFor(), Render, SUMMARY_MAX, summaryOf(), taskPrompt(), TaskRunOutcome (+6 more)
+
+### Community 300 - "ref_node_stream"
+Cohesion: 0.10
+Nodes (24): forwardHeaders(), HOP_BY_HOP, isHubPath(), ProxyOptions, resolveStatic(), startProxy(), proxy(), serveStatic() (+16 more)
+
+### Community 301 - "agent-restart.test.tsx"
+Cohesion: 0.11
+Nodes (21): العقد (ما تغيّر في packages/contracts), restartOnItsWay(), useRuntimeReport(), failingChecks(), failingFirst(), ORDER, PENDING_RESTART, RuntimeCard() (+13 more)
+
+### Community 302 - "ملفات الرد تظهر عليه: الصورة التي تركها الوكيل تُرسم في المحادثة"
 Cohesion: 0.08
 Nodes (25): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملفات الرد تظهر عليه: الصورة التي تركها الوكيل تُرسم في المحادثة (+17 more)
 
-### Community 297 - "images.ts"
-Cohesion: 0.13
-Nodes (22): CODEX_IMAGES, codexImageModels(), IMAGE_ENV, IMAGE_ENV_NAMES, ImageChoice, imageEnvOf(), ImageProtocol, isCodexImageName() (+14 more)
-
-### Community 298 - "PickedFiles"
+### Community 303 - "gateway-config.ts"
 Cohesion: 0.15
-Nodes (8): android, Bundle, Intent, addPhoto(), Bitmap, Uri, PickedFiles, ShareFilesTest
+Nodes (24): GatewayConfigKind, GatewayContext, applyGatewayConfig(), GATEWAY_CONFIG_ID, GATEWAY_TOKEN_VARIABLE, GatewayConfigInput, GatewayConfigResult, GEMINI_GATEWAY_TYPES (+16 more)
 
-### Community 299 - "Keyboard.kt"
-Cohesion: 0.13
-Nodes (21): dismissKeyboardOnTap(), DismissKeyboardWhenDrawerMoves(), KeyboardDismisser, keyboardSink(), Modifier, rememberDismissKeyboardOnScroll(), NestedScrollConnection, rememberKeyboardDismisser() (+13 more)
+### Community 304 - "hermes-compression.ts"
+Cohesion: 0.11
+Nodes (20): flagOf(), HERMES_COMPRESSION_DEFAULTS, HermesCompression, HermesCompressionError, load(), numberOf(), readHermesCompression(), writeHermesCompression() (+12 more)
 
-### Community 300 - "ModelsAdminTest"
-Cohesion: 0.09
-Nodes (14): Dispatcher, MockResponse, RecordedRequest, ModelsAdminTest, Dispatcher, الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+6 more)
+### Community 305 - "PhoneTest"
+Cohesion: 0.10
+Nodes (13): Result, NoticeTracker, NoticeWorker, PhoneTest, CoroutineWorker, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+5 more)
 
-### Community 301 - ".retry"
+### Community 306 - "AgentOps"
+Cohesion: 0.14
+Nodes (6): AgentOps, ConfigFile, JsonElement, Result, T, 80. The relay, presets and hub peers stay in the contract, parked
+
+### Community 307 - "الملفات والتأثير"
+Cohesion: 0.15
+Nodes (9): ChatsList, ChatsState, hub, Session, RealtimeTest, LiveHubTest, ChatsListTest, الملفات والتأثير (+1 more)
+
+### Community 308 - "build-hub.mjs"
+Cohesion: 0.08
+Nodes (22): ensureArgon2DarwinX64(), common, here, app, contracts, copied, copyPackage(), here (+14 more)
+
+### Community 309 - ".retry"
 Cohesion: 0.10
 Nodes (21): BodilessRequests, Data, Error, RequestBuilder, Result, T, URLRequest, URLSessionProtocol (+13 more)
 
-### Community 302 - "TypedLanguageTests"
-Cohesion: 0.12
-Nodes (9): KeyboardEvidence, .readingIsLive, .thirdParty, DictationLanguage, Set, String, TypedLanguageTests, NaturalLanguage (+1 more)
+### Community 310 - "WorkflowStepPage"
+Cohesion: 0.16
+Nodes (14): IssueLine, .body, Binding, Bool, Int, String, Void, Workflow (+6 more)
 
-### Community 303 - "Key"
+### Community 311 - "ModelsDefaultsTab"
+Cohesion: 0.14
+Nodes (14): IndexSet, Int, ModelDefaults, ModelDefaultsWrite, ModelRef, ModelsDefaultsTab, .body, Bool (+6 more)
+
+### Community 312 - "Key"
 Cohesion: 0.11
 Nodes (17): Set, Key, down, end, escape, home, left, pageDown (+9 more)
 
-### Community 304 - "json"
+### Community 313 - "asc-prepare-submission.mjs"
+Cohesion: 0.14
+Nodes (23): AGE_RATING, applyAgeRating(), BASE_TERRITORY, editableAppInfo(), ensureAvailability(), ensureFree(), EXCLUDED_TERRITORIES, findVersion() (+15 more)
+
+### Community 314 - "PushRelay"
+Cohesion: 0.22
+Nodes (4): PushRelay, RelayCallError, relaySigningInput(), relayTokenHash()
+
+### Community 315 - "office/zip.ts"
+Cohesion: 0.26
+Nodes (21): on(), paragraphOf(), readDocx(), runsOf(), paragraphsOf(), readPptx(), columnIndex(), readXlsx() (+13 more)
+
+### Community 316 - "json"
 Cohesion: 0.10
 Nodes (24): json(), added, androidIcons, androidName(), androidOnly, args, check, fmt() (+16 more)
 
-### Community 305 - "PushManager"
-Cohesion: 0.09
-Nodes (17): PushPayload, await(), PushState, StateFlow, StoredSession, T, PushManager, AppDelegate (+9 more)
+### Community 317 - "خريطة التنقّل الموحّدة لعملاء Core Hub (عقد إلزامي)"
+Cohesion: 0.10
+Nodes (23): Agents, Schedules, Search, Tasks, الملفات والتأثير, القواعد الخمس, خريطة التنقّل الموحّدة لعملاء Core Hub (عقد إلزامي), قاعدة التسمية (+15 more)
 
-### Community 306 - "SelfUpdateTest"
-Cohesion: 0.16
-Nodes (6): StateFlow, MemoryUpdateStore, UpdateChecker, CountingSource, ByteArray, SelfUpdateTest
-
-### Community 307 - "AgentsTwoRules.kt"
-Cohesion: 0.15
-Nodes (11): ChannelRules, Channel, ChannelLink, JsonObject, McpServerPatch, McpServerWrite, PairingRequest, UnlinkWords (+3 more)
-
-### Community 308 - "TaskDetailSheet"
-Cohesion: 0.19
-Nodes (5): ProjectWrite, Subtask, T, TaskDetailSheet(), TaskOps
-
-### Community 309 - ".data"
-Cohesion: 0.16
-Nodes (19): EngineIOHandshake, JSON, Kind, ack, binaryAck, binaryEvent, connect, connectError (+11 more)
-
-### Community 310 - "ChannelRules"
+### Community 318 - ".call"
 Cohesion: 0.13
-Nodes (17): Action, clear, fields, link, mode, pair, replyHeader, settings (+9 more)
+Nodes (6): AdminOps, AdminRules, Device, NotifyPreferencesEventsValue, Result, T
 
-### Community 311 - "SelfSufficientTests"
-Cohesion: 0.16
-Nodes (7): SelfSufficientTests, Bool, ChannelConversation, Int, Session, SessionSource, String
+### Community 319 - "FakePushBackend"
+Cohesion: 0.17
+Nodes (10): PushRegistrar, FakePushBackend, PushTests, DevicePatch, DeviceRegistration, HubLocale, Int, PushProvider (+2 more)
 
-### Community 312 - "FakeUploads"
-Cohesion: 0.15
-Nodes (7): AttachmentTests, FakeUploads, PhotoQualityTests, Attachment, Int, String, UploadStart
+### Community 320 - "AgentMemoryPage"
+Cohesion: 0.19
+Nodes (16): AgentMemoryPage, .body, EntryEdit, .id, EntrySheet, .body, MemoryNames, Agent (+8 more)
 
-### Community 313 - "contracts/src/client.ts"
+### Community 321 - ".testSendTargetsAreAddedAndRemovedAndAnUnknownPlatformIsKept"
+Cohesion: 0.14
+Nodes (9): Session, WorkflowSendResult, WorkflowSendTest, SendTargetsForm, .body, Bool, Session, String (+1 more)
+
+### Community 322 - "AdminPagesTests"
+Cohesion: 0.11
+Nodes (10): AdminPagesTests, Agent, AgentStatus, Job, JSONValue, ModelError, PushProvider, PushSender (+2 more)
+
+### Community 323 - "contracts/src/client.ts"
 Cohesion: 0.10
 Nodes (21): BinaryBody, ClientMethod, raw(), fillPath(), HubApiError, HubClientOptions, HubResponse, isBinaryBody() (+13 more)
 
-### Community 314 - "devices/relay.ts"
-Cohesion: 0.10
-Nodes (19): Sealer, DEFAULT_RELAY_URL, GENERIC_TITLE, PushRelayOptions, RelayDelivery, RelayProof, relaySender(), relaySigningInput() (+11 more)
+### Community 324 - "server/package.json"
+Cohesion: 0.08
+Nodes (23): description, ajv, ajv-formats, @corehub/contracts, socket.io-client, tsx, @types/node, typescript (+15 more)
 
-### Community 315 - "PushRelay"
-Cohesion: 0.23
-Nodes (3): PushRelay, RelayCallError, relayTokenHash()
+### Community 325 - "corehub_hermes_packages.py"
+Cohesion: 0.14
+Nodes (19): _abi(), _activate(), _allowed_by_config(), _extra_specs(), walk(), _Finder, _install(), Core Hub's image glue: Hermes's optional packages in the data volume, for a… (+11 more)
 
-### Community 316 - "DeviceSettings"
+### Community 326 - "PhoneLocator"
+Cohesion: 0.09
+Nodes (19): PushPayload, PhoneLocator, CheckedContinuation, Error, Never, Void, AppDelegate, CLLocation (+11 more)
+
+### Community 327 - "ChatOrder"
+Cohesion: 0.13
+Nodes (10): T, ChatOrder, ChatOrderStore, Session, StateFlow, Move, None, Outcome (+2 more)
+
+### Community 328 - "WorkflowFlowTest"
 Cohesion: 0.12
-Nodes (8): DeviceChoices, DeviceSettings, StateFlow, Result, NoticeTracker, Intent, Updates, PhoneTest
+Nodes (7): Dispatcher, MockResponse, RecordedRequest, WorkflowRun, WorkflowTriggerDelivery, WorkflowFlowTest, Dispatcher
 
-### Community 317 - ".call"
-Cohesion: 0.15
-Nodes (6): AgentToolOps, AgentCardRules, Result, Skill, T, المخاطر والرجوع
-
-### Community 318 - "AdminShots"
-Cohesion: 0.10
-Nodes (13): AdminShots, Activity, AppLanguage, DemoHub, ThemeChoice, التسليم والخطوة التالية, الدفعتان 12 و14: صفحات الإدارة في التطبيقين, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+5 more)
-
-### Community 319 - "TaskDetailTest"
-Cohesion: 0.12
-Nodes (7): TaskAssign, TaskCreate, Dispatcher, MockResponse, RecordedRequest, TaskDetailTest, Dispatcher
-
-### Community 320 - "WorkflowsTest"
+### Community 329 - "WorkflowsTest"
 Cohesion: 0.15
 Nodes (5): Dispatcher, MockResponse, RecordedRequest, WorkflowsTest, Dispatcher
 
-### Community 321 - "play-listing.mjs"
-Cohesion: 0.13
-Nodes (18): characters(), checkImages(), checkTexts(), here, loadLocale(), LOCALES, main(), metadataDir (+10 more)
+### Community 330 - "shared/i18n.ts"
+Cohesion: 0.15
+Nodes (13): apps_desktop_src_i18n_ar, CATALOGUES, ADR-0028, apps_desktop_src_i18n_en, appMenuTemplate(), MenuActions, T, trayMenuTemplate() (+5 more)
 
-### Community 322 - ".parse"
+### Community 331 - ".parse"
 Cohesion: 0.17
 Nodes (11): Failure, expired, notAPairingCode, HubAddress, HubDate, PairingPayload, Date, Result (+3 more)
 
-### Community 323 - "AgentCard"
-Cohesion: 0.16
-Nodes (20): AgentCard, .body, .statusKind, .statusPillKind, AgentPage, AgentPageHeader, .body, AgentPages (+12 more)
+### Community 332 - "SessionGroups"
+Cohesion: 0.20
+Nodes (12): Kind, category, channel, rest, SessionGroup, SessionGroups, Bool, ChannelConversation (+4 more)
 
-### Community 324 - ".body"
-Cohesion: 0.14
-Nodes (12): IssueLine, .body, Bool, Void, Workflow, WorkflowIssue, WorkflowEditorPage, .body (+4 more)
+### Community 333 - "استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية"
+Cohesion: 0.08
+Nodes (22): استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية, البديل المرفوض, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+14 more)
 
-### Community 325 - "AdminPagesTests"
-Cohesion: 0.12
-Nodes (9): AdminPagesTests, Agent, AgentStatus, JSONValue, ModelError, PushProvider, PushSender, String (+1 more)
-
-### Community 326 - "FakePushBackend"
-Cohesion: 0.16
-Nodes (9): FakePushBackend, PushTests, DevicePatch, DeviceRegistration, HubLocale, Int, PushProvider, PushRelayProof (+1 more)
-
-### Community 327 - "testflight-distribute.mjs"
-Cohesion: 0.13
-Nodes (18): addToGroups(), API, b64url(), distribute(), findBuild(), githubLog, groupKey(), main() (+10 more)
-
-### Community 328 - "hermes-python.test.ts"
-Cohesion: 0.12
-Nodes (20): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, قائمة نماذج المزوّد من المزوّد نفسه، والصور عبر اشتراك ChatGPT (+12 more)
-
-### Community 329 - "gateway/tokens.ts"
-Cohesion: 0.10
-Nodes (8): GatewayGrant, GatewayFallback, GatewayGrantInput, GatewayTokens, GatewayTurn, hermesSignature(), TOKEN_TTL_MS, ADR-0029
-
-### Community 330 - "JsonElement"
-Cohesion: 0.15
-Nodes (7): ChannelSettingRules, Choice, Default, ChannelField, JsonElement, None, On
-
-### Community 331 - "ChatsListTest"
+### Community 334 - "Chat"
 Cohesion: 0.17
-Nodes (7): ChatsList, ChatsState, hub, PendingPairing, Result, Session, ChatsListTest
+Nodes (5): Chat, askKey(), findProvider(), CliError, Params
 
-### Community 332 - ".body"
-Cohesion: 0.15
-Nodes (13): .body, ProcessRow, .body, .details, .name, AppLanguage, Double, ToolsFormat (+5 more)
+### Community 335 - "ScheduleRules"
+Cohesion: 0.19
+Nodes (3): Agent, ScheduleDraft, ScheduleRules
 
-### Community 333 - "tasks"
-Cohesion: 0.09
-Nodes (21): 8. Kanban: nine columns and a server-enforced transition table, Archive and delete, Conventions, Domain model, Entity map, Lifecycles, Reading the map, run (+13 more)
-
-### Community 334 - "args.ts"
-Cohesion: 0.14
-Nodes (20): aligned(), findCommand(), GLOBAL_OPTIONS, Invocation, mergedOptions(), optionLine(), OptionSpec, parseInvocation() (+12 more)
-
-### Community 335 - "pair.ts"
+### Community 336 - "SchedulesTest"
 Cohesion: 0.13
-Nodes (17): Claimed, pairClaimCommand, pairCommand, QrPayload, ADR-0017, waitForClaim(), QrLevel, qrModules() (+9 more)
+Nodes (7): ScheduleRun, Agent, Dispatcher, MockResponse, RecordedRequest, SchedulesTest, Dispatcher
 
-### Community 336 - "server/package.json"
-Cohesion: 0.09
-Nodes (22): description, ajv, ajv-formats, @corehub/contracts, socket.io-client, tsx, @types/node, typescript (+14 more)
+### Community 337 - "AdminShots"
+Cohesion: 0.10
+Nodes (12): AdminShots, AppLanguage, DemoHub, ThemeChoice, التسليم والخطوة التالية, الدفعتان 12 و14: صفحات الإدارة في التطبيقين, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+4 more)
 
-### Community 337 - "anthropic-chat.ts"
+### Community 338 - "ModelsExtrasTest"
+Cohesion: 0.14
+Nodes (7): Dispatcher, JsonObject, MockResponse, Provider, RecordedRequest, ModelsExtrasTest, Dispatcher
+
+### Community 339 - "McpRules"
+Cohesion: 0.16
+Nodes (13): Draft, Kind, command, .id, url, McpRules, Problem, commandRequired (+5 more)
+
+### Community 340 - "Bool"
+Cohesion: 0.15
+Nodes (13): Filter, all, builtin, .id, library, yours, LibraryLine, none (+5 more)
+
+### Community 341 - "WorkflowTriggersTests"
+Cohesion: 0.11
+Nodes (13): DeliveryLine, .body, WorkflowTriggerDelivery, WorkflowTriggerDeliveryStatus, WorkflowTriggerTest, WorkflowTriggerWrite, .deliveryRows, Any (+5 more)
+
+### Community 342 - "FollowUpTests"
+Cohesion: 0.15
+Nodes (9): SessionOrder, Int, Session, String, UserDefaults, FollowUpTests, Bool, Session (+1 more)
+
+### Community 343 - "WorkspacesPage"
+Cohesion: 0.20
+Nodes (15): AddProfileView, .body, ProfileItem, .id, profileRefusal(), RenameProfileView, SlugField, .body (+7 more)
+
+### Community 344 - "DemoHubTests"
+Cohesion: 0.10
+Nodes (17): DemoHubTests, AppLanguage, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+9 more)
+
+### Community 345 - "StubHub"
+Cohesion: 0.15
+Nodes (9): HubFilesTests, .reply, StubHub, .requests, Data, Int, String, URLRequest (+1 more)
+
+### Community 346 - "mcp-last-test.ts"
+Cohesion: 0.15
+Nodes (14): McpTestResult, accessByName(), McpLastTestView, McpTestStore, nameWords(), READ_VERBS, readOnlyHints(), StoredMcpTest (+6 more)
+
+### Community 347 - "anthropic-chat.ts"
 Cohesion: 0.19
 Nodes (11): anthropicToChat(), chatErrorToAnthropic(), chatToAnthropic(), ChatToAnthropicStream, effortOf(), imagePart(), Json, parsedArguments() (+3 more)
 
-### Community 338 - "CliproxySupervisor"
-Cohesion: 0.17
-Nodes (4): CliproxySupervisor, fingerprintOf(), freePort(), ModelGatewayOptions
+### Community 348 - "SeatSessions"
+Cohesion: 0.09
+Nodes (8): SeatSessions, SessionRuns, WorkflowMessages, SessionEventListener, TurnHandle, TurnInput, TurnResult, WorkflowTurnInput
 
-### Community 339 - "models-catalog-watch.mjs"
+### Community 349 - "models-catalog-watch.mjs"
 Cohesion: 0.19
 Nodes (21): argument(), CODEX_IMAGES_KEY, comparable(), compare(), isId(), main(), OTHER_SECTIONS, oursByKey() (+13 more)
 
-### Community 340 - "site/package.json"
+### Community 350 - "site/package.json"
 Cohesion: 0.09
 Nodes (22): dependencies, @corehub/ui-tokens, description, devDependencies, lucide-static, @types/node, typescript, vitest (+14 more)
 
-### Community 341 - ".parse"
+### Community 351 - ".parse"
 Cohesion: 0.16
 Nodes (10): Connect, DeepLink, HubUrl, Invalid, Ok, Open, Pair, PairingInput (+2 more)
 
-### Community 342 - "SecureStore.kt"
+### Community 352 - "SecureStore.kt"
 Cohesion: 0.13
 Nodes (10): B64, KeystoreSealer, ByteArray, Sealer, cipher, gcmparameterspec, keygenerator, keygenparameterspec (+2 more)
 
-### Community 343 - "AppRelease"
+### Community 353 - "ScheduleOps"
 Cohesion: 0.15
-Nodes (12): ApkDownloader, AppRelease, BadDownload, Exception, Downloading, Failed, Idle, StateFlow (+4 more)
+Nodes (7): BackgroundOps, Result, Result, ScheduleTrigger, ScheduleWrite, T, ScheduleOps
 
-### Community 344 - "CompressionRules"
-Cohesion: 0.11
-Nodes (16): CompressionRules, Field, CONTEXT_LENGTH, PROTECT_FIRST, PROTECT_LAST, TARGET, THRESHOLD, hub (+8 more)
+### Community 354 - "بنود الويب المؤجّلة (٢): شريط الأيقونات، سطر «وقت التشغيل»، الرسائل الأقدم، نموذج الإملاء"
+Cohesion: 0.10
+Nodes (17): ContractExamplesTest, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+9 more)
 
-### Community 345 - "TaskLists.kt"
-Cohesion: 0.16
-Nodes (8): Project, ProjectStatus, ProjectWrite, Subtask, SubtaskWrite, ProjectRules, SubtaskRules, taskcheckitemwrite
+### Community 355 - "storedSession"
+Cohesion: 0.17
+Nodes (6): Dispatcher, MockResponse, RecordedRequest, PushTest, Dispatcher, storedSession()
 
-### Community 346 - "hub-ipc.ts"
-Cohesion: 0.12
-Nodes (12): address, ADR-0009, HubToApp, ipcRelayHost(), isHubToApp(), OwnerAccessPort, OwnerAnswer, OwnerAsk (+4 more)
+### Community 356 - "DictationLanguage"
+Cohesion: 0.20
+Nodes (7): DictationLanguage, String, Direction, leftToRight, rightToLeft, Double, NaturalLanguage
 
-### Community 347 - "Sendable"
-Cohesion: 0.13
-Nodes (13): DemoDecodableRequestBuilder, DemoRequestBuilder, DemoSession, URLSessionProtocol, Session, StubDecodableRequestBuilder, StubRequestBuilder, RequestBuilder (+5 more)
-
-### Community 348 - "RealtimeNamespace"
-Cohesion: 0.16
-Nodes (13): RealtimeError, offline, refused, timedOut, RealtimeNamespace, Any, Data, Error (+5 more)
-
-### Community 349 - "AdminLogic"
-Cohesion: 0.16
-Nodes (9): AdminLogic, Bool, Device, Int, NotifyPreferencesEventsValue, String, Double, String (+1 more)
-
-### Community 350 - "OwnSettingsRules"
+### Community 357 - "OwnSettingsRules"
 Cohesion: 0.16
 Nodes (10): OwnSettingsRules, PasswordProblem, mismatch, short, Bool, Data, Date, Double (+2 more)
 
-### Community 351 - "ChatControlsTests"
+### Community 358 - "ChatControlsTests"
 Cohesion: 0.12
 Nodes (10): ChatControlsTests, Agent, AgentKind, Bool, Int, JSONValue, Model, ModelRef (+2 more)
 
-### Community 352 - "StubHub"
-Cohesion: 0.16
-Nodes (9): HubFilesTests, .reply, StubHub, .requests, Data, Int, String, URLRequest (+1 more)
-
-### Community 353 - "MessageTimeTests"
+### Community 359 - "MessageTimeTests"
 Cohesion: 0.13
 Nodes (14): MessageTimeTests, .calendar, Calendar, Date, Int, Locale, String, التسليم والخطوة التالية (+6 more)
 
-### Community 354 - "package.json"
+### Community 360 - "خطافات الويب تستقبل أحداث الخادم فعلًا: طابور بمحاولات، وحقول البروفايلات والمحتوى والمحاولات، وعرض التسليمات"
+Cohesion: 0.10
+Nodes (19): العقد (ما تغيّر في packages/contracts، أو «لا شيء»), التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, خطافات الويب تستقبل أحداث الخادم فعلًا: طابور بمحاولات، وحقول البروفايلات والمحتوى والمحاولات، وعرض التسليمات, التسليم والخطوة التالية (+11 more)
+
+### Community 361 - "إضافة كور هب لـ DeepSeek Harness: الهارنس في جهاز الشخص، مربوط بالهب"
+Cohesion: 0.09
+Nodes (21): إصلاح: الهارنس يرفض الصور لموديلات اشتراك تقبلها (2026-11-23، ⁨feat/dsh-plugin⁩), إصلاح منفصل: سؤال وكيل الهب الطويل (`corehub_ask_agent`) — فرع ⁨feat/dsh-plugin-ask⁩, إضافة كور هب لـ DeepSeek Harness: الهارنس في جهاز الشخص، مربوط بالهب, الإصلاح, الإصلاح (إضافة فقط، ما ينكسر شي), التسليم والخطوة التالية, الحدود, السبب (+13 more)
+
+### Community 362 - "package.json"
 Cohesion: 0.10
 Nodes (20): SERVER_MODULES, description, engines, node, pnpm, lucide-static, @types/node, typescript (+12 more)
 
-### Community 355 - "rooms/index.ts"
-Cohesion: 0.17
-Nodes (21): conductorFor(), conductors, hubUrlOf(), Json, noPorts, portsOf(), principalOf(), readBoolean() (+13 more)
+### Community 363 - "args.ts"
+Cohesion: 0.15
+Nodes (19): aligned(), findCommand(), GLOBAL_OPTIONS, Invocation, mergedOptions(), optionLine(), OptionSpec, parseInvocation() (+11 more)
 
-### Community 356 - "telegram-preview.ts"
+### Community 364 - "hub-tools.routes.test.ts"
+Cohesion: 0.12
+Nodes (10): FakeTelegram, Sent, boot(), enable(), healthy(), Hub, live(), Rpc (+2 more)
+
+### Community 365 - "telegram-preview.ts"
 Cohesion: 0.17
 Nodes (17): renderTelegram(), SendPreview(), attribute(), decode(), HTML_KINDS, MARKERS, parseModeName(), parseTelegram() (+9 more)
 
-### Community 357 - "GenerateSharedSources"
-Cohesion: 0.17
-Nodes (5): GenerateSharedSources, productName, DefaultTask, DirectoryProperty, RegularFileProperty
+### Community 366 - "SelfUpdateTest"
+Cohesion: 0.19
+Nodes (4): MemoryUpdateStore, CountingSource, ByteArray, SelfUpdateTest
 
-### Community 358 - "build-hub.mjs"
+### Community 367 - "RuntimeCardView"
+Cohesion: 0.14
+Nodes (13): checkText(), RuntimeCard(), RuntimeCardView(), RuntimeRules, call(), Result, T, Workflow (+5 more)
+
+### Community 368 - "KnowledgeShots"
+Cohesion: 0.11
+Nodes (12): KnowledgeShots, AppLanguage, DemoHub, ThemeChoice, التسليم والخطوة التالية, الدفعة 10: المعرفة واستخدام المهارات وإضافات المركز ووجهات الإشعار في التطبيقين, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+4 more)
+
+### Community 369 - "desktop/package.json"
 Cohesion: 0.10
-Nodes (19): ensureArgon2DarwinX64(), common, here, app, contracts, copied, copyPackage(), here (+11 more)
+Nodes (20): author, description, desktopName, homepage, @corehub/contracts, esbuild, @playwright/test, socket.io-client (+12 more)
 
-### Community 359 - "FakeToolsBackend"
-Cohesion: 0.20
-Nodes (13): FakeToolsBackend, line(), LiveToolsTests, measurement(), page(), refusal(), Int, LivePerformance (+5 more)
+### Community 370 - "shared/legacy-shortcuts.ts"
+Cohesion: 0.16
+Nodes (12): binary, pkg, require, result, fixLegacyShortcuts(), LEGACY_EXECUTABLES, retargetLegacyShortcuts(), shortcutFolders() (+4 more)
 
-### Community 360 - "createHubClient"
+### Community 371 - "AgentsTwoRulesTests"
+Cohesion: 0.15
+Nodes (10): invalid, AgentsTwoRulesTests, Bool, Channel, ChannelField, ChannelLink, Int, JSONValue (+2 more)
+
+### Community 372 - "TriggerCard"
+Cohesion: 0.17
+Nodes (13): Field, events, header, prefix, Void, TriggerCard, .address, .body (+5 more)
+
+### Community 373 - "ModelsAdminTests"
+Cohesion: 0.16
+Nodes (9): AdminLogic, Bool, Device, Int, NotifyPreferencesEventsValue, String, ModelsAdminTests, Bool (+1 more)
+
+### Community 374 - "createHubClient"
 Cohesion: 0.10
 Nodes (17): القرار والموافقات, التسليم والخطوة التالية, العقد, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, هيكل مساحة العمل الهندسية (المرحلة ٠) (+9 more)
 
-### Community 361 - "أدوات كور هب نفسه لوكلائه عبر MCP"
+### Community 375 - "أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها"
+Cohesion: 0.10
+Nodes (19): الفحوص (الأوامر ونواتجها الفعلية), أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المشكلة والهدف, الملفات والتأثير (+11 more)
+
+### Community 376 - "الملفات والتأثير"
+Cohesion: 0.10
+Nodes (19): الأنماط, الاختبارات والحارس, التسليم والخطوة التالية, الرموز, الشاشات المُعاد بناؤها من الطقم, العقد, الفحوص, القرار والموافقات (+11 more)
+
+### Community 377 - "أدوات كور هب نفسه لوكلائه عبر MCP"
 Cohesion: 0.10
 Nodes (19): أدوات كور هب نفسه لوكلائه عبر MCP, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+11 more)
 
-### Community 362 - "limits.mjs"
+### Community 378 - "Domain modelling decisions"
+Cohesion: 0.10
+Nodes (20): 10. Timestamps are epoch milliseconds (integer), not ISO strings, 11. Approvals and questions share one table, 13. Schedules keep their own tick ledger (`schedule_runs`), 14. Workflow definitions are JSON, snapshotted per run, 15. Attachments are one table for every file, referenced by id lists, 16. Room memory is a column, not a note, 17. Push tokens live on `devices`, push credentials in `notify`, 18. `task_transitions` records more than status (+12 more)
+
+### Community 379 - "limits.mjs"
 Cohesion: 0.13
 Nodes (18): harfbuzzjs, at, catalogueOf(), check(), FACES, findFile(), FONT_DIRS, limitsDoc (+10 more)
 
-### Community 363 - "deliver.ts"
-Cohesion: 0.15
-Nodes (19): apnsConfigured(), apnsJwt(), clip(), deliver(), DeliverOptions, Delivery, failed(), fcmAccessToken() (+11 more)
+### Community 380 - "run-changes.test.ts"
+Cohesion: 0.13
+Nodes (15): url(), registerLiveSources(), folder(), folders, git(), LINES(), repo(), write() (+7 more)
 
-### Community 364 - "ui-tokens/package.json"
+### Community 381 - "ui-tokens/package.json"
 Cohesion: 0.10
 Nodes (20): description, devDependencies, @types/node, typescript, vitest, exports, ./tokens.css, ./tokens.json (+12 more)
 
-### Community 365 - "dependencies"
+### Community 382 - "dependencies"
 Cohesion: 0.10
 Nodes (21): dependencies, @corehub/contracts, @corehub/ui-tokens, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, fflate, lowlight (+13 more)
 
-### Community 366 - "SecretsTab.tsx"
-Cohesion: 0.18
-Nodes (19): Client, endStepUp(), groupSecrets(), KIND_ORDER, listSecrets(), Refusal, refusalOf(), REVEAL_MS (+11 more)
-
-### Community 367 - "build-icons.mjs"
+### Community 383 - "build-icons.mjs"
 Cohesion: 0.12
 Nodes (14): check, chunk(), dib(), ico(), mac(), markSource, outputs, pictures (+6 more)
 
-### Community 368 - ".of"
+### Community 384 - "SlashCommands"
+Cohesion: 0.20
+Nodes (7): Command, T, SkillChoice, SlashCommands, SlashCommands, slashDescription(), SlashMenu()
+
+### Community 385 - ".of"
 Cohesion: 0.21
 Nodes (6): ToolCall, ToolActivity, ToolActivityState, ToolActivitySummary, ToolActivityTest, toolcallstatus
 
-### Community 369 - "Locating"
-Cohesion: 0.18
-Nodes (10): DeviceRequest, DeviceRequestResponse, Envelope, Locating, LocationRequests, Next, ANSWER, ASK (+2 more)
-
-### Community 370 - "الملفات والتأثير"
-Cohesion: 0.13
-Nodes (10): RealtimeTest, MarkdownTest, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+2 more)
-
-### Community 371 - "AgentToolsTest"
-Cohesion: 0.15
-Nodes (5): AgentToolsTest, Dispatcher, Dispatcher, MockResponse, RecordedRequest
-
-### Community 372 - "SkillRules"
+### Community 386 - "SkillRules"
 Cohesion: 0.17
 Nodes (7): Filter, ALL, BUILTIN, LIBRARY, YOURS, Skill, SkillRules
 
-### Community 373 - "PushSenderRules"
-Cohesion: 0.22
-Nodes (5): AccountCheck, Form, KeyCheck, PushSender, PushSenderRules
+### Community 387 - "ModelsAdminTest"
+Cohesion: 0.12
+Nodes (10): ModelsAdminTest, الملفات والتأثير, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+2 more)
 
-### Community 374 - "PeopleRules"
-Cohesion: 0.16
-Nodes (10): User, PeopleRules, Reach, EVERY, LISTED, NONE, Row, FULL (+2 more)
+### Community 388 - ".update"
+Cohesion: 0.19
+Nodes (9): Agent, Result, Room, RoomPatch, StateFlow, ViewModel, NewRoom, RoomsUi (+1 more)
 
-### Community 375 - "TasksViewModel"
-Cohesion: 0.17
-Nodes (6): StateFlow, Task, TaskBulkUpdatePatch, ViewModel, TasksUi, TasksViewModel
-
-### Community 376 - ".creating"
-Cohesion: 0.11
-Nodes (17): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المشكلة والهدف, الملفات والتأثير, وحدة «المهام»: المشاريع واللوحة وكل ما يحدث لمهمة, التسليم والخطوة التالية (+9 more)
-
-### Community 377 - "desktop/package.json"
-Cohesion: 0.10
-Nodes (19): author, description, desktopName, homepage, @corehub/contracts, @playwright/test, socket.io-client, @types/node (+11 more)
-
-### Community 378 - "Forwarder"
-Cohesion: 0.13
-Nodes (13): CLIENT_CLAIMS, forwardedHeaders(), Forwarder, peerAddress(), forwarderTo(), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+5 more)
-
-### Community 379 - "EngineIOPacket"
-Cohesion: 0.13
-Nodes (10): EngineIOPacket, close, .encoded, message, noop, open, ping, pong (+2 more)
-
-### Community 380 - "TaskRules"
+### Community 389 - "StringsParityTest"
 Cohesion: 0.14
-Nodes (11): Agent, Assignee, Bool, Date, Int, String, TaskAssign, TaskPriority (+3 more)
+Nodes (10): StringsParityTest, أساس صفحات الجوال: سجلّ الصفحات وتقسيم الملفات والقطع المشتركة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, الملفات والتأثير, 2. Strings in a file of your own (+2 more)
 
-### Community 381 - "WorkflowTriggersTests"
-Cohesion: 0.13
-Nodes (9): Bool, WorkflowTriggerWrite, Any, Bool, Encodable, String, WorkflowTrigger, WorkflowTriggersTests (+1 more)
+### Community 390 - "MemoryRules"
+Cohesion: 0.14
+Nodes (9): MemoryRules, Int, Tone, danger, normal, warning, Decision, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+1 more)
 
-### Community 382 - "كل الصفحات بعرض الشاشة"
+### Community 391 - "الملفات والتأثير"
+Cohesion: 0.12
+Nodes (12): AgentPagesTests, ChannelCredentialField, Choice, Double, JSONValue, SettingsField, String, LocateTests (+4 more)
+
+### Community 392 - "DictationLanguageTests"
+Cohesion: 0.10
+Nodes (9): DictationLanguageTests, الفحوص (الأوامر ونواتجها الفعلية), iOS: لغة الإملاء «تلقائي» مع لوحات مفاتيح الطرف الثالث (Gboard) وتبديل اللغة من شريط التسجيل, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+1 more)
+
+### Community 393 - "src/crypto.ts"
+Cohesion: 0.21
+Nodes (19): RFC-7518, base64url(), encoder, fromBase64url(), hex(), hmacBase64url(), hmacHex(), hmacKey() (+11 more)
+
+### Community 394 - "كل الصفحات بعرض الشاشة"
 Cohesion: 0.11
 Nodes (17): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, كل الصفحات بعرض الشاشة (+9 more)
 
-### Community 383 - "kotlin-openapi.mjs"
+### Community 395 - "kotlin-openapi.mjs"
 Cohesion: 0.19
 Nodes (17): القرار والموافقات, admitsNull(), collectProperties(), flattenDiscriminated(), inlineFormEnums(), inlinePathParameters(), isNullType(), KOTLIN_PART_HEADERS (+9 more)
 
-### Community 384 - "Domain modelling decisions"
-Cohesion: 0.10
-Nodes (19): 10. Timestamps are epoch milliseconds (integer), not ISO strings, 11. Approvals and questions share one table, 14. Workflow definitions are JSON, snapshotted per run, 15. Attachments are one table for every file, referenced by id lists, 16. Room memory is a column, not a note, 17. Push tokens live on `devices`, push credentials in `notify`, 18. `task_transitions` records more than status, 19. Users are hub-level with a member list per workspace (+11 more)
+### Community 396 - "contracts/src/index.ts"
+Cohesion: 0.21
+Nodes (17): ContractOperation, contractsRoot(), HTTP_METHODS, HttpMethod, isScaffoldStub(), listOperations(), loadOpenApiDocument(), OpenApiDocument (+9 more)
 
-### Community 385 - "channelBridgePortFor"
-Cohesion: 0.17
-Nodes (12): MirrorDeps, MirrorResult, MirrorTarget, postMirror(), whatsappJid(), TELEGRAM_MAX_CHARS, telegramParts(), TelegramPost (+4 more)
+### Community 397 - "deliver.ts"
+Cohesion: 0.16
+Nodes (18): apnsConfigured(), apnsJwt(), clip(), deliver(), DeliverOptions, Delivery, failed(), fcmAccessToken() (+10 more)
 
-### Community 386 - "workflow-limits.test.ts"
-Cohesion: 0.11
-Nodes (12): COST_POLL_MS, TurnControl, FAKE_TIME, Hub, Json, pass(), read(), Run (+4 more)
+### Community 398 - "fake-provider.mjs"
+Cohesion: 0.18
+Nodes (18): acceptedKey, allUserText(), answerFor(), chunk(), copyTurn(), crc32(), CRC_TABLE, imagesTurn() (+10 more)
 
-### Community 387 - "navigation-check.mjs"
+### Community 399 - "SecretsTab.tsx"
+Cohesion: 0.18
+Nodes (18): Client, endStepUp(), groupSecrets(), KIND_ORDER, listSecrets(), Refusal, refusalOf(), REVEAL_MS (+10 more)
+
+### Community 400 - "navigation-check.mjs"
 Cohesion: 0.13
 Nodes (18): byId, checkSurfaces(), ENTRY_KINDS, fail(), LEVELS, lists, manifest, manifestPath (+10 more)
 
-### Community 388 - "compilerOptions"
+### Community 401 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, declaration, esModuleInterop, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, lib, module (+11 more)
 
-### Community 389 - ".locations"
-Cohesion: 0.16
-Nodes (7): Dispatcher, MockResponse, RecordedRequest, LocateTest, Dispatcher, LocationChoice, LocationRequests
-
-### Community 390 - ".update"
-Cohesion: 0.21
-Nodes (8): Agent, Result, Room, RoomPatch, StateFlow, ViewModel, RoomsUi, RoomsViewModel
-
-### Community 391 - "Workflows"
-Cohesion: 0.15
-Nodes (11): Envelope, java, WorkflowRun, WorkflowStep, LimitProblem, COST, DURATION, STEP (+3 more)
-
-### Community 392 - "ChatReducerTest"
-Cohesion: 0.26
-Nodes (3): ChatReducerTest, ChatState, Envelope
-
-### Community 393 - "SendTargetsForm"
-Cohesion: 0.15
-Nodes (14): SendTargetsForm, .body, Bool, Session, String, Void, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+6 more)
-
-### Community 394 - "String"
-Cohesion: 0.20
-Nodes (9): DeliveryLine, .body, String, WorkflowTriggerDelivery, WorkflowTriggerDeliveryStatus, WorkflowTriggerPatch, WorkflowTriggerTest, .deliveryRows (+1 more)
-
-### Community 395 - "AgentsTwoRulesTests"
-Cohesion: 0.17
-Nodes (9): AgentsTwoRulesTests, Bool, Channel, ChannelField, ChannelLink, Int, JSONValue, McpServer (+1 more)
-
-### Community 396 - "src/crypto.ts"
-Cohesion: 0.22
-Nodes (18): RFC-7518, base64url(), encoder, fromBase64url(), hex(), hmacBase64url(), hmacHex(), hmacKey() (+10 more)
-
-### Community 397 - "bot"
-Cohesion: 0.13
-Nodes (18): التسليم والخطوة التالية, السبب الجذري لـ«غير متصل», العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار (مقترح — للمالك أن يؤكّد؛ DECISIONS §85), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+10 more)
-
-### Community 398 - "version-check.test.ts"
-Cohesion: 0.22
-Nodes (16): { check, write, tagFromEnv, workspacePackages }, COPIED, fixture(), repo, roots, ANDROID_GRADLE, check(), copies() (+8 more)
-
-### Community 400 - "fake-provider.mjs"
-Cohesion: 0.19
-Nodes (17): acceptedKey, allUserText(), answerFor(), copyTurn(), crc32(), CRC_TABLE, imagesTurn(), lastUser() (+9 more)
-
-### Community 401 - "AgentPageKit.kt"
-Cohesion: 0.12
-Nodes (16): agentpatch, agentpresetwrite, agentsinstallpluginrequest, agentsupdatepluginrequest, agentApis(), Agent, LocalizedText, Modifier (+8 more)
-
 ### Community 402 - "AgentToolRulesTests"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (8): AgentRuntime, AgentToolRulesTests, Agent, AgentKind, AgentStatus, Bool, Skill, String
 
 ### Community 403 - "MdBlock"
-Cohesion: 0.27
-Nodes (11): Code, Heading, Items, Markdown, MdBlock, MdColors, Paragraph, Quote (+3 more)
+Cohesion: 0.25
+Nodes (13): Code, Heading, Items, AnnotatedString, Markdown, MdBlock, MdColors, Paragraph (+5 more)
 
-### Community 404 - "TasksTwoTest"
-Cohesion: 0.16
-Nodes (7): Dispatcher, MockResponse, RecordedRequest, Subtask, Task, TasksTwoTest, Dispatcher
+### Community 404 - "ModelRef"
+Cohesion: 0.17
+Nodes (7): applyPicked(), Provider, Result, ModelDefaults, ModelDefaultsWrite, ModelRef, modelLabel()
 
-### Community 405 - "LeftoversShots"
-Cohesion: 0.22
-Nodes (5): Activity, AppLanguage, DemoHub, ThemeChoice, LeftoversShots
-
-### Community 406 - "Bool"
-Cohesion: 0.20
-Nodes (9): Filter, all, builtin, .id, library, yours, SkillRules, Bool (+1 more)
-
-### Community 407 - "MemoryRules"
+### Community 405 - "Workflows"
 Cohesion: 0.15
-Nodes (9): MemoryRules, Int, Tone, danger, normal, warning, Decision, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+1 more)
+Nodes (11): Envelope, java, WorkflowRun, WorkflowStep, LimitProblem, COST, DURATION, STEP (+3 more)
 
-### Community 408 - "WorkflowStepPage"
-Cohesion: 0.27
-Nodes (8): Binding, Int, String, WorkflowSendResult, WorkflowValidation, WorkflowStepPage, .body, .index
+### Community 406 - "Theme.kt"
+Cohesion: 0.12
+Nodes (18): glass(), Modifier, Shape, TokenColors, reducedMotion(), reducedTransparency(), darkcolorscheme, darktokens (+10 more)
 
-### Community 409 - "cli/src/i18n/index.ts"
+### Community 407 - "play-listing.mjs"
+Cohesion: 0.18
+Nodes (16): characters(), checkImages(), checkTexts(), here, loadLocale(), LOCALES, main(), metadataDir (+8 more)
+
+### Community 408 - "TasksTwoTests"
+Cohesion: 0.15
+Nodes (9): original, Any, HubTask, Int, String, Subtask, T, TaskStatus (+1 more)
+
+### Community 409 - "ProviderProbeSection"
+Cohesion: 0.18
+Nodes (10): ProviderProbeSection, RuntimeCardSection, .body, .restartable, RuntimeRules, Agent, Bool, ProviderKind (+2 more)
+
+### Community 410 - "زر بناء صورة يدوي في سير الإصدار"
+Cohesion: 0.11
+Nodes (17): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, زر بناء صورة يدوي في سير الإصدار (+9 more)
+
+### Community 411 - "secret"
+Cohesion: 0.12
+Nodes (17): القرار والموافقات, Presets (DECISIONS §100; migration `0031`), 1. Give the agent read-only ClickUp tools, 2. Draw the workflow, 3. Connect ClickUp, 4. Watch it run, Build a ClickUp → filter → agent → message flow, 1. Draw the workflow (+9 more)
+
+### Community 412 - "CodeEditor.tsx"
+Cohesion: 0.12
+Nodes (17): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملفات إعداد الوكلاء: مربّع الكتابة ظاهر دائمًا؛ وسجل طلبات المشغّل لا يخرج عن إطاره (+9 more)
+
+### Community 413 - "version-check.test.ts"
+Cohesion: 0.22
+Nodes (16): { check, write, tagFromEnv, workspacePackages }, COPIED, fixture(), repo, roots, ANDROID_GRADLE, check(), copies() (+8 more)
+
+### Community 414 - "fake-cliproxy.mjs"
+Cohesion: 0.18
+Nodes (16): accountModels(), catalogue(), codexDeviceLogin(), DEVICE_VENDORS, fileName(), LINK_VENDORS, managementApi(), nowIso() (+8 more)
+
+### Community 415 - "AgentToolsTest"
+Cohesion: 0.17
+Nodes (5): AgentToolsTest, Dispatcher, Dispatcher, MockResponse, RecordedRequest
+
+### Community 416 - "Script"
+Cohesion: 0.14
+Nodes (15): Pseudo, Character, Set, String, Script, arabic, cyrillic, devanagari (+7 more)
+
+### Community 417 - "KeyboardLanguage"
+Cohesion: 0.24
+Nodes (9): KeyboardLanguage, .enabled, .known, DictationLanguage, String, UserDefaults, UIResponder, .focused (+1 more)
+
+### Community 418 - "إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه"
+Cohesion: 0.12
+Nodes (17): (أ) يُبنى الآن, إغلاق ما بقي من ردود ‎501‎: الجرد، ثم بناء ما اتّضح اتجاهه, التسليم والخطوة التالية, الجرد (قيس على فرع الليلة، ٢٠٢٦-٠٩-٢٦), العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المجموعة ٢ — طلبات قدرات الجهاز (`/device-requests`) (+9 more)
+
+### Community 419 - "prepare.py"
+Cohesion: 0.18
+Nodes (17): importlib, re, channel_check(), channel_specs(), lazy_target(), _legacy_table(), main(), pm_tools() (+9 more)
+
+### Community 420 - "cli/src/i18n/index.ts"
 Cohesion: 0.18
 Nodes (15): packages_cli_src_i18n_ar, CATALOGUES, ADR-0028, packages_cli_src_i18n_en, createTranslator(), DEFAULT_LANGUAGE, fromTag(), interpolate() (+7 more)
 
-### Community 410 - "fake-cliproxy.mjs"
-Cohesion: 0.19
-Nodes (15): accountModels(), codexDeviceLogin(), DEVICE_VENDORS, fileName(), LINK_VENDORS, managementApi(), nowIso(), readAccounts() (+7 more)
-
-### Community 411 - "zzzzzzzzzzzzzzzzz-pseudo-locales.spec.ts"
+### Community 421 - "zzzzzzzzzzzzzzzzz-pseudo-locales.spec.ts"
 Cohesion: 0.17
 Nodes (10): AuditFinding, auditLayout(), measureSpaces(), SpaceSample, ADR-0028, SCREENS, ADR-0028, WIDTHS (+2 more)
 
-### Community 412 - "XtermPane"
+### Community 422 - "XtermPane"
 Cohesion: 0.18
 Nodes (7): XtermPane, PaneHandle, token(), XtermPane(), XtermPaneProps, @xterm/addon-fit, @xterm/xterm
 
-### Community 413 - "workflow-activity.test.tsx"
+### Community 423 - "workflow-activity.test.tsx"
 Cohesion: 0.13
 Nodes (7): FakeSocket, Handler, hub(), node(), sockets, step(), ref_src_schedules_workflows_workflowactivity_js
 
-### Community 414 - "NotifyWebhookRules"
-Cohesion: 0.21
-Nodes (6): Draft, NotifyWebhookRules, SecretChoice, KEEP, NEW, NONE
-
-### Community 415 - ".`a bulk edit goes once per profile and counts the refusals`"
-Cohesion: 0.20
-Nodes (7): BulkResult, Result, Task, TaskBulkUpdatePatch, BulkRules, BulkResult, Task
-
-### Community 416 - "FilesShots"
+### Community 424 - "GenerateSharedSources"
 Cohesion: 0.18
-Nodes (6): FilesShots, Activity, AppLanguage, ByteArray, DemoHub, ThemeChoice
+Nodes (5): GenerateSharedSources, DefaultTask, DirectoryProperty, jsonslurper, RegularFileProperty
 
-### Community 417 - "app-name.test.ts"
+### Community 425 - ".build"
+Cohesion: 0.27
+Nodes (4): TriggerDraft, TriggerRules, TriggerDraft, ScheduleTemplate
+
+### Community 427 - "LeftoversShots"
+Cohesion: 0.24
+Nodes (4): AppLanguage, DemoHub, ThemeChoice, LeftoversShots
+
+### Community 428 - "SchedulesShots"
+Cohesion: 0.16
+Nodes (7): Agent, Dispatcher, MockResponse, RecordedRequest, ThemeChoice, SchedulesShots, Dispatcher
+
+### Community 429 - "app-name.test.ts"
 Cohesion: 0.14
 Nodes (14): USER_DATA_FOLDER, userDataPath(), { AppInfo }, AppInfoLike, { Arch }, BuilderConfig, builderRequire, config (+6 more)
 
-### Community 418 - "KeyboardLanguage"
-Cohesion: 0.26
-Nodes (8): KeyboardLanguage, .enabled, DictationLanguage, String, UserDefaults, UIResponder, .focused, NSObjectProtocol
+### Community 430 - "WorkflowTriggersSection"
+Cohesion: 0.13
+Nodes (12): WorkflowTriggersSection, .body, .hub, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+4 more)
 
-### Community 419 - "McpOAuthRow"
-Cohesion: 0.22
-Nodes (10): McpOAuthRow, .body, McpOAuthRules, Agent, Bool, JSONValue, McpOAuthState, McpServer (+2 more)
-
-### Community 420 - "ChatInsightTests"
+### Community 431 - "ChatInsightTests"
 Cohesion: 0.17
 Nodes (6): ChatInsightTests, Int, Money, Run, String, TimeInterval
 
-### Community 421 - "ReportingBackend"
+### Community 432 - "ReportingBackend"
 Cohesion: 0.17
 Nodes (9): DeviceReportTests, ReportingBackend, DevicePatch, DeviceRegistration, HubLocale, Int, PushProvider, PushRelayProof (+1 more)
 
-### Community 422 - "TasksTwoTests"
-Cohesion: 0.17
-Nodes (8): Any, HubTask, Int, String, Subtask, T, TaskStatus, TasksTwoTests
+### Community 433 - "عقد الواجهة التأسيسي (OpenAPI + أحداث الوقت الحقيقي)"
+Cohesion: 0.12
+Nodes (15): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, الملفات والتأثير, عقد الواجهة التأسيسي (OpenAPI + أحداث الوقت الحقيقي), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء») (+7 more)
 
-### Community 423 - "swift-openapi.mjs"
+### Community 434 - "swift-openapi.mjs"
 Cohesion: 0.24
 Nodes (15): إصلاحات CI بعد الدفع الأول (دفعة واحدة), dropWebhooks(), plainBooleans(), loadDocument(), admitsNull(), inlinePathParameters(), isNullType(), makeNullablesOptional() (+7 more)
 
-### Community 424 - "Releasing and signing the apps"
-Cohesion: 0.12
-Nodes (17): Android, App identity (owner, 2026-09-25), App Store submission, Desktop (macOS), iOS, Microsoft Store (MSIX), One version (owner, 2026-09-26), Pull requests stay unsigned (+9 more)
+### Community 435 - "pair.ts"
+Cohesion: 0.18
+Nodes (13): Claimed, pairClaimCommand, pairCommand, QrPayload, ADR-0017, QrLevel, qrModules(), renderModules() (+5 more)
 
-### Community 426 - "dependencies"
+### Community 436 - "tests/webhook-events.test.ts"
+Cohesion: 0.17
+Nodes (14): APP_IDS, derived, LEGACY, PRODUCT, PRODUCT_LINKS, ProductEnvRead, readProductEnv(), STABLE (+6 more)
+
+### Community 437 - "dsh-plugin/package.json"
+Cohesion: 0.12
+Nodes (16): description, files, homepage, @corehub/contracts, esbuild, socket.io-client, @types/node, @types/react (+8 more)
+
+### Community 438 - "provider.ts"
+Cohesion: 0.21
+Nodes (13): API_BASE, GATEWAY, PROVIDER_ID, TOKEN_PLACEHOLDER, gatewayBase(), isRecord(), ModelInput, providerRow (+5 more)
+
+### Community 439 - "dependencies"
 Cohesion: 0.12
 Nodes (17): dependencies, ajv, ajv-formats, argon2, better-sqlite3, @corehub/contracts, drizzle-orm, fastify (+9 more)
 
-### Community 427 - "hermes-shared-install.ts"
-Cohesion: 0.18
-Nodes (14): hasFinishedRuntime(), isDirectory(), personalHermesRoot(), sameFolder(), share(), SHARED_INSTALL_SWITCH, SharedInstall, SharedInstallOutcome (+6 more)
-
-### Community 428 - "devDependencies"
+### Community 440 - "devDependencies"
 Cohesion: 0.12
 Nodes (17): devDependencies, jsdom, @playwright/test, tailwindcss, @tailwindcss/vite, @testing-library/dom, @testing-library/jest-dom, @testing-library/react (+9 more)
 
-### Community 429 - "i18n-check.mjs"
+### Community 441 - "i18n-check.mjs"
 Cohesion: 0.13
 Nodes (11): androidRes, byCode, codes, ADR-0028, OLD_WORD, placeholderList(), placeholders(), PLURAL (+3 more)
 
-### Community 430 - "SettingValues"
-Cohesion: 0.23
-Nodes (4): JsonElement, SettingsField, SettingValues, SettingsCardRules
+### Community 442 - "FollowUpTest"
+Cohesion: 0.17
+Nodes (3): Envelope, Preferences, FollowUpTest
 
-### Community 431 - "TrajectoryRules"
+### Community 443 - "ModelRules"
+Cohesion: 0.23
+Nodes (5): JsonElement, ProviderHost, ProviderPreset, ProviderScope, ModelRules
+
+### Community 444 - "TrajectoryRules"
 Cohesion: 0.22
 Nodes (4): Axis, TrajectoryStep, StepFilter, TrajectoryRules
 
-### Community 432 - ".dispatch"
-Cohesion: 0.24
-Nodes (9): Dispatcher, Dispatcher, Dispatcher, Dispatcher, Dispatcher, Dispatcher, MockResponse, RecordedRequest (+1 more)
+### Community 445 - "تطبيق أندرويد بتصميم العائلة الواحدة"
+Cohesion: 0.12
+Nodes (13): LucideDrawablesTest, UiKitPolicyTest, CI على #165, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, اللقطات جنبًا إلى جنب (+5 more)
 
-### Community 433 - "AgentsTwoTest"
-Cohesion: 0.19
-Nodes (6): AgentsTwoTest, Dispatcher, Dispatcher, JsonObject, MockResponse, RecordedRequest
-
-### Community 434 - "StringsParityTest"
-Cohesion: 0.18
-Nodes (7): StringsParityTest, أساس صفحات الجوال: سجلّ الصفحات وتقسيم الملفات والقطع المشتركة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, الملفات والتأثير
-
-### Community 435 - "DemoHub"
+### Community 446 - "DemoHub"
 Cohesion: 0.15
 Nodes (10): DemoHub, Dispatcher, Dispatcher, MockResponse, RecordedRequest, Route, start(), start() (+2 more)
 
-### Community 436 - "legacy-mac-app.ts"
+### Community 447 - "FilesShots"
+Cohesion: 0.20
+Nodes (5): FilesShots, AppLanguage, ByteArray, DemoHub, ThemeChoice
+
+### Community 448 - "legacy-mac-app.ts"
 Cohesion: 0.21
 Nodes (9): bundleOf(), CORE_HUB_BUNDLE_IDS, CURRENT_BUNDLE, findLegacyApp(), isCoreHubPlist(), LEGACY_BUNDLE, LegacyFs, nodeFs (+1 more)
 
-### Community 437 - "الملفات والتأثير"
+### Community 449 - "ImportAttachmentBackend"
 Cohesion: 0.13
-Nodes (5): القرار والموافقات, الملفات والتأثير, ما يعمل فعلًا وما يعمل ضد بدائل فقط, agentRunner(), AgentRunnerPort
+Nodes (9): ImportAttachmentBackend, PairingRules, PendingPairing, .id, Agent, Attachment, PairingRequest, UploadStart (+1 more)
 
-### Community 438 - "الملفات في محادثة المجلس: تخزينها، وصولها إلى الوكيل، وعودتها منه"
-Cohesion: 0.13
-Nodes (15): `packages/server/src/lib/contract.ts`, `packages/server/src/modules/agents/`, التسليم والخطوة التالية, الدليل الحقيقي: الصورة تُبنى، وتُشغَّل، وتتبادل الملفات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), العملاء, المخاطر والرجوع, المشكلة والهدف (+7 more)
+### Community 450 - "PeopleRules"
+Cohesion: 0.17
+Nodes (10): PeopleRules, Reach, every, listed, none, Row, full, ownerNote (+2 more)
 
-### Community 439 - ".openGlobalAgent"
-Cohesion: 0.15
-Nodes (12): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, الوكيل العام وشريط الإجراءات المعلّقة (+4 more)
+### Community 451 - "صوت سطح المكتب، والوصول من خارج البيت لمركز الحاسوب"
+Cohesion: 0.16
+Nodes (15): المخاطر والرجوع, (ب) يحتاج قرار المالك, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+7 more)
 
-### Community 440 - "push-relay/package.json"
+### Community 452 - "المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين"
+Cohesion: 0.12
+Nodes (14): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+6 more)
+
+### Community 453 - "ربط خادم MCP عبر OAuth من الواجهة (ClickUp وأمثاله)"
+Cohesion: 0.12
+Nodes (14): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, ربط خادم MCP عبر OAuth من الواجهة (ClickUp وأمثاله), أساس اللغات: سجل واحد، رجوع للإنجليزية، لغات تجريبية، وقواعد مساحة مقيسة (المرحلة الأولى) (+6 more)
+
+### Community 454 - "src/consent.ts"
+Cohesion: 0.17
+Nodes (11): Asker, asString(), ConsentAnswer, DIALOG_TIMEOUT_MS, dialogCommand(), Exec, ExecResult, psQuote() (+3 more)
+
+### Community 455 - "push-relay/package.json"
 Cohesion: 0.12
 Nodes (15): description, devDependencies, @types/node, typescript, vitest, @types/node, typescript, vitest (+7 more)
 
-### Community 441 - ".lifecycleJob"
-Cohesion: 0.25
-Nodes (9): isManaged(), pinnedVersion(), stable(), updateAvailable(), compareVersions(), newerOf(), fakeStore(), install() (+1 more)
-
-### Community 442 - "cliproxy-login.ts"
-Cohesion: 0.14
-Nodes (7): CodexDeviceLogin, CodexDeviceLoginOptions, codexDeviceOutcome, CodexDevicePrompt, parseCodexDevicePrompt(), SpawnLogin, SubscriptionBackend
-
-### Community 443 - "audio.ts"
+### Community 456 - "audio.ts"
 Cohesion: 0.24
 Nodes (12): ascii(), AudioPart, isWav(), joinAudio(), joinWav(), readWav(), sameBytes(), WavLayout (+4 more)
 
-### Community 444 - "chunking.ts"
+### Community 457 - "chunking.ts"
 Cohesion: 0.34
 Nodes (11): ChunkOptions, cleanLine(), codeLabelFor(), languageOf(), MAX_SPEECH_CHARS, safeCut(), sentencesOf(), speakableChunks() (+3 more)
 
-### Community 445 - "linked-hubs.test.tsx"
-Cohesion: 0.13
-Nodes (7): FakeSocket, LINKED, memoryStorage(), mount(), PENDING, Sent, ADR-0026
-
-### Community 446 - "ChannelLinks"
-Cohesion: 0.16
-Nodes (8): actionIcon(), actionLabel(), ChannelLinks, Channel, ChannelCredentialField, ChannelRules, ChannelTokenLink, unlinkBody()
-
-### Community 447 - "shared/legacy-shortcuts.ts"
-Cohesion: 0.27
-Nodes (7): fixLegacyShortcuts(), LEGACY_EXECUTABLES, retargetLegacyShortcuts(), shortcutFolders(), ShortcutIo, ShortcutTarget, staleShortcuts()
-
-### Community 449 - "proxy.ts"
-Cohesion: 0.19
-Nodes (14): forwardHeaders(), HOP_BY_HOP, isHubPath(), ProxyOptions, resolveStatic(), startProxy(), proxy(), serveStatic() (+6 more)
-
-### Community 450 - "ChatLook"
+### Community 458 - "UpdateChecker"
 Cohesion: 0.17
-Nodes (10): ChatLook, .padding, EnvironmentValues, .chatLook, Bool, CGFloat, Preferences, RunCreate (+2 more)
+Nodes (9): CheckResult, AVAILABLE, DISABLED, NOT_DUE, RATE_LIMITED, UNREACHABLE, UP_TO_DATE, StateFlow (+1 more)
 
-### Community 451 - "DemoTask"
+### Community 459 - "CompressionRules"
+Cohesion: 0.20
+Nodes (10): CompressionRules, Draft, Field, CONTEXT_LENGTH, PROTECT_FIRST, PROTECT_LAST, TARGET, THRESHOLD (+2 more)
+
+### Community 460 - "String"
+Cohesion: 0.28
+Nodes (5): Bool, String, WorkflowTrigger, WorkflowTriggerPatch, WorkflowTriggerRules
+
+### Community 461 - "SkillsUsageRules"
+Cohesion: 0.18
+Nodes (8): SkillsUsageRules, ActiveAgent, AppLanguage, Date, Double, Int, SkillUsageReportByDayInner, TimeZone
+
+### Community 462 - "Session"
 Cohesion: 0.17
-Nodes (9): DemoFixtures, Route, String, DemoTask, Data, Int, URLRequest, URLSessionDataTaskProtocol (+1 more)
+Nodes (8): Session, StubDecodableRequestBuilder, StubRequestBuilder, RequestBuilder, T, URLSessionDecodableRequestBuilder, URLSessionProtocol, URLSessionRequestBuilder
 
-### Community 452 - "DeviceDescription"
-Cohesion: 0.28
-Nodes (5): DeviceDescription, DeviceInfo, String, UNAuthorizationStatus, DeviceInfoTests
-
-### Community 453 - ".entries"
-Cohesion: 0.16
-Nodes (12): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, ما رأيته في هرمز قبل الكتابة (ADR 0012), متابعات الويب: مدخلات الذاكرة وحدّها، ما غيّره التشغيل الجاري، النافذة حسب الفئة، لون التصنيف، حدود سير العمل (+4 more)
-
-### Community 454 - "TriggerCard"
-Cohesion: 0.26
-Nodes (8): TriggerCard, .address, .body, .eventRows, .secretRows, .senderRows, .testRows, Field
-
-### Community 455 - "ModelsDefaultsTab"
-Cohesion: 0.28
-Nodes (9): ModelsDefaultsTab, .body, Bool, Lucide, ModelDefaults, ModelDefaultsWrite, ModelRef, Provider (+1 more)
-
-### Community 456 - "PeopleRules"
-Cohesion: 0.19
-Nodes (10): PeopleRules, Reach, every, listed, none, Row, full, ownerNote (+2 more)
-
-### Community 457 - "FilesRulesTests"
+### Community 463 - "FilesRulesTests"
 Cohesion: 0.21
 Nodes (5): FilesRulesTests, Date, Int, String, WorkspaceFileEntry
 
-### Community 458 - "Decision"
+### Community 464 - "LeftoversTests"
+Cohesion: 0.19
+Nodes (7): LeftoversTests, Attachment, BackgroundItem, Date, JobKind, ResourceRef, String
+
+### Community 465 - "Decision"
 Cohesion: 0.13
 Nodes (13): 2. Realtime events (`packages/contracts/events`), 3. Data and upgrades, 4. Apps and hubs of different ages, 5. Releases and updates, 6. The shared models catalogue (`catalog/models.json`), 7. When a break cannot be avoided, 8. The guards (CI), ADR 0027 — No breaking changes: what people already run keeps working (+5 more)
 
-### Community 459 - "ProfileMirror"
+### Community 466 - "ProfileMirror"
 Cohesion: 0.13
 Nodes (8): البروفايل في المجلس بروفايل في هرمز (المرحلة ١): الإنشاء من الصفر أو نسخة، وظهور بروفايلات هرمز, التسليم والخطوة التالية, العقد, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ProfileMirror
 
-### Community 460 - "ملفات إعداد وكلاء البرمجة، وهوية مرسل القنوات لأدوات المركز، وتأجيل المرحّل والأقران"
+### Community 467 - "ملفات إعداد وكلاء البرمجة، وهوية مرسل القنوات لأدوات المركز، وتأجيل المرحّل والأقران"
 Cohesion: 0.13
 Nodes (14): (1) ملفات الإعداد — DECISIONS §78, (2) هوية مرسل القنوات — DECISIONS §79, (3) و(4) — DECISIONS §80, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+6 more)
 
-### Community 461 - "AgentUpdateChecker"
+### Community 468 - "bot"
+Cohesion: 0.18
+Nodes (14): التسليم والخطوة التالية, السبب الجذري لـ«غير متصل», العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار (مقترح — للمالك أن يؤكّد؛ DECISIONS §85), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+6 more)
+
+### Community 469 - "الإعدادات المحفوظة (Presets) والمراكز المرتبطة (ربط كور هب بكور هب آخر)"
+Cohesion: 0.16
+Nodes (14): الإعدادات المحفوظة (Presets) والمراكز المرتبطة (ربط كور هب بكور هب آخر), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+6 more)
+
+### Community 470 - "Hermes Agent (وقت التشغيل الذي نقوده)"
+Cohesion: 0.13
+Nodes (14): 3) الذاكرة (user-guide/features/memory), 4) المهارات (user-guide/features/skills), 5) المهام المجدولة (user-guide/features/cron), 6) قنوات المراسلة (user-guide/messaging, developer-guide/gateway-internals), 7) Kanban والتفويض والملفات الشخصية, 8) اللوحة والأمان, Hermes Agent (وقت التشغيل الذي نقوده), الأفكار التي نرفضها ولماذا (+6 more)
+
+### Community 471 - "agent-sign-in.ts"
 Cohesion: 0.21
-Nodes (3): AgentActivity, AgentUpdateChecker, UpdatePolicyStore
+Nodes (8): AgentSignIns, AgentSignInsOptions, AgentSignInStatus, AgentSignInView, DeviceCodePrompt, lastLine(), parseDeviceCode(), Record_
 
-### Community 462 - "AgentConfigFilesScreen.tsx"
-Cohesion: 0.24
-Nodes (13): AgentConfigFilesScreen(), describeConfigError(), FileEditor(), labelOf(), T, ConfigFile, configFileKeys, useConfigFile() (+5 more)
+### Community 472 - "agent-tools.routes.test.ts"
+Cohesion: 0.17
+Nodes (8): boot(), healthy(), Hub, multipart(), SKILL, upload(), makeZip(), ZipInput
 
-### Community 463 - "realtime-context.test.tsx"
+### Community 473 - "realtime-context.test.tsx"
 Cohesion: 0.14
 Nodes (7): agentHelp, auth, FakeSocket, Footer(), Options, refresh, sockets
 
-### Community 464 - "PushRegistrar"
+### Community 475 - "OfficePreview.tsx"
+Cohesion: 0.14
+Nodes (10): OfficePreview, Block, Run, Slide, Sheet, SHEET_MAX_COLUMNS, SHEET_MAX_ROWS, OfficePreview() (+2 more)
+
+### Community 476 - "PushRegistrar"
 Cohesion: 0.25
 Nodes (8): Failed, Result, StoredSession, NoSender, Outcome, PushRegistrar, Registered, SignedOut
 
-### Community 465 - "Share"
-Cohesion: 0.16
-Nodes (10): android, Intent, Share, SharedFile, التسليم والخطوة التالية, الجوال: الغرف (فتح، بثّ، الأعضاء، غرفة جديدة، الانضمام برمز) وقائمة «بانتظارك» ووضع التحديد والتصدير في المحادثات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية) (+2 more)
+### Community 477 - "Lookup"
+Cohesion: 0.19
+Nodes (9): Answer, GitHubReleases, Lookup, RateLimited, ReleaseSource, Unreachable, ShotsApp, CoreHubApp (+1 more)
 
-### Community 466 - "SwipeToReplyUiTest"
+### Community 478 - "ReleaseRules"
+Cohesion: 0.25
+Nodes (3): JsonObject, ReleaseRules, Version
+
+### Community 479 - "SwipeToReplyUiTest"
 Cohesion: 0.22
 Nodes (4): LayoutDirection, SwipeReplyRules, LayoutDirection, SwipeToReplyUiTest
 
-### Community 467 - "ModelRef"
-Cohesion: 0.23
-Nodes (7): applyPicked(), Provider, Result, ModelDefaults, ModelDefaultsWrite, ModelRef, modelLabel()
+### Community 480 - "AgentCardRules"
+Cohesion: 0.36
+Nodes (3): AgentCardRules, Agent, Job
 
-### Community 468 - "HubDisplay"
+### Community 481 - "HubDisplay"
 Cohesion: 0.27
 Nodes (6): ChatDisplay, HubDisplay, Preferences, RunCreate, StateFlow, compositionlocalof
 
-### Community 469 - "AgentPagesTest"
-Cohesion: 0.21
-Nodes (5): AgentPagesTest, Dispatcher, Dispatcher, MockResponse, RecordedRequest
+### Community 482 - ".show"
+Cohesion: 0.30
+Nodes (4): ChannelSendShots, ChannelBottom, ChannelSendRefusal, ThemeChoice
 
-### Community 471 - "FilesPageShots"
-Cohesion: 0.19
-Nodes (5): FilesPageShots, Activity, AppLanguage, DemoHub, ThemeChoice
-
-### Community 472 - "ModelsShots"
-Cohesion: 0.19
-Nodes (5): Activity, AppLanguage, DemoHub, ThemeChoice, ModelsShots
-
-### Community 473 - "devDependencies"
+### Community 483 - "devDependencies"
 Cohesion: 0.14
 Nodes (14): devDependencies, @corehub/contracts, @corehub/server, @corehub/web, electron, electron-builder, electron-updater, esbuild (+6 more)
 
-### Community 474 - "ContentDirectionModifier"
+### Community 484 - "ContentDirectionModifier"
 Cohesion: 0.22
 Nodes (9): ContentDirection, ContentDirectionModifier, Bool, Content, LayoutDirection, String, View, View (+1 more)
 
-### Community 475 - "AgentCardRules"
-Cohesion: 0.34
-Nodes (3): AgentCardRules, Agent, Double
+### Community 485 - "Field"
+Cohesion: 0.18
+Nodes (11): CompressionRules, Field, contextLength, protectFirst, protectLast, target, threshold, FieldError (+3 more)
 
-### Community 476 - "SkillsUsageRules"
+### Community 486 - "جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء"
+Cohesion: 0.15
+Nodes (11): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء (+3 more)
+
+### Community 487 - "المنتج اسمه Core Hub («كور هب»): الاسم والمعرّفات والوثائق، والأسماء القديمة تبقى تعمل"
+Cohesion: 0.14
+Nodes (12): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, المنتج اسمه Core Hub («كور هب»): الاسم والمعرّفات والوثائق، والأسماء القديمة تبقى تعمل (+4 more)
+
+### Community 488 - "زر «ربط منصة» ومنتقٍ لكل منصات هرمز في صفحة القنوات"
 Cohesion: 0.20
-Nodes (7): SkillsUsageRules, ActiveAgent, Date, Double, Int, SkillUsageReportByDayInner, TimeZone
+Nodes (12): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, زر «ربط منصة» ومنتقٍ لكل منصات هرمز في صفحة القنوات (+4 more)
 
-### Community 477 - "make_slides.py"
+### Community 489 - "make_slides.py"
 Cohesion: 0.23
 Nodes (11): blocks(), build(), direction(), image_source(), inline(), main(), Build one self-contained HTML slide deck from a Markdown file. Used by the Core…, A local picture is embedded as a data: URI, so the deck shows it in a sandboxed… (+3 more)
 
-### Community 478 - "compilerOptions"
+### Community 490 - "compilerOptions"
 Cohesion: 0.14
 Nodes (13): compilerOptions, allowImportingTsExtensions, declaration, jsx, lib, module, moduleResolution, noEmit (+5 more)
 
-### Community 479 - "Action"
+### Community 491 - "SelfUpdate"
+Cohesion: 0.22
+Nodes (8): Downloading, Failed, Idle, StateFlow, NeedsPermission, Ready, SelfUpdate, Task
+
+### Community 492 - "Action"
 Cohesion: 0.15
 Nodes (13): Action, AUTO_UPDATE_OFF, AUTO_UPDATE_ON, CHECK_UPDATE, DELETE, INSTALL, OPEN, PIN (+5 more)
 
-### Community 480 - "PageRegistry.kt"
-Cohesion: 0.24
-Nodes (10): AgentPageBody(), Agent, AgentPageEditable(), AgentPageEntry, Agent, PageRegistry, SettingsPageContext, SettingsPageScreen() (+2 more)
-
-### Community 482 - "بنود الويب المؤجّلة (٢): شريط الأيقونات، سطر «وقت التشغيل»، الرسائل الأقدم، نموذج الإملاء"
-Cohesion: 0.18
-Nodes (9): ContractExamplesTest, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
-
-### Community 483 - "تطبيق أندرويد بتصميم العائلة الواحدة"
-Cohesion: 0.15
-Nodes (11): UiKitPolicyTest, CI على #165, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, اللقطات جنبًا إلى جنب, المخاطر والرجوع (+3 more)
-
-### Community 484 - "KnowledgeShots"
+### Community 493 - "FilesPageShots"
 Cohesion: 0.21
-Nodes (5): KnowledgeShots, Activity, AppLanguage, DemoHub, ThemeChoice
+Nodes (4): FilesPageShots, AppLanguage, DemoHub, ThemeChoice
 
-### Community 485 - "OwnSettingsShots"
+### Community 494 - "ModelsShots"
 Cohesion: 0.21
-Nodes (5): Activity, AppLanguage, DemoHub, ThemeChoice, OwnSettingsShots
+Nodes (4): AppLanguage, DemoHub, ThemeChoice, ModelsShots
 
-### Community 486 - "RoomMentions"
+### Community 495 - "JobsFeed"
+Cohesion: 0.22
+Nodes (10): JobPayload, JobsFeed, CheckedContinuation, Duration, Job, Never, RealtimeNamespace, String (+2 more)
+
+### Community 496 - "RoomMentions"
 Cohesion: 0.31
 Nodes (8): Query, RoomMentions, Seat, Bool, Character, Int, Mention, String
 
-### Community 487 - "Action"
+### Community 497 - "مفاتيح المزوّدين واختيار النموذج (ADR 0010)"
+Cohesion: 0.15
+Nodes (12): McpServerWrite, أ) بنية `HERMES_HOME`, ج) `hermes config`, ح) الملفات الشخصية, د) `hermes model`, روابط هذا القسم (MIT، قُرئت 2026-09-21؛ الملفّان الأخيران 2026-09-22), ز) اختيار النموذج لكل تشغيل, ط) تحذيرات عند التحرير أثناء التشغيل (+4 more)
+
+### Community 498 - "Action"
 Cohesion: 0.15
 Nodes (13): Action, autoUpdateOff, autoUpdateOn, checkUpdate, delete, install, open, pin (+5 more)
 
-### Community 488 - "store-metadata.mjs"
+### Community 499 - "store-metadata.mjs"
 Cohesion: 0.24
 Nodes (11): CATEGORIES, characters(), checkApp(), checkLocale(), FIELDS, here, load(), LOCALES (+3 more)
 
-### Community 489 - "كل قسم في تطبيق أندرويد يعمل وحده"
+### Community 500 - "Decision"
+Cohesion: 0.15
+Nodes (12): 1. One plugin package in this repository, 2. Linking: the pairing claim, nothing new, 3. The hub's models, from outside the hub, 4. The computer, for the hub: the device link from the plugin, 5. Screen tasks: the agent asks in words, the computer does the work, 6. Talking to Hermes from inside the harness, 7. The desktop app stays, ADR 0033 — A Core Hub plugin for DeepSeek Harness: the harness on the person's computer, linked to their hub (+4 more)
+
+### Community 501 - "وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم"
+Cohesion: 0.15
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم (+1 more)
+
+### Community 502 - ".previewTrigger"
+Cohesion: 0.19
+Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, حدود تشغيل سير العمل، وجداول شائعة مع المرات القادمة (+2 more)
+
+### Community 503 - "كل قسم في تطبيق أندرويد يعمل وحده"
 Cohesion: 0.17
 Nodes (12): الأرقام, التسليم والخطوة التالية, الجدول, الجرد (قبل ← بعد), العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع (+4 more)
 
-### Community 490 - "Deploying Core Hub"
+### Community 504 - "tasks"
 Cohesion: 0.15
-Nodes (12): 1a. Upgrading a stack from before the rename (Majlis → Core Hub), 1b. Getting an image built, 2. First run: creating the owner account, 2b. Pairing a phone, 3. Hermes inside the container, 3b. A model server on your own machine (LM Studio, Ollama, LiteLLM), 3d. Behind a reverse proxy: who is asking, 4. Smoke checklist (+4 more)
+Nodes (12): 8. Kanban: nine columns and a server-enforced transition table, task, Not stored, project (scoped), Queries the clients need, task_dependency (scoped), task (scoped), task_transition (scoped) (+4 more)
 
-### Community 491 - "fake-telegram.ts"
+### Community 505 - "sessions"
+Cohesion: 0.15
+Nodes (12): approval (scoped), Channel conversations (not stored here), message (scoped), Not stored, Queries the clients need, run_file_change (scoped), run (scoped), session_category (scoped) (+4 more)
+
+### Community 506 - "hook.ts"
+Cohesion: 0.27
+Nodes (12): HUB_KEY_ENV, channelEventsUrl(), handler(), HOOK_NAME, hookDir(), hookFiles(), hookInSync(), manifest() (+4 more)
+
+### Community 507 - "fake-telegram.ts"
 Cohesion: 0.28
 Nodes (12): attribute(), decodeHtml(), fakeTelegram, FakeTelegramMessage, HTML_ENTITY_TYPES, MD_TYPES, NAMES, parseTelegramHtml() (+4 more)
 
-### Community 493 - "CheckLines"
-Cohesion: 0.24
-Nodes (6): CheckLines, Kind, CONSTRAINTS, DONE, TaskPatch, TaskStatus
-
-### Community 494 - "Decision"
+### Community 508 - "agent-marks-mobile.mjs"
 Cohesion: 0.17
-Nodes (10): 1. CLIProxyAPI's management API is on, for the hub alone, 2. A subscription is a provider row; its accounts are CLIProxyAPI's, 3. The provider's dialog reads CLIProxyAPI, 4. Hermes uses the hub's models, 5. Hermes's own sign-ins are legacy, ADR 0030 — Subscription sign-ins through the bundled CLIProxyAPI, Alternatives, Consequences (+2 more)
+Nodes (8): androidName(), check, entries, marks, outputs, repo, source, stale()
 
-### Community 496 - ".show"
-Cohesion: 0.33
-Nodes (4): ChannelSendShots, ChannelBottom, ChannelSendRefusal, ThemeChoice
+### Community 509 - "AgentToolRules.kt"
+Cohesion: 0.17
+Nodes (7): AgentInstall, agentkind, agentstatus, AgentToolErrors, HubError, PluginRules, SkillSource
 
-### Community 497 - "DemoHub"
-Cohesion: 0.20
-Nodes (9): DemoHub, .isOn, .openPath, DemoRequestBuilderFactory, Bool, RequestBuilder, String, T (+1 more)
+### Community 510 - "القرار والموافقات"
+Cohesion: 0.18
+Nodes (6): PushState, NotificationAsk, NotificationPermission(), PushStatus, NotificationStatusTest, القرار والموافقات
 
-### Community 498 - "SidebarGroupState"
-Cohesion: 0.27
-Nodes (6): SidebarGroupState, .closed, Set, UserDefaults, SidebarGroupStateTests, UserDefaults
-
-### Community 499 - "Field"
+### Community 511 - "PushManager"
 Cohesion: 0.21
-Nodes (10): CompressionRules, Field, contextLength, protectFirst, protectLast, target, threshold, FieldError (+2 more)
+Nodes (6): await(), PushState, StateFlow, StoredSession, T, PushManager
 
-### Community 500 - "String"
-Cohesion: 0.32
-Nodes (6): ProjectRules, Project, ProjectStatus, ProjectWrite, String, TaskCreate
+### Community 512 - "OwnSettingsShots"
+Cohesion: 0.23
+Nodes (4): AppLanguage, DemoHub, ThemeChoice, OwnSettingsShots
 
-### Community 501 - ".stepTest"
-Cohesion: 0.17
-Nodes (7): .alertSection, StepTestProblem, badJSON, Bool, Result, WorkflowRule, WorkflowStepTest
-
-### Community 502 - "أيقونات التطبيقات من شعار كور هب (iOS وأندرويد وسطح المكتب والويب)"
+### Community 513 - "أيقونات التطبيقات من شعار كور هب (iOS وأندرويد وسطح المكتب والويب)"
 Cohesion: 0.17
 Nodes (9): AppIconTests, أيقونات التطبيقات من شعار كور هب (iOS وأندرويد وسطح المكتب والويب), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+1 more)
 
-### Community 503 - "SchedulesTests"
-Cohesion: 0.23
-Nodes (4): SchedulesTests, Agent, Bool, String
-
-### Community 504 - "ADR 0024 — A central push relay on Cloudflare Workers holds the owner's APNs and FCM keys"
+### Community 514 - "ADR 0024 — A central push relay on Cloudflare Workers holds the owner's APNs and FCM keys"
 Cohesion: 0.17
 Nodes (10): ADR 0024 — A central push relay on Cloudflare Workers holds the owner's APNs and FCM keys, Alternatives rejected, Consequences, Context, Decision, API (for the hub; `packages/server/src/modules/devices/relay.ts` speaks it), Core Hub push relay, Deploy (the owner) (+2 more)
 
-### Community 505 - "إعادة هيكلة عميل الويب: الملحن، شرائح الوكلاء، الشريط النحيف، مجلد عمل لكل جلسة"
+### Community 515 - "إعادة هيكلة عميل الويب: الملحن، شرائح الوكلاء، الشريط النحيف، مجلد عمل لكل جلسة"
 Cohesion: 0.17
 Nodes (11): إعادة هيكلة عميل الويب: الملحن، شرائح الوكلاء، الشريط النحيف، مجلد عمل لكل جلسة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+3 more)
 
-### Community 506 - "الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة"
+### Community 516 - "الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة"
 Cohesion: 0.17
-Nodes (11): التسليم والخطوة التالية, الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملاحظة أمانة (ADR 0004) (+3 more)
+Nodes (11): التسليم والخطوة التالية, الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+3 more)
 
-### Community 507 - "اسم المنتَج في مكانٍ واحد — وثلاثة أسماء لا تتبعه"
+### Community 517 - "اسم المنتَج في مكانٍ واحد — وثلاثة أسماء لا تتبعه"
 Cohesion: 0.17
 Nodes (9): اسم المنتَج في مكانٍ واحد — وثلاثة أسماء لا تتبعه, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
 
-### Community 508 - "وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم"
-Cohesion: 0.17
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, وكلاء برمجة أكثر في الكتالوج، وسياسة تحديث لهم
-
-### Community 509 - "الملفات والتأثير"
+### Community 518 - "الملفات والتأثير"
 Cohesion: 0.20
 Nodes (10): الملفات والتأثير, installedSkillNames(), registerAnalyticsSources(), ChartBar, ChartSeries, ChartTone, ShareBars(), ShareRow (+2 more)
 
-### Community 510 - "المهام تسير بالترتيب: البدء التلقائي ينتظر الاعتماديات، مراقب المهام المتوقفة، حمولة «نُقلت المهمة»، الأرشيف عند الطلب"
-Cohesion: 0.20
-Nodes (10): المخاطر والرجوع, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, المهام تسير بالترتيب: البدء التلقائي ينتظر الاعتماديات، مراقب المهام المتوقفة، حمولة «نُقلت المهمة»، الأرشيف عند الطلب (+2 more)
-
-### Community 511 - "استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية"
+### Community 519 - "بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها"
 Cohesion: 0.17
-Nodes (11): استيراد أرشيف بروفايل ليصير البروفايل الافتراضي، والقديم نسخة احتياطية, البديل المرفوض, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+3 more)
+Nodes (11): التسليم والخطوة التالية, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها, IconArrowEnd(), IconPhone() (+3 more)
 
-### Community 512 - "خطوة الوكيل تتحدث في المحادثة نفسها في كل تشغيل"
+### Community 520 - "خطوة الوكيل تتحدث في المحادثة نفسها في كل تشغيل"
 Cohesion: 0.18
 Nodes (11): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, خطوة الوكيل تتحدث في المحادثة نفسها في كل تشغيل (+3 more)
 
-### Community 513 - "sessions"
+### Community 521 - "Deploying Core Hub"
 Cohesion: 0.17
-Nodes (11): approval (scoped), Channel conversations (not stored here), Not stored, Queries the clients need, run_file_change (scoped), run (scoped), session_category (scoped), session (scoped) (+3 more)
+Nodes (11): 1a. Upgrading a stack from before the rename (Majlis → Core Hub), 1b. Getting an image built, 2. First run: creating the owner account, 2b. Pairing a phone, 3. Hermes inside the container, 3b. A model server on your own machine (LM Studio, Ollama, LiteLLM), 3d. Behind a reverse proxy: who is asking, Deploying Core Hub (+3 more)
 
-### Community 514 - "المواصفة (بكلماتنا)"
+### Community 522 - "المواصفة (بكلماتنا)"
 Cohesion: 0.17
 Nodes (11): أين, التصفية والبحث, الخط الزمني, المحادثات القديمة, «المسار» (Trajectory) — من «DeepSeek harness», المقاييس (أسفل التبويب), المواصفة (بكلماتنا), سجل الجلسة (+3 more)
 
-### Community 515 - "devDependencies"
+### Community 523 - "devDependencies"
 Cohesion: 0.17
 Nodes (12): devDependencies, eslint, eslint-config-prettier, @eslint/js, globals, harfbuzzjs, lucide-static, prettier (+4 more)
 
-### Community 516 - "prove-images.sh"
+### Community 524 - "compat.test.ts"
+Cohesion: 0.20
+Nodes (10): base(), Break, breaksAfter(), event(), eventBreaksAfter(), eventText, fixtures, Json (+2 more)
+
+### Community 525 - "prove-images.sh"
 Cohesion: 0.42
 Nodes (10): await_gateway(), await_run(), check(), hub(), in_hub(), json(), set_image(), prove-images.sh script (+2 more)
 
-### Community 517 - "fetch.mjs"
+### Community 526 - "fetch.mjs"
 Cohesion: 0.24
 Nodes (9): assetOf(), binaryName(), defaultDest(), download(), fetchCliproxy(), here, ADR-0029, PIN (+1 more)
 
-### Community 518 - "compilerOptions"
+### Community 527 - "site/build.mjs"
+Cohesion: 0.24
+Nodes (9): build(), escapeHtml(), here, icon(), renderPage(), repo, require, tokensCss() (+1 more)
+
+### Community 528 - "compilerOptions"
 Cohesion: 0.17
 Nodes (11): compilerOptions, allowJs, checkJs, declaration, lib, noEmit, rootDir, sourceMap (+3 more)
 
-### Community 519 - "Action"
-Cohesion: 0.18
-Nodes (11): Action, ARCHIVE, AUTO_TITLE, COMPRESS, DELETE, EXPORT, FORK, PIN (+3 more)
-
-### Community 520 - "WebhookRules"
-Cohesion: 0.31
-Nodes (4): NameProblem, INVALID, TAKEN, WebhookRules
-
-### Community 522 - ".call"
+### Community 529 - ".call"
 Cohesion: 0.29
 Nodes (5): Result, T, WorkflowCheck, WorkflowWrite, WorkflowEditOps
 
-### Community 524 - "TextAudit.kt"
+### Community 531 - "TextAudit.kt"
 Cohesion: 0.24
 Nodes (7): TextAudit, TextAuditTest, breakiterator, getornull, semanticsactions, SemanticsNode, TextLayoutResult
 
-### Community 525 - "package.mjs"
-Cohesion: 0.20
-Nodes (10): args, cli, here, installers, mb(), release, require, result (+2 more)
-
-### Community 526 - "fake-resolve-mcp.mjs"
+### Community 532 - "fake-resolve-mcp.mjs"
 Cohesion: 0.25
 Nodes (10): call(), fail(), ADR-0025, mp4Bytes(), RENDER_MS, rl, send(), state (+2 more)
 
-### Community 527 - "Action"
-Cohesion: 0.18
-Nodes (11): Action, archive, autoTitle, compress, delete, export, fork, pin (+3 more)
+### Community 533 - "segmented.test.tsx"
+Cohesion: 0.20
+Nodes (7): Unicode, الملفات والتأثير, focused(), measure(), OPTIONS, renderWide(), ref_src_ui_segmented_js
 
-### Community 528 - "PhoneLocator"
-Cohesion: 0.24
-Nodes (8): PhoneLocator, CheckedContinuation, Error, Never, Void, CLLocation, CLLocationManager, CLLocationManagerDelegate
+### Community 534 - ".formatting"
+Cohesion: 0.20
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تنسيق تيليجرام لخطوة «أرسل رسالة»: نص عادي أو HTML أو MarkdownV2 (+1 more)
 
-### Community 529 - "WebhookRules"
-Cohesion: 0.24
-Nodes (5): NameProblem, invalid, taken, Set, WebhookRules
-
-### Community 530 - "CheckLines"
-Cohesion: 0.22
-Nodes (7): CheckLines, Kind, constraints, done, Bool, TaskPatch, TaskStatus
-
-### Community 531 - "Refusal"
+### Community 535 - "Refusal"
 Cohesion: 0.18
 Nodes (11): Refusal, changed, exists, gone, intoItself, notAllowed, notText, other (+3 more)
 
-### Community 532 - "AsyncGate"
-Cohesion: 0.22
-Nodes (7): AsyncGate, Bool, CheckedContinuation, Never, Void, StaticString, UInt
-
-### Community 533 - "تجهيز إصدار App Store وإرساله للمراجعة"
+### Community 536 - "تجهيز إصدار App Store وإرساله للمراجعة"
 Cohesion: 0.20
 Nodes (9): AscError, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
 
-### Community 534 - "fake-oauth-mcp.ts"
+### Community 537 - "fake-oauth-mcp.ts"
 Cohesion: 0.24
 Nodes (9): RFC-7591, RFC-8414, RFC-9728, b64url(), bodyOf(), FakeOAuthMcp, startFakeOAuthMcp(), TOOLS (+1 more)
 
-### Community 535 - "العميل المرجعي `packages/cli`: إثبات المرحلة صفر من الطرفية فوق العقد"
+### Community 538 - "login"
+Cohesion: 0.20
+Nodes (10): ADR 0011 — First-run setup in the browser, behind a claim token, Consequences, Context, Decision, Rejected, العقد, القرار والموافقات, 26. First run is a claim token, not open onboarding (+2 more)
+
+### Community 539 - "العميل المرجعي `packages/cli`: إثبات المرحلة صفر من الطرفية فوق العقد"
 Cohesion: 0.18
 Nodes (10): التسليم والخطوة التالية, العقد, العميل المرجعي `packages/cli`: إثبات المرحلة صفر من الطرفية فوق العقد, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تحديث لاحق (المنسّق، 2026-09-21) (+2 more)
 
-### Community 536 - "عميل الويب — المرحلة ١: نظام التصميم، هيكل التطبيق، وشاشة المحادثة"
+### Community 540 - "وحدة الجلسات والبث الحي في Majlis (Phase 0)"
+Cohesion: 0.18
+Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات, الملفات والتأثير, تحديث لاحق (المنسّق، 2026-09-21) (+2 more)
+
+### Community 541 - "عميل الويب — المرحلة ١: نظام التصميم، هيكل التطبيق، وشاشة المحادثة"
 Cohesion: 0.18
 Nodes (10): التسليم والخطوة التالية, العقد, الفحوص, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تحديث لاحق (المنسّق، 2026-09-21), تحديث لاحق ٢ (المنسّق، 2026-09-21): رحلات Playwright كانت تعتمد على الجهاز (+2 more)
 
-### Community 537 - "سجل ما نأخذه من المشاريع الملهِمة، مرتَّبًا بمراحله"
+### Community 542 - "سجل ما نأخذه من المشاريع الملهِمة، مرتَّبًا بمراحله"
 Cohesion: 0.18
 Nodes (10): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تحديث (2026-09-22): معاينة AionUi حيًّا (+2 more)
 
-### Community 538 - "صفحة القنوات: «كيف تبدأ» مطويّة، نصوص محدّثة، و«عنوان الردود» لواتساب"
+### Community 543 - "دمج تكامل: طلبات الدمج المفتوحة في 2026-09-25 (#105–#142) في طلب واحد"
+Cohesion: 0.18
+Nodes (10): ADR, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, ترتيب الدمج, جدول إعادة ترقيم القرارات (`docs/contracts/DECISIONS.md`) (+2 more)
+
+### Community 544 - "صفحة القنوات: «كيف تبدأ» مطويّة، نصوص محدّثة، و«عنوان الردود» لواتساب"
 Cohesion: 0.18
 Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية), القرار (مقترح — للمالك أن يؤكّد؛ DECISIONS §86), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, صفحة القنوات: «كيف تبدأ» مطويّة، نصوص محدّثة، و«عنوان الردود» لواتساب (+2 more)
 
-### Community 539 - "ملف الموديلات المشترك لكل المزوّدين، وفحص أسبوعي يقارنه بالمصادر العامة"
+### Community 545 - "إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا"
 Cohesion: 0.18
-Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, جدول المزوّدين (فُحص ٢٠٢٦-٠٩-٢٦) (+2 more)
+Nodes (9): إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
 
-### Community 540 - "مرحّل إشعارات كور هب على Cloudflare Workers"
-Cohesion: 0.18
-Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مرحّل إشعارات كور هب على Cloudflare Workers (+1 more)
-
-### Community 541 - "تسمية المحادثة بلا أدوات، وحذف بقايا `AuditReport` في الويب"
+### Community 546 - "تسمية المحادثة بلا أدوات، وحذف بقايا `AuditReport` في الويب"
 Cohesion: 0.18
 Nodes (9): التسليم والخطوة التالية, الجزء الثاني: `AuditReport`, الفحوص (الأوامر ونواتجها الفعلية), القرار (مقترح — للمالك أن يؤكّد), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تسمية المحادثة بلا أدوات، وحذف بقايا `AuditReport` في الويب (+1 more)
 
-### Community 542 - "تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل"
-Cohesion: 0.20
-Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل (+2 more)
+### Community 547 - "authenticate"
+Cohesion: 0.18
+Nodes (10): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, بوابة النماذج، المرحلة الثانية: Gemini CLI وGrok Build وPi، واستدعاء الأدوات لكل وكيل، والجوال، وجودة المنتقي, authenticate() (+2 more)
 
-### Community 543 - "نشر الإصدار لم يبدأ في v1.1.7 (صلاحيات سير عمل مستدعى)"
+### Community 548 - "«افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده"
+Cohesion: 0.18
+Nodes (10): إصدار 1.1.7 (2026-10-02), «افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+2 more)
+
+### Community 549 - "القرار والموافقات"
+Cohesion: 0.18
+Nodes (11): Codex على «افتراضي · gemini-3.8-flash-high» يفشل فورًا ببطاقة «يحتاج مفتاح OpenAI أو تسجيل دخول ChatGPT», التجربة الحية الثانية (preview.41): لماذا يفشل Claude Code وحده على Gemini، والحساب الذي يبرّد نفسه, الخط الزمني لدور فشل قبل أن يبدأ, السحب للرد على الجوال، والضغط المطوّل على رد الوكيل (DECISIONS §150), القرار والموافقات, «رجوع إلى المحادثات» و«رجوع إلى الوكلاء» في أسفل الشريط الجانبي (DECISIONS §151), رفض المزوّد كما هو: لا سعة وحدّ عابر ليسا حصة منتهية؛ والمحادثة تسمع ما تفعله البوابة (DECISIONS §148، الفرع fix/gateway-gemini-claude-code), سجل المالك (preview.43) والإعادة المتدرجة (+3 more)
+
+### Community 550 - "نشر الإصدار لم يبدأ في v1.1.7 (صلاحيات سير عمل مستدعى)"
 Cohesion: 0.18
 Nodes (10): التسليم والخطوة التالية, السبب, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+2 more)
 
-### Community 544 - "Arabic proofreading checklist · قائمة تدقيق النص العربي"
+### Community 551 - "auth"
+Cohesion: 0.18
+Nodes (10): app_token (global), auth, channel_identity (global), login_lockout (global), Not in the database, Not stored, Queries the clients need, user (global) (+2 more)
+
+### Community 552 - "Domain model"
+Cohesion: 0.18
+Nodes (10): Archive and delete, Conventions, Domain model, Entity map, job, Lifecycles, Reading the map, run (+2 more)
+
+### Community 553 - "Core Hub for DeepSeek Harness"
+Cohesion: 0.18
+Nodes (10): Core Hub for DeepSeek Harness, Development, Install, Limits (developer preview), Link to your hub, Models, Settings, Supported harness versions (+2 more)
+
+### Community 554 - "Arabic proofreading checklist · قائمة تدقيق النص العربي"
 Cohesion: 0.18
 Nodes (10): Arabic proofreading checklist · قائمة تدقيق النص العربي, English checklist, ١. الهمزات, ٢. التاء المربوطة والهاء, ٣. الألف المقصورة والياء, ٤. أخطاء شائعة في المفردات, ٥. العدد والمعدود, ٦. علامات الترقيم (+2 more)
 
-### Community 545 - "vendor-logos.mjs"
+### Community 555 - "channel-continuation.ts"
+Cohesion: 0.42
+Nodes (10): channelLabel(), ChannelRead, continuationTitle(), fill(), peerOf(), spanOf(), stamp(), summaryOf() (+2 more)
+
+### Community 556 - "ref_node_module"
+Cohesion: 0.22
+Nodes (9): LucideName, LucideNode, lucideNodes, lucideVersion, navigation, require, upstream, ref_node_module (+1 more)
+
+### Community 557 - "vendor-logos.mjs"
 Cohesion: 0.18
 Nodes (8): cache, check, entries, LOBE, LOGOS, outFile, repo, SIMPLE
 
-### Community 546 - "الدفعتان 11 و13: أداة الملفات (ملفات البروفايل) في التطبيقين"
-Cohesion: 0.22
-Nodes (9): Profile, التسليم والخطوة التالية, الدفعتان 11 و13: أداة الملفات (ملفات البروفايل) في التطبيقين, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+1 more)
+### Community 558 - "AppRelease"
+Cohesion: 0.38
+Nodes (6): ApkDownloader, AppRelease, BadDownload, Exception, PrefsUpdateStore, UpdateStore
 
-### Community 548 - "compilerOptions"
+### Community 559 - "StatusBadge"
+Cohesion: 0.24
+Nodes (10): Tone, StatusBadge(), LogLine, Tone, levelLabel(), levelTone(), LogRow(), shortLevel() (+2 more)
+
+### Community 560 - "Action"
+Cohesion: 0.20
+Nodes (10): Action, ARCHIVE, BLOCK, COMPLETE, PROMOTE, QUEUE, REOPEN_REVIEW, REQUEST_REVIEW (+2 more)
+
+### Community 561 - "إعادة تسمية قسم «اللوحة» إلى «المهام» (Tasks)"
+Cohesion: 0.20
+Nodes (9): Board, إعادة تسمية قسم «اللوحة» إلى «المهام» (Tasks), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+1 more)
+
+### Community 562 - "compilerOptions"
 Cohesion: 0.20
 Nodes (9): compilerOptions, declaration, lib, noEmit, sourceMap, types, extends, include (+1 more)
 
-### Community 549 - "ProgressWatcher"
-Cohesion: 0.33
-Nodes (5): ProgressWatcher, Sendable, Sendable, NSKeyValueObservation, Progress
+### Community 563 - "ConfirmDeleteModifier"
+Cohesion: 0.31
+Nodes (7): ConfirmDeleteModifier, Binding, Content, Item, String, Void, View
 
-### Community 550 - "SubtaskRules"
-Cohesion: 0.29
-Nodes (5): SubtaskRules, IndexSet, Int, Subtask, SubtaskWrite
-
-### Community 551 - "اللغات في تطبيقي الجوال: السجل نفسه، نصوص أندرويد من JSON، واختبارات اللغات التجريبية (المرحلة الثانية)"
+### Community 564 - "اللغات في تطبيقي الجوال: السجل نفسه، نصوص أندرويد من JSON، واختبارات اللغات التجريبية (المرحلة الثانية)"
 Cohesion: 0.20
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, اللغات في تطبيقي الجوال: السجل نفسه، نصوص أندرويد من JSON، واختبارات اللغات التجريبية (المرحلة الثانية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 552 - "جولة تصميم شاشة المحادثة، وطقم المكوّنات الكامل"
-Cohesion: 0.20
-Nodes (9): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تقييم `@assistant-ui/react` — لماذا لا، الآن, جولة تصميم شاشة المحادثة، وطقم المكوّنات الكامل (+1 more)
+### Community 565 - "DigitsTests"
+Cohesion: 0.36
+Nodes (5): DigitsTests, Bool, Int, Locale, String
 
-### Community 553 - "جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء"
+### Community 566 - "الملفات في محادثة المجلس: تخزينها، وصولها إلى الوكيل، وعودتها منه"
 Cohesion: 0.20
-Nodes (9): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, جولة المالك على الواجهة: الإصدار، القائمة، الرسالة، الإعدادات، والوكلاء (+1 more)
+Nodes (9): `packages/server/src/lib/contract.ts`, التسليم والخطوة التالية, الدليل الحقيقي: الصورة تُبنى، وتُشغَّل، وتتبادل الملفات, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), العملاء, الملفات في محادثة المجلس: تخزينها، وصولها إلى الوكيل، وعودتها منه, الملفات والتأثير, الوثائق (+1 more)
 
-### Community 554 - "المجلس يُطلق جداوله بنفسه، وخطوة «الموافقة» في سير العمل تنتظر شخصًا"
+### Community 567 - "الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة"
 Cohesion: 0.20
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المجلس يُطلق جداوله بنفسه، وخطوة «الموافقة» في سير العمل تنتظر شخصًا, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+Nodes (9): التسليم والخطوة التالية, الجولة الثانية للواجهة: عنصر المقاطع المشترك، ملحن يتوسّط ثم يرسو، شريط أنحف، وسياسة واجهة مفروضة, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, ما لم يُنفَّذ، وسببه (+1 more)
 
-### Community 555 - "صفحة المستخدمين: زر «كلمة المرور» في مكان واحد لكل الصفوف"
+### Community 568 - "الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي"
+Cohesion: 0.20
+Nodes (9): الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
+
+### Community 569 - "قائمة المحادثات تجمع كل البروفايلات بمرشّحها الخاص، والشريحة العلوية هي البروفايل الذي أنت فيه (المرحلة الأولى)"
+Cohesion: 0.20
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, قائمة المحادثات تجمع كل البروفايلات بمرشّحها الخاص، والشريحة العلوية هي البروفايل الذي أنت فيه (المرحلة الأولى), المشكلة والهدف
+
+### Community 570 - "صفحة المستخدمين: زر «كلمة المرور» في مكان واحد لكل الصفوف"
 Cohesion: 0.22
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة المستخدمين: زر «كلمة المرور» في مكان واحد لكل الصفوف (+1 more)
 
-### Community 556 - "أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة"
+### Community 571 - "وحدة الأجهزة وإشعارات Push"
 Cohesion: 0.20
-Nodes (9): أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير (+1 more)
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, ما يستدعيه تطبيقا الجوال وسطح المكتب للانتقال من الفحص الدوري إلى الدفع, وحدة الأجهزة وإشعارات Push (+1 more)
 
-### Community 557 - "مراجعة صياغة الواجهة العربية"
+### Community 572 - "مراجعة صياغة الواجهة العربية"
 Cohesion: 0.20
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, دمج `main` بعد #165 (twuijri، ٢٠٢٦-٠٩-٢٦) (+1 more)
 
-### Community 558 - "كل تغيير في القنوات يعيد تشغيل بوابة البروفايل الافتراضي"
+### Community 573 - "كل تغيير في القنوات يعيد تشغيل بوابة البروفايل الافتراضي"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, كل تغيير في القنوات يعيد تشغيل بوابة البروفايل الافتراضي
 
-### Community 559 - "طلب الليلة الواحد (٢٠٢٦-٠٩-٢٦)"
+### Community 574 - "plugins"
+Cohesion: 0.20
+Nodes (9): المجموعة ١ — رحلة الوكيل (`agents.getJourney`), 73. The Journey is Hermes's own learning graph, read in the selected profile, Not stored, plugin_binding (scoped), plugin (global), plugin_tool (global), plugins, Queries the clients need (+1 more)
+
+### Community 575 - "طلب الليلة الواحد (٢٠٢٦-٠٩-٢٦)"
 Cohesion: 0.20
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, المهام (+1 more)
 
-### Community 560 - "إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا"
+### Community 576 - "مرحّل إشعارات كور هب على Cloudflare Workers"
 Cohesion: 0.20
-Nodes (8): إضافة بناء TestFlight إلى مجموعة Owner تلقائيًا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مرحّل إشعارات كور هب على Cloudflare Workers (+1 more)
 
-### Community 561 - "أقدم نسخة من هرمز يعمل معها المركز، وتحديث هرمز الشخص من بطاقته"
+### Community 577 - "أقدم نسخة من هرمز يعمل معها المركز، وتحديث هرمز الشخص من بطاقته"
 Cohesion: 0.20
 Nodes (9): CI, أقدم نسخة من هرمز يعمل معها المركز، وتحديث هرمز الشخص من بطاقته, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف (+1 more)
 
-### Community 562 - "تطبيق الآيفون مكتفٍ بنفسه (٢): ما بقي من الجرد"
+### Community 578 - "تطبيق الآيفون مكتفٍ بنفسه (٢): ما بقي من الجرد"
 Cohesion: 0.20
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق الآيفون مكتفٍ بنفسه (٢): ما بقي من الجرد (+1 more)
 
-### Community 563 - "ليلة التطبيقات: الآيفون والأندرويد بلا متصفح"
+### Community 579 - "ليلة التطبيقات: الآيفون والأندرويد بلا متصفح"
 Cohesion: 0.20
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, المهام (+1 more)
 
-### Community 564 - "طلب الليلة الواحد (٢٠٢٦-٠٩-٢٧)"
+### Community 580 - "طلب الليلة الواحد (٢٠٢٦-٠٩-٢٧)"
 Cohesion: 0.20
 Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, المهام (+1 more)
 
-### Community 565 - "ملفات إعداد الوكلاء: مربّع الكتابة ظاهر دائمًا؛ وسجل طلبات المشغّل لا يخرج عن إطاره"
+### Community 581 - "تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل"
 Cohesion: 0.22
-Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملفات إعداد الوكلاء: مربّع الكتابة ظاهر دائمًا؛ وسجل طلبات المشغّل لا يخرج عن إطاره (+1 more)
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تجميع مسار ClickUp ← مرشّح ← وكيل ← رسالة: المرحلة، تنبيه الفشل، اختبار الخطوة، الدليل, 127. A run's phase, a workflow's failure alert, and one step tried with a sample (+1 more)
 
-### Community 566 - "إشعار «أنهى الوكيل الرد» يعرض بداية الرد"
+### Community 582 - "إشعار «أنهى الوكيل الرد» يعرض بداية الرد"
 Cohesion: 0.20
 Nodes (8): إشعار «أنهى الوكيل الرد» يعرض بداية الرد, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 567 - "Use any model with any agent"
+### Community 583 - "بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي»"
+Cohesion: 0.20
+Nodes (9): التسليم والخطوة التالية, الجولة الثانية (preview.36، 2026-09-30 مساءً), العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي» (+1 more)
+
+### Community 584 - "نقل صورة المركز إلى هرمز v0.23.6 (0.23.6)"
+Cohesion: 0.20
+Nodes (9): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مراجعة ما لا تغطيه الاختبارات الحقيقية (2026-12-05) (+1 more)
+
+### Community 585 - "agents"
+Cohesion: 0.20
+Nodes (9): A coding agent's config files (contract decision §78), agent_adapter (global), agent (global), agent_settings (scoped), agents, Not stored, Queries the clients need, The hub's own tools (contract decision §67) (+1 more)
+
+### Community 586 - "Use any model with any agent"
 Cohesion: 0.20
 Nodes (9): Good to know, How it works, in one paragraph, If a message fails, No switch: every agent goes through Core Hub, Subscriptions (sign in instead of a key), Use any model with any agent, What is not shared, What the hub writes in an agent's own settings (+1 more)
 
-### Community 568 - "properties"
+### Community 587 - "Roadmap"
+Cohesion: 0.20
+Nodes (10): Checkpoint A — first deployment on the owner's server, Phase 0 — Foundation (this repository's first release), Phase 1 — Working together, Phase 2 — Web client, Phase 3 — Phones and desktop, Phase 3b — Desktop details, Phase 4 — Knowledge, plugins, updates, audit, Phase 5 — Replace the fork (+2 more)
+
+### Community 588 - "properties"
 Cohesion: 0.20
 Nodes (10): type, enum, minLength, type, properties, base, direction, englishName (+2 more)
 
-### Community 569 - "properties"
+### Community 589 - "properties"
 Cohesion: 0.20
 Nodes (10): type, minItems, type, properties, $comment, languages, pseudo, $schema (+2 more)
 
-### Community 570 - "How much room each label has"
+### Community 590 - "How much room each label has"
 Cohesion: 0.20
 Nodes (9): Badges and status chips, Card subtitles, Card titles, `ch-combo-name`, How much room each label has, Page titles (top bar), Segmented controls (tabs, filters, choices), Sidebar and Settings rows (+1 more)
 
-### Community 571 - "devDependencies"
+### Community 592 - "dsh-plugin/tsconfig.json"
+Cohesion: 0.20
+Nodes (9): compilerOptions, declaration, noEmit, outDir, rootDir, exclude, extends, include (+1 more)
+
+### Community 593 - "compilerOptions"
+Cohesion: 0.20
+Nodes (9): compilerOptions, declaration, lib, noEmit, sourceMap, types, extends, include (+1 more)
+
+### Community 594 - "devDependencies"
 Cohesion: 0.20
 Nodes (10): devDependencies, drizzle-kit, pino-pretty, socket.io-client, tsx, @types/better-sqlite3, @types/node, @types/pg (+2 more)
 
-### Community 572 - "[عنوان التقرير]"
+### Community 595 - "[عنوان التقرير]"
 Cohesion: 0.20
 Nodes (9): التوصيات, المخاطر, الملاحق والمصادر, الملخص التنفيذي, النتائج, النطاق والمنهجية, [عنوان التقرير], ١. [النتيجة الأولى] (+1 more)
 
-### Community 573 - "[Report title]"
+### Community 596 - "[Report title]"
 Cohesion: 0.20
 Nodes (9): 1. [First finding], 2. [Second finding], Appendix and sources, Executive summary, Findings, Recommendations, [Report title], Risks (+1 more)
 
-### Community 574 - "hermes-journey.ts"
-Cohesion: 0.31
-Nodes (9): HermesGraph, HermesNode, isoOf(), journeyFromHermes(), JourneyNode, nodeOf(), STATES, text() (+1 more)
-
-### Community 575 - "lucide-icons.test.tsx"
-Cohesion: 0.24
-Nodes (8): LucideName, LucideNode, lucideNodes, lucideVersion, navigation, require, upstream, ref_src_ui_icons_js
-
-### Community 577 - "أندرويد يكتشف التحديث بنفسه من إصدارات GitHub"
+### Community 598 - "أندرويد يكتشف التحديث بنفسه من إصدارات GitHub"
 Cohesion: 0.22
 Nodes (7): أندرويد يكتشف التحديث بنفسه من إصدارات GitHub, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
 
-### Community 579 - "Action"
+### Community 600 - "المرحلة صفر من بوابة النماذج: قائمة سماح لبيئة الوكلاء، وجسور ACP الجديدة، ومهارات Claude Code"
 Cohesion: 0.22
-Nodes (9): Action, CLEAR, FIELDS, LINK, MODE, PAIR, REPLY_HEADER, SETTINGS (+1 more)
+Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المرحلة صفر من بوابة النماذج: قائمة سماح لبيئة الوكلاء، وجسور ACP الجديدة، ومهارات Claude Code, 139. A coding agent gets an allow-list of the hub's environment; the renamed ACP bridges; Claude Code's skills
 
-### Community 580 - "McpOAuthRules"
+### Community 601 - "McpOAuthRules"
 Cohesion: 0.28
 Nodes (4): McpOAuthState, McpServer, McpOAuthRules, McpOAuthTest
 
-### Community 582 - ".patch"
+### Community 602 - "AboutLinksTest"
 Cohesion: 0.25
-Nodes (4): TaskPatch, TaskPriority, ProjectWrite, TaskPatch
+Nodes (4): AboutVersionRow, aboutVersionRows(), shownAddress(), AboutLinksTest
 
-### Community 585 - "compilerOptions"
+### Community 604 - "compilerOptions"
 Cohesion: 0.22
 Nodes (8): compilerOptions, declaration, noEmit, sourceMap, types, extends, include, ../../tsconfig.base.json
 
-### Community 586 - "AgentIdentityTests"
+### Community 606 - "AgentIdentityTests"
 Cohesion: 0.31
 Nodes (4): AgentIdentityTests, Agent, Bool, String
 
-### Community 587 - "asc-profiles.mjs"
+### Community 607 - "asc-profiles.mjs"
 Cohesion: 0.25
 Nodes (7): b64url(), cert, [certSha1, ...bundleIds], dirs, jwt, token(), wanted
 
-### Community 588 - "قرار وضعَي تطبيق سطح المكتب وقاعدة الأحجام"
+### Community 608 - "قرار وضعَي تطبيق سطح المكتب وقاعدة الأحجام"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, قرار وضعَي تطبيق سطح المكتب وقاعدة الأحجام
 
-### Community 589 - "نموذج المجال ومخطط قاعدة البيانات"
+### Community 609 - "نموذج المجال ومخطط قاعدة البيانات"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نموذج المجال ومخطط قاعدة البيانات
 
-### Community 590 - "التأسيس: العمود الفقري للوثائق والقرارات"
+### Community 610 - "التأسيس: العمود الفقري للوثائق والقرارات"
 Cohesion: 0.22
 Nodes (8): التأسيس: العمود الفقري للوثائق والقرارات, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 591 - "وثائق الالتحاق: حالة المشروع، التشغيل المحلي، ولغة التصميم"
+### Community 611 - "وثائق الالتحاق: حالة المشروع، التشغيل المحلي، ولغة التصميم"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, وثائق الالتحاق: حالة المشروع، التشغيل المحلي، ولغة التصميم
 
-### Community 592 - "اللوحة تأخذ شكل العمل: شريط وارد وأربعة أعمدة"
+### Community 612 - "اللوحة تأخذ شكل العمل: شريط وارد وأربعة أعمدة"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, اللوحة تأخذ شكل العمل: شريط وارد وأربعة أعمدة, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 593 - "الغرفة النظيفة: إجراء بدل عصابة العينين"
+### Community 613 - "الغرفة النظيفة: إجراء بدل عصابة العينين"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الغرفة النظيفة: إجراء بدل عصابة العينين, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 594 - "المستخدمون والمساحات: شاشتان لا تعرضان إلّا ما يقبله المجلس"
+### Community 614 - "المستخدمون والمساحات: شاشتان لا تعرضان إلّا ما يقبله المجلس"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المستخدمون والمساحات: شاشتان لا تعرضان إلّا ما يقبله المجلس, المشكلة والهدف, الملفات والتأثير
 
-### Community 595 - "المرحلة الرابعة: المعرفة، الإضافات، قناة التحديثات، ولوحات التدقيق"
+### Community 615 - "المرحلة الرابعة: المعرفة، الإضافات، قناة التحديثات، ولوحات التدقيق"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المرحلة الرابعة: المعرفة، الإضافات، قناة التحديثات، ولوحات التدقيق, المشكلة والهدف, الملفات والتأثير
 
-### Community 596 - "وحدة «الجدولة»: متى يحدث الشيء، وماذا يحدث"
+### Community 616 - "إضافة المزوّد من قائمة أنواع، ومزوّدون محلّيون، ومفتاح لا يُرفض أبدًا"
+Cohesion: 0.22
+Nodes (8): إضافة المزوّد من قائمة أنواع، ومزوّدون محلّيون، ومفتاح لا يُرفض أبدًا, التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, لقطات, ما تُرك عن قصد, ما تغطّيه الاختبارات الجديدة
+
+### Community 617 - "وحدة «الجدولة»: متى يحدث الشيء، وماذا يحدث"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, وحدة «الجدولة»: متى يحدث الشيء، وماذا يحدث
 
-### Community 597 - "الإعدادات: قائمة جانبية بدل شريط التبويبات، وثلاثة رموز للسمة بدل كلمة"
-Cohesion: 0.22
-Nodes (8): الإعدادات: قائمة جانبية بدل شريط التبويبات، وثلاثة رموز للسمة بدل كلمة, التسليم والخطوة التالية, العقد, الفحوص, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, themeIcon()
-
-### Community 598 - "آخر أربع صفحات في الإعدادات — و`meta.get` التي كانت ناقصة"
+### Community 618 - "آخر أربع صفحات في الإعدادات — و`meta.get` التي كانت ناقصة"
 Cohesion: 0.22
 Nodes (8): آخر أربع صفحات في الإعدادات — و`meta.get` التي كانت ناقصة, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 599 - "شاشات الويب فوق ما بُني: المهام، الجدولة، والتقارير الثلاثة"
+### Community 619 - "شاشات الويب فوق ما بُني: المهام، الجدولة، والتقارير الثلاثة"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, شاشات الويب فوق ما بُني: المهام، الجدولة، والتقارير الثلاثة
 
-### Community 600 - "خريطة الكود يحدّثها بوت بعد الدمج بدل أن يحملها كل PR"
+### Community 620 - "سؤال الوكيل بالصيغة الجماعية: بطاقة فارغة، وإجابة تُسجَّل تخطّيًا"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سؤال الوكيل بالصيغة الجماعية: بطاقة فارغة، وإجابة تُسجَّل تخطّيًا
+
+### Community 621 - "خريطة الكود يحدّثها بوت بعد الدمج بدل أن يحملها كل PR"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, خريطة الكود يحدّثها بوت بعد الدمج بدل أن يحملها كل PR
 
-### Community 601 - "خريطة الكود بـ Graphify، مرفوعة في المستودع ومفحوصة في CI؛ وحذف Understand-Anything"
+### Community 622 - "خريطة الكود بـ Graphify، مرفوعة في المستودع ومفحوصة في CI؛ وحذف Understand-Anything"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, خريطة الكود بـ Graphify، مرفوعة في المستودع ومفحوصة في CI؛ وحذف Understand-Anything
 
-### Community 602 - "صفحة الجدولة تقرأ cron هرمز وتكتب فيه — وهرمز يفوز"
-Cohesion: 0.22
-Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, صفحة الجدولة تقرأ cron هرمز وتكتب فيه — وهرمز يفوز
-
-### Community 603 - "هرمز عبر واجهته الداخلية: أسئلة بخيارات، وتفكير حقيقي، وناتج الأدوات"
+### Community 623 - "هرمز عبر واجهته الداخلية: أسئلة بخيارات، وتفكير حقيقي، وناتج الأدوات"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, هرمز عبر واجهته الداخلية: أسئلة بخيارات، وتفكير حقيقي، وناتج الأدوات
 
-### Community 604 - "المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المالك يعيّن كلمة مرور أي حساب، ومنها حسابه، من صفحة المستخدمين, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
-
-### Community 605 - "المستخدمون: كلمة المرور والحذف أزرار ظاهرة، وزرّ الإضافة المعطّل يقول لماذا"
+### Community 624 - "المستخدمون: كلمة المرور والحذف أزرار ظاهرة، وزرّ الإضافة المعطّل يقول لماذا"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المستخدمون: كلمة المرور والحذف أزرار ظاهرة، وزرّ الإضافة المعطّل يقول لماذا, المشكلة والهدف, الملفات والتأثير
 
-### Community 606 - "«بروفايل» بدل «مساحة العمل» في نصوص الواجهة"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, «بروفايل» بدل «مساحة العمل» في نصوص الواجهة
-
-### Community 607 - "السؤال: عدّاد تنازلي، وإجابتك تبقى في المحادثة، والمحادثة تلحق الرد"
+### Community 625 - "السؤال: عدّاد تنازلي، وإجابتك تبقى في المحادثة، والمحادثة تلحق الرد"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, السؤال: عدّاد تنازلي، وإجابتك تبقى في المحادثة، والمحادثة تلحق الرد, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 608 - "الجدولة: صفحة واحدة لكل المساحات، واختيار المساحة عند الإنشاء"
+### Community 626 - "الجدولة: صفحة واحدة لكل المساحات، واختيار المساحة عند الإنشاء"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, الجدولة: صفحة واحدة لكل المساحات، واختيار المساحة عند الإنشاء, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 609 - "الصورة مقفلة: لا يعدّل الوكيل كود المجلس ولا كود Hermes"
+### Community 627 - "الصورة مقفلة: لا يعدّل الوكيل كود المجلس ولا كود Hermes"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, الصورة مقفلة: لا يعدّل الوكيل كود المجلس ولا كود Hermes, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 610 - "تحديد المحادثات: العلامة تبقى ظاهرة على كل صفّ محدَّد"
+### Community 628 - "تحديد المحادثات: العلامة تبقى ظاهرة على كل صفّ محدَّد"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تحديد المحادثات: العلامة تبقى ظاهرة على كل صفّ محدَّد
 
-### Community 611 - "سير العمل يعمل: خطوات ينفّذها المحرّك وخطوات ينفّذها وكيل"
+### Community 629 - "أدوات هرمز الحيّة: فحص خادم MCP، ربط القناة برمز QR، واستيراد حزمة مهارات"
 Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سير العمل يعمل: خطوات ينفّذها المحرّك وخطوات ينفّذها وكيل
+Nodes (8): أدوات هرمز الحيّة: فحص خادم MCP، ربط القناة برمز QR، واستيراد حزمة مهارات, التسليم والخطوة التالية, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, registerAgentAttachments()
 
-### Community 612 - "شعار المجلس: حرف «C» الذي يحمل مربّعًا، بلون المجلس"
+### Community 630 - "شعار المجلس: حرف «C» الذي يحمل مربّعًا، بلون المجلس"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, شعار المجلس: حرف «C» الذي يحمل مربّعًا، بلون المجلس
 
-### Community 613 - "إعادة كتابة README باسم Core Hub"
+### Community 631 - "إعادة كتابة README باسم Core Hub"
 Cohesion: 0.22
 Nodes (8): إعادة كتابة README باسم Core Hub, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 614 - "المستودع صار twuijri/core-hub: شرط بوت الخريطة على الاسم الجديد"
+### Community 632 - "المستودع صار twuijri/core-hub: شرط بوت الخريطة على الاسم الجديد"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المستودع صار twuijri/core-hub: شرط بوت الخريطة على الاسم الجديد, المشكلة والهدف, الملفات والتأثير
 
-### Community 615 - "القوائم المنسدلة: السهم في آخر الزر لا لاصقًا بالنص"
+### Community 633 - "القوائم المنسدلة: السهم في آخر الزر لا لاصقًا بالنص"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, القوائم المنسدلة: السهم في آخر الزر لا لاصقًا بالنص, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 616 - "رفع حدّ الوقت لمهمتي الاختبارات في CI"
+### Community 634 - "المهام والجدولة تعرضان كل البروفايلات بلا مرشّح بروفايل (المرحلة الثانية من ADR 0016)"
+Cohesion: 0.25
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, الملفات والتأثير, المهام والجدولة تعرضان كل البروفايلات بلا مرشّح بروفايل (المرحلة الثانية من ADR 0016), registerTaskNames()
+
+### Community 635 - "رفع حدّ الوقت لمهمتي الاختبارات في CI"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رفع حدّ الوقت لمهمتي الاختبارات في CI
 
-### Community 617 - "تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)"
+### Community 636 - "«أكمل في كور هب» لمحادثة تيليجرام/واتساب"
 Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)
+Nodes (8): «أكمل في كور هب» لمحادثة تيليجرام/واتساب, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 618 - "تطبيق سطح المكتب — الوضع المحلي (الجزء ٢ من ٤)"
+### Community 637 - "تطبيق سطح المكتب — الوضع المحلي (الجزء ٢ من ٤)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق سطح المكتب — الوضع المحلي (الجزء ٢ من ٤)
 
-### Community 619 - "تطبيق سطح المكتب — المثبّتات والتحقق من التحديثات (الجزء ٤ من ٤)"
+### Community 638 - "تطبيق سطح المكتب — المثبّتات والتحقق من التحديثات (الجزء ٤ من ٤)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق سطح المكتب — المثبّتات والتحقق من التحديثات (الجزء ٤ من ٤)
 
-### Community 620 - "وحدة الأجهزة وإشعارات Push"
+### Community 639 - "تطبيق سطح المكتب — الغلاف والوضع البعيد (الجزء ١ من ٤)"
 Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, ما يستدعيه تطبيقا الجوال وسطح المكتب للانتقال من الفحص الدوري إلى الدفع, وحدة الأجهزة وإشعارات Push, PushConfig
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق سطح المكتب — الغلاف والوضع البعيد (الجزء ١ من ٤)
 
-### Community 621 - "تطبيق iOS — الجزء ٣: خصائص الهاتف"
+### Community 640 - "تطبيق iOS — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق iOS — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل
+
+### Community 641 - "تطبيق iOS — الجزء ٣: خصائص الهاتف"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق iOS — الجزء ٣: خصائص الهاتف
 
-### Community 622 - "تطبيق iOS — الجزء ١: الهيكل والاقتران والمحادثة"
+### Community 642 - "تطبيق iOS — الجزء ١: الهيكل والاقتران والمحادثة"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق iOS — الجزء ١: الهيكل والاقتران والمحادثة
 
-### Community 623 - "ترخيص Apache 2.0 وشعار Core Hub في README"
+### Community 643 - "ترخيص Apache 2.0 وشعار Core Hub في README"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ترخيص Apache 2.0 وشعار Core Hub في README
 
-### Community 624 - "الغرف، الجزء الثاني: الوكلاء يجيبون في الغرفة ويمرّرون الدور"
+### Community 644 - "الغرف، الجزء الثاني: الوكلاء يجيبون في الغرفة ويمرّرون الدور"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الغرف، الجزء الثاني: الوكلاء يجيبون في الغرفة ويمرّرون الدور, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 625 - "الغرف، الجزء الأول: الغرفة وأعضاؤها ومقاعدها ورسائلها"
+### Community 645 - "الغرف، الجزء الأول: الغرفة وأعضاؤها ومقاعدها ورسائلها"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الغرف، الجزء الأول: الغرفة وأعضاؤها ومقاعدها ورسائلها, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 626 - "محرّر مرئي لسير العمل في صفحة الجدولة"
+### Community 646 - "الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي"
 Cohesion: 0.22
-Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, محرّر مرئي لسير العمل في صفحة الجدولة
+Nodes (8): التسليم والخطوة التالية, الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 627 - "صفحة «الملفات»: إدارة مجلد عمل البروفايل من الويب"
+### Community 647 - "صفحة «الملفات»: إدارة مجلد عمل البروفايل من الويب"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة «الملفات»: إدارة مجلد عمل البروفايل من الويب, WorkspaceFolder
 
-### Community 628 - "معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)
-
-### Community 629 - "ملف موديلات مشترك يقرؤه كل مركز، وكل موديلات الصور، وأحدث نسخة من Codex"
+### Community 648 - "ملف موديلات مشترك يقرؤه كل مركز، وكل موديلات الصور، وأحدث نسخة من Codex"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملف موديلات مشترك يقرؤه كل مركز، وكل موديلات الصور، وأحدث نسخة من Codex
 
-### Community 630 - "اسم تطبيق سطح المكتب «Core Hub» بمسافة"
+### Community 649 - "صفحة التحميل تعرض آخر إصدار دائمًا"
 Cohesion: 0.22
-Nodes (8): اسم تطبيق سطح المكتب «Core Hub» بمسافة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة التحميل تعرض آخر إصدار دائمًا
 
-### Community 631 - "صفحة التحميل تبدأ بالإنجليزية"
+### Community 650 - "صفحة التحميل على GitHub Pages"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة التحميل على GitHub Pages
+
+### Community 651 - "صفحة التحميل تبدأ بالإنجليزية"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة التحميل تبدأ بالإنجليزية
 
-### Community 632 - "إعفاء تشفير iOS في Info.plist"
+### Community 652 - "إعفاء تشفير iOS في Info.plist"
 Cohesion: 0.22
 Nodes (8): إعفاء تشفير iOS في Info.plist, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 633 - "نماذج البلاغات وإغلاقها التلقائي عند الدمج"
+### Community 653 - "نماذج البلاغات وإغلاقها التلقائي عند الدمج"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نماذج البلاغات وإغلاقها التلقائي عند الدمج
 
-### Community 634 - "نسخة واحدة لكل مخرجات كور هب، تبدأ من 1.1.0"
+### Community 654 - "نسخة واحدة لكل مخرجات كور هب، تبدأ من 1.1.0"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نسخة واحدة لكل مخرجات كور هب، تبدأ من 1.1.0
 
-### Community 635 - "ملف القراءة: الأنظمة المدعومة وزر التحميل في الأعلى"
+### Community 655 - "ملف القراءة: الأنظمة المدعومة وزر التحميل في الأعلى"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملف القراءة: الأنظمة المدعومة وزر التحميل في الأعلى
 
-### Community 636 - "نشاط أدوات الدور: نافذة حيّة ثم سطر واحد مطويّ"
+### Community 656 - "مطابقة اسم مجموعة TestFlight رغم الحروف المخفية"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مطابقة اسم مجموعة TestFlight رغم الحروف المخفية
+
+### Community 657 - "نشاط أدوات الدور: نافذة حيّة ثم سطر واحد مطويّ"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نشاط أدوات الدور: نافذة حيّة ثم سطر واحد مطويّ
 
-### Community 637 - "الإصدار 1.1.1"
+### Community 658 - "الإصدار 1.1.1"
 Cohesion: 0.22
 Nodes (8): الإصدار 1.1.1, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 638 - "الإصدار 1.1.2"
+### Community 659 - "الإصدار 1.1.2"
 Cohesion: 0.22
 Nodes (8): الإصدار 1.1.2, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 639 - "تطبيق أندرويد يستهدف Android 16 (API 36)"
+### Community 660 - "تطبيق أندرويد يستهدف Android 16 (API 36)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق أندرويد يستهدف Android 16 (API 36)
 
-### Community 640 - "الوكلاء I على الجوال: المهارات والذاكرة والإضافات وبطاقات الوكلاء (الدفعة 8)"
+### Community 661 - "الوكلاء I على الجوال: المهارات والذاكرة والإضافات وبطاقات الوكلاء (الدفعة 8)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, الوكلاء I على الجوال: المهارات والذاكرة والإضافات وبطاقات الوكلاء (الدفعة 8)
 
-### Community 641 - "الوكلاء II على الجوال: خوادم MCP وبطاقات الإعدادات والقنوات (الدفعة 9)"
+### Community 662 - "الوكلاء II على الجوال: خوادم MCP وبطاقات الإعدادات والقنوات (الدفعة 9)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, الوكلاء II على الجوال: خوادم MCP وبطاقات الإعدادات والقنوات (الدفعة 9)
 
-### Community 642 - "الدفعة 10: المعرفة واستخدام المهارات وإضافات المركز ووجهات الإشعار في التطبيقين"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, الدفعة 10: المعرفة واستخدام المهارات وإضافات المركز ووجهات الإشعار في التطبيقين, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
-
-### Community 643 - "إضافات صفحة النماذج في الجوال (الدفعة 15)"
+### Community 663 - "إضافات صفحة النماذج في الجوال (الدفعة 15)"
 Cohesion: 0.22
 Nodes (8): إضافات صفحة النماذج في الجوال (الدفعة 15), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 644 - "تجهيز إرسال آبل: كل الدول في طلب التوفّر، والمستثناة «غير متاح»"
+### Community 664 - "تجهيز إرسال آبل: كل الدول في طلب التوفّر، والمستثناة «غير متاح»"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تجهيز إرسال آبل: كل الدول في طلب التوفّر، والمستثناة «غير متاح»
 
-### Community 645 - "تجهيز إرسال آبل: جدول سعر بلا أسعار ليس خطأ"
+### Community 665 - "تجهيز إرسال آبل: جدول سعر بلا أسعار ليس خطأ"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تجهيز إرسال آبل: جدول سعر بلا أسعار ليس خطأ
 
-### Community 646 - "رفع بيانات آبل: إعادة تسمية النسخة المفتوحة بدل إنشاء نسخة جديدة"
+### Community 666 - "رفع بيانات آبل: إعادة تسمية النسخة المفتوحة بدل إنشاء نسخة جديدة"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رفع بيانات آبل: إعادة تسمية النسخة المفتوحة بدل إنشاء نسخة جديدة
 
-### Community 647 - "خيار غير صالح في رفع قائمة App Store"
+### Community 667 - "خيار غير صالح في رفع قائمة App Store"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, خيار غير صالح في رفع قائمة App Store
 
-### Community 648 - "اسم «Core Hub» بمسافة في ويندوز ولينكس أيضًا"
+### Community 668 - "اسم «Core Hub» بمسافة في ويندوز ولينكس أيضًا"
 Cohesion: 0.22
 Nodes (8): اسم «Core Hub» بمسافة في ويندوز ولينكس أيضًا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 649 - "عدّة Google Play لتطبيق أندرويد"
+### Community 669 - "عدّة Google Play لتطبيق أندرويد"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, عدّة Google Play لتطبيق أندرويد
 
-### Community 650 - "ظهور كور هب لمن يبحث عن Hermes"
+### Community 670 - "ظهور كور هب لمن يبحث عن Hermes"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ظهور كور هب لمن يبحث عن Hermes
 
-### Community 651 - "رابط التسويق في متجر أبل: صفحة التحميل"
+### Community 671 - "رابط التسويق في متجر أبل: صفحة التحميل"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رابط التسويق في متجر أبل: صفحة التحميل
 
-### Community 652 - "مرحّل الإشعارات: وضع المفاتيح من أسرار المستودع دون طرفية"
+### Community 672 - "تطبيق الآيفون مكتفٍ بنفسه: كل قسم يعمل داخل التطبيق"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, الجرد: كل شاشة وعنصر (قبل ← بعد), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, تطبيق الآيفون مكتفٍ بنفسه: كل قسم يعمل داخل التطبيق
+
+### Community 673 - "مرحّل الإشعارات: وضع المفاتيح من أسرار المستودع دون طرفية"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مرحّل الإشعارات: وضع المفاتيح من أسرار المستودع دون طرفية
 
-### Community 653 - "الإصدار 1.1.3: مهلة بناء الصورة، ومجموعة TestFlight التلقائية"
+### Community 674 - "الإصدار 1.1.3: مهلة بناء الصورة، ومجموعة TestFlight التلقائية"
 Cohesion: 0.22
 Nodes (8): الإصدار 1.1.3: مهلة بناء الصورة، ومجموعة TestFlight التلقائية, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 654 - "رابط TestFlight العام: كل نسخة تُرفع تذهب لمجموعة خارجية برابط عام وتُرسل لمراجعة Beta"
+### Community 675 - "رابط TestFlight العام: كل نسخة تُرفع تذهب لمجموعة خارجية برابط عام وتُرسل لمراجعة Beta"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رابط TestFlight العام: كل نسخة تُرفع تذهب لمجموعة خارجية برابط عام وتُرسل لمراجعة Beta
 
-### Community 655 - "الإصدار 1.1.4"
+### Community 676 - "الإصدار 1.1.4"
 Cohesion: 0.22
 Nodes (8): الإصدار 1.1.4, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 656 - "إصلاح عاجل: ترويسة البروفايل اختيارية في عمليات الـwebhooks الصادرة"
-Cohesion: 0.22
-Nodes (8): إصلاح عاجل: ترويسة البروفايل اختيارية في عمليات الـwebhooks الصادرة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, الملفات والتأثير, legacyProfileQuery()
-
-### Community 657 - "لوحة المهام: عنوان العمود سطر واحد دائمًا"
+### Community 677 - "لوحة المهام: عنوان العمود سطر واحد دائمًا"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, لوحة المهام: عنوان العمود سطر واحد دائمًا
 
-### Community 658 - "كل هب يستعمل مرحّل الإشعارات تلقائيًا (عنوان workers.dev)"
+### Community 678 - "كل هب يستعمل مرحّل الإشعارات تلقائيًا (عنوان workers.dev)"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, كل هب يستعمل مرحّل الإشعارات تلقائيًا (عنوان workers.dev)
 
-### Community 659 - "نقل كور هب إلى أحدث هرمز (v2026.9.24) وإصلاح ما انكسر، واختباره على الحد الأدنى والأحدث معًا"
+### Community 679 - "نقل كور هب إلى أحدث هرمز (v2026.9.24) وإصلاح ما انكسر، واختباره على الحد الأدنى والأحدث معًا"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نقل كور هب إلى أحدث هرمز (v2026.9.24) وإصلاح ما انكسر، واختباره على الحد الأدنى والأحدث معًا
 
-### Community 660 - "صفحة MCP: الصف يُطوى ويُفتح، وزر «تحرير» مستقل"
+### Community 680 - "صفحة MCP: الصف يُطوى ويُفتح، وزر «تحرير» مستقل"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة MCP: الصف يُطوى ويُفتح، وزر «تحرير» مستقل
 
-### Community 661 - "مرحّل الإشعارات: عنوان workers.dev يعمل مع الدومين"
+### Community 681 - "مرحّل الإشعارات: عنوان workers.dev يعمل مع الدومين"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مرحّل الإشعارات: عنوان workers.dev يعمل مع الدومين
 
-### Community 662 - "الإصدار 1.1.5"
+### Community 682 - "الإصدار 1.1.5"
 Cohesion: 0.22
 Nodes (8): الإصدار 1.1.5, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 663 - "مشغّلات Webhook واردة لسير العمل (ClickUp أولًا) وشرط بعدة قواعد"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مشغّلات Webhook واردة لسير العمل (ClickUp أولًا) وشرط بعدة قواعد, WorkflowRules
-
-### Community 664 - "سير العمل: البطاقة تُظهر التشغيل وهو يجري"
+### Community 683 - "سير العمل: البطاقة تُظهر التشغيل وهو يجري"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سير العمل: البطاقة تُظهر التشغيل وهو يجري
 
-### Community 665 - "«أرسل رسالة تجريبية» يملأ متغيرات الخطوة قبل الإرسال"
-Cohesion: 0.22
-Nodes (8): «أرسل رسالة تجريبية» يملأ متغيرات الخطوة قبل الإرسال, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
-
-### Community 666 - "بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي»"
-Cohesion: 0.22
-Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بوابة النماذج بعد أول تجربة حيّة: رد مقطّع لا ينتهي، وحصة منتهية، واسم «الافتراضي», صفحة المسار تعلق على الخطوة المختارة (تجربة 1.1.5-preview.38، 2026-09-30)
-
-### Community 667 - "سجل ملاحظات مختبري الاختبار المغلق في Google Play"
+### Community 684 - "سجل ملاحظات مختبري الاختبار المغلق في Google Play"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سجل ملاحظات مختبري الاختبار المغلق في Google Play
 
-### Community 668 - "صفحة التحميل: زر Microsoft Store يعمل"
+### Community 685 - "صفحة التحميل: زر Microsoft Store يعمل"
 Cohesion: 0.22
 Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, صفحة التحميل: زر Microsoft Store يعمل
 
-### Community 669 - "The look of every Core Hub client"
+### Community 686 - "App Store: النشر تلقائيًا بعد موافقة أبل"
+Cohesion: 0.22
+Nodes (8): App Store: النشر تلقائيًا بعد موافقة أبل, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 687 - "ملاحظات إصدار 1.1.8 في Google Play و App Store"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, ملاحظات إصدار 1.1.8 في Google Play و App Store
+
+### Community 688 - "الإصدار 1.1.8"
+Cohesion: 0.22
+Nodes (8): الإصدار 1.1.8, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 689 - "رسالة واضحة لمن يكلّم الوكيل من حساب تيليجرام/واتساب غير مربوط"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رسالة واضحة لمن يكلّم الوكيل من حساب تيليجرام/واتساب غير مربوط
+
+### Community 690 - "نقل صورة المركز إلى هرمز v0.22.2 (0.22.2)"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نقل صورة المركز إلى هرمز v0.22.2 (0.22.2)
+
+### Community 691 - "مزوّد Gemini Desktop: دخول تطبيق Gemini للكمبيوتر، ومحادثة واحدة في Gemini لكل محادثة في كور هب"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مزوّد Gemini Desktop: دخول تطبيق Gemini للكمبيوتر، ومحادثة واحدة في Gemini لكل محادثة في كور هب
+
+### Community 692 - "الإصدار 1.1.9"
+Cohesion: 0.22
+Nodes (8): الإصدار 1.1.9, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 693 - "مساعد Hermes: وكيل صغير من الهب يفحص Hermes ويصلّحه بالصلاحية اللي تختارها"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مساعد Hermes: وكيل صغير من الهب يفحص Hermes ويصلّحه بالصلاحية اللي تختارها
+
+### Community 694 - "الإصدار 1.1.10"
+Cohesion: 0.22
+Nodes (8): الإصدار 1.1.10, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 695 - "نقل صورة المركز إلى هرمز v0.23.4 (0.23.4)"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, نقل صورة المركز إلى هرمز v0.23.4 (0.23.4)
+
+### Community 696 - "موديل كل رد في محادثات القنوات، ومؤشر ذاكرة الطلبات المؤقتة"
+Cohesion: 0.22
+Nodes (8): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, موديل كل رد في محادثات القنوات، ومؤشر ذاكرة الطلبات المؤقتة
+
+### Community 697 - "إضافة DeepSeek Harness على npm وتحديثها من الهارنس"
+Cohesion: 0.22
+Nodes (8): إضافة DeepSeek Harness على npm وتحديثها من الهارنس, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, schemas()
+
+### Community 698 - "الإصدار 1.1.11"
+Cohesion: 0.22
+Nodes (8): الإصدار 1.1.11, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 699 - "The look of every Core Hub client"
 Cohesion: 0.22
 Nodes (8): Drag and drop, where it means something, Glass, deliberately partial, Language, Naming, Shape, The conversation (owner decision, 2026-09-22), The look of every Core Hub client, The thinking indicator
 
-### Community 670 - "صفحة متجر مايكروسوفت — العربية (ar-sa)"
+### Community 700 - "rooms"
+Cohesion: 0.22
+Nodes (8): handoff (scoped), Not stored, Queries the clients need, room_member (scoped), room_message (scoped), room (scoped), rooms, seat (scoped)
+
+### Community 701 - "صفحة متجر مايكروسوفت — العربية (ar-sa)"
 Cohesion: 0.22
 Nodes (8): اسم المنتج, الجديد في هذا الإصدار, الوصف (حتى 10000 حرف), حقول أخرى, صفحة متجر مايكروسوفت — العربية (ar-sa), كلمات البحث (حتى 7), مزايا المنتج (حتى 20، كل منها حتى 200 حرف), وصف مختصر (حتى 1000 حرف؛ يظهر أعلى الصفحة في ويندوز)
 
-### Community 671 - "Microsoft Store listing — English (en-us)"
+### Community 702 - "Microsoft Store listing — English (en-us)"
 Cohesion: 0.22
 Nodes (8): Description (max 10,000 characters), Microsoft Store listing — English (en-us), Other listing fields, Product features (up to 20, max 200 characters each), Product name, Search terms (up to 7), Short description (max 1,000 characters; shown at the top on Windows), What's new in this version
 
-### Community 672 - "items"
+### Community 703 - "items"
 Cohesion: 0.28
 Nodes (9): description, items, type, additionalProperties, required, type, items, fallback (+1 more)
 
-### Community 673 - "contracts/tsconfig.json"
+### Community 704 - "contracts/tsconfig.json"
 Cohesion: 0.22
 Nodes (8): compilerOptions, lib, outDir, rootDir, exclude, extends, include, ../../tsconfig.base.json
 
-### Community 674 - "compilerOptions"
+### Community 705 - "devDependencies"
+Cohesion: 0.22
+Nodes (9): devDependencies, @corehub/contracts, @deepseek-ai/schemastery, esbuild, socket.io-client, @types/node, @types/react, typescript (+1 more)
+
+### Community 706 - "dsh-plugin/tsconfig.test.json"
+Cohesion: 0.22
+Nodes (8): compilerOptions, declaration, noEmit, sourceMap, exclude, extends, include, ../../tsconfig.base.json
+
+### Community 707 - "compilerOptions"
 Cohesion: 0.22
 Nodes (8): compilerOptions, declaration, noEmit, rootDir, sourceMap, extends, include, ../../tsconfig.base.json
 
-### Community 675 - "scripts"
+### Community 708 - "scripts"
 Cohesion: 0.22
 Nodes (9): scripts, build, contract:test, db:generate, db:migrate, dev, start, test (+1 more)
 
-### Community 676 - "proof.mjs"
+### Community 709 - "proof.mjs"
 Cohesion: 0.22
 Nodes (6): big, form, hermes, produced, reply, spare
 
-### Community 677 - "Image Describe Skill"
+### Community 710 - "Image Describe Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Image Describe Skill, Pitfalls, Prerequisites, Procedure, Quick Reference, Verification, When to Use
 
-### Community 678 - "Proofread Skill"
+### Community 711 - "Image Edit Skill"
+Cohesion: 0.22
+Nodes (8): How to Run, Image Edit Skill, Pitfalls, Prerequisites, Quick Reference, Removing a background, Verification, When to Use
+
+### Community 712 - "Proofread Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Proofread Skill, Quick Reference, Verification, When to Use
 
-### Community 679 - "Report Writer Skill"
+### Community 713 - "Report Writer Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Quick Reference, Report Writer Skill, Verification, When to Use
 
-### Community 680 - "Research Brief Skill"
+### Community 714 - "Research Brief Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Quick Reference, Research Brief Skill, Verification, When to Use
 
-### Community 681 - "[السؤال البحثي]"
+### Community 715 - "[السؤال البحثي]"
 Cohesion: 0.22
 Nodes (8): أين تختلف المصادر, الجواب المختصر, [السؤال البحثي], [المحور الأول], [المحور الثاني], المصادر, ما لم أستطع التحقق منه, ما وجدته
 
-### Community 682 - "[Research question]"
+### Community 716 - "[Research question]"
 Cohesion: 0.22
 Nodes (8): Could not verify, Findings, [First theme], [Research question], [Second theme], Short answer, Sources, Where sources disagree
 
-### Community 683 - "Schedule Helper Skill"
+### Community 717 - "Schedule Helper Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Quick Reference, Schedule Helper Skill, Verification, When to Use
 
-### Community 684 - "Summarize Skill"
+### Community 718 - "Summarize Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Quick Reference, Summarize Skill, Verification, When to Use
 
-### Community 685 - "Translate Skill"
+### Community 719 - "Translate Skill"
 Cohesion: 0.22
 Nodes (8): How to Run, Pitfalls, Prerequisites, Procedure, Quick Reference, Translate Skill, Verification, When to Use
 
-### Community 686 - "bisect.ts"
-Cohesion: 0.31
-Nodes (6): BISECT, bisectStep, geminiSchema(), Json, UNSUPPORTED, withCleanSchemas()
+### Community 720 - "hermes-settings.routes.test.ts"
+Cohesion: 0.25
+Nodes (5): boot(), healthy(), Hub, schemas, Section
 
-### Community 687 - "contrast.test.ts"
-Cohesion: 0.36
-Nodes (7): channel(), composite(), contrastRatio(), luminance(), parseHex(), root, tokens
-
-### Community 688 - "compilerOptions"
+### Community 721 - "compilerOptions"
 Cohesion: 0.22
 Nodes (8): compilerOptions, declaration, noEmit, rootDir, sourceMap, extends, include, ../../tsconfig.base.json
 
-### Community 689 - "InlineMedia.tsx"
-Cohesion: 0.28
-Nodes (7): BY_EXTENSION, InlineMedia(), isPlayable(), MediaKind, MediaSource, mediaTypeOf(), useMediaStream()
-
-### Community 690 - "realtime-socket.test.ts"
+### Community 722 - "realtime-socket.test.ts"
 Cohesion: 0.25
 Nodes (3): FakeIo, Handler, made
 
-### Community 692 - "LocationChoice"
-Cohesion: 0.29
-Nodes (6): StateFlow, LocationChoice, ALWAYS, ASK, NEVER, LocationChoices
+### Community 724 - "Core Hub"
+Cohesion: 0.22
+Nodes (9): Contents, Contributing, Core Hub, Development, Highlights, License, Project status and roadmap, Quick start with Docker (+1 more)
 
-### Community 693 - "CountingRequestBody"
-Cohesion: 0.29
-Nodes (4): CountingRequestBody, MediaType, BufferedSink, RequestBody
-
-### Community 694 - ".dispatch"
-Cohesion: 0.25
-Nodes (4): Dispatcher, MockResponse, RecordedRequest, Dispatcher
-
-### Community 695 - "scripts"
+### Community 726 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, electron:install, package, start, test, test:smoke, typecheck
 
-### Community 696 - "BulkRules"
-Cohesion: 0.29
-Nodes (3): BulkRules, BulkResult, HubTask
+### Community 727 - ".write"
+Cohesion: 0.25
+Nodes (6): ChannelField, ProfileSettingsCompression, UnlinkWords, credentials, telegram, whatsapp
 
-### Community 697 - "WorkflowTriggersSection"
-Cohesion: 0.36
-Nodes (5): Void, WorkflowTrigger, WorkflowTriggersSection, .body, .hub
-
-### Community 698 - "ImportAttachmentBackend"
-Cohesion: 0.29
-Nodes (4): ImportAttachmentBackend, Attachment, UploadStart, AttachmentBackend
-
-### Community 699 - "TermColor"
+### Community 729 - "TermColor"
 Cohesion: 0.36
 Nodes (6): UInt8, TerminalPalette, UInt8, TermColor, indexed, rgb
 
-### Community 700 - "تلميع الجوال ٢: جودة الصور المرفقة، والصوت الافتراضي (iOS وأندرويد)"
-Cohesion: 0.25
-Nodes (6): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, تلميع الجوال ٢: جودة الصور المرفقة، والصوت الافتراضي (iOS وأندرويد)
+### Community 730 - "ref_node_assert"
+Cohesion: 0.29
+Nodes (3): ref_node_assert, ref_node_test, repo
 
-### Community 701 - "زر بناء صورة يدوي في سير الإصدار"
-Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, زر بناء صورة يدوي في سير الإصدار
-
-### Community 702 - "Upload"
+### Community 731 - "Upload"
 Cohesion: 0.25
 Nodes (3): الاختبارات الجديدة, الفحوص (الأوامر ونواتجها الفعلية), Upload
 
-### Community 703 - "وصول المزوّد إلى وقت التشغيل: التعبير عن النقاط المتوافقة مع OpenAI، والتحقّق من المفتاح، وفحص ظاهر"
+### Community 732 - "وحدة «الإشعارات»: الصندوق، والتفضيلات، والخطّافات"
+Cohesion: 0.25
+Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, وحدة «الإشعارات»: الصندوق، والتفضيلات، والخطّافات
+
+### Community 733 - "وصول المزوّد إلى وقت التشغيل: التعبير عن النقاط المتوافقة مع OpenAI، والتحقّق من المفتاح، وفحص ظاهر"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, وصول المزوّد إلى وقت التشغيل: التعبير عن النقاط المتوافقة مع OpenAI، والتحقّق من المفتاح، وفحص ظاهر, ١) الحاوية الحقيقية, ٢) مصفوفة `docs/harness/validation.md`
 
-### Community 704 - "الطابور والتوجيه، وحلقة السياق"
+### Community 734 - "الطابور والتوجيه، وحلقة السياق"
 Cohesion: 0.25
 Nodes (7): الطابور والتوجيه، وحلقة السياق, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 705 - "المحادثة: تفكير لا يكرّر الرد، وأدوات خارج الرسالة، وعرض يستعمل الشاشة"
+### Community 735 - "المحادثة: تفكير لا يكرّر الرد، وأدوات خارج الرسالة، وعرض يستعمل الشاشة"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المحادثة: تفكير لا يكرّر الرد، وأدوات خارج الرسالة، وعرض يستعمل الشاشة, المخاطر والرجوع, المشكلة والهدف
 
-### Community 706 - "لوحة المهام تقرأ كنبان هرمز — وهرمز يفوز"
+### Community 736 - "لوحة المهام تقرأ كنبان هرمز — وهرمز يفوز"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, لوحة المهام تقرأ كنبان هرمز — وهرمز يفوز
 
-### Community 707 - "لوحة واحدة لكل المهام — بلا مشروعٍ يُخترَع أوّلًا"
+### Community 737 - "لوحة واحدة لكل المهام — بلا مشروعٍ يُخترَع أوّلًا"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, لوحة واحدة لكل المهام — بلا مشروعٍ يُخترَع أوّلًا
 
-### Community 708 - "الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة"
-Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, الدبّوس يُعرَف صغيرًا، وزرّ السمة يُبدّل بضغطة, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
-
-### Community 709 - "الاتصال بعد إعادة تحميل الصفحة: «متصل» بلا حاجة لفتح محادثة أخرى"
+### Community 738 - "الاتصال بعد إعادة تحميل الصفحة: «متصل» بلا حاجة لفتح محادثة أخرى"
 Cohesion: 0.25
 Nodes (7): الاتصال بعد إعادة تحميل الصفحة: «متصل» بلا حاجة لفتح محادثة أخرى, التسليم والخطوة التالية, العقد, الفحوص, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 710 - "الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي"
-Cohesion: 0.25
-Nodes (7): الإعدادات: زرّ رجوع إلى المحادثات بدل الشريط العلوي, التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
-
-### Community 711 - "المستخدمون: كلمة مرورك، ومستخدمون محصورون في مساحات محدّدة"
+### Community 739 - "المستخدمون: كلمة مرورك، ومستخدمون محصورون في مساحات محدّدة"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد, الفحوص, القرار والموافقات, المخاطر والرجوع, المستخدمون: كلمة مرورك، ومستخدمون محصورون في مساحات محدّدة, المشكلة والهدف
 
-### Community 712 - "إعادة رفع الملف نفسه: بعد حذفه، أو باسم آخر"
+### Community 740 - "إعادة رفع الملف نفسه: بعد حذفه، أو باسم آخر"
 Cohesion: 0.25
 Nodes (7): إعادة رفع الملف نفسه: بعد حذفه، أو باسم آخر, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 713 - "تطبيق أندرويد — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل"
+### Community 741 - "تطبيق أندرويد — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تطبيق أندرويد — الجزء ٢: بقية الوجهات واختبار تكافؤ التنقّل
 
-### Community 714 - "تطبيق أندرويد — الجزء ٣: خصائص الجوال"
+### Community 742 - "تطبيق أندرويد — الجزء ١: الهيكل والإقران والمحادثة"
 Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تطبيق أندرويد — الجزء ٣: خصائص الجوال
+Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تطبيق أندرويد — الجزء ١: الهيكل والإقران والمحادثة
 
-### Community 715 - "«أكمل في كور هب» لمحادثة تيليجرام/واتساب"
+### Community 743 - "تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)"
 Cohesion: 0.25
-Nodes (7): «أكمل في كور هب» لمحادثة تيليجرام/واتساب, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, تطبيق سطح المكتب — المساعد المحلي (MCP) (الجزء ٣ من ٤)
 
-### Community 716 - "الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي"
+### Community 744 - "التهيئة الأولى مفتوحة ساعةً بعد الإقلاع، واسترجاع المركز بـ COREHUB_RESET_OWNER"
 Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, الصوت في عميل الويب: إملاء، قراءة الردود، والوضع الصوتي, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
+Nodes (7): التسليم والخطوة التالية, التهيئة الأولى مفتوحة ساعةً بعد الإقلاع، واسترجاع المركز بـ COREHUB_RESET_OWNER, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
 
-### Community 717 - "رفع الصور من الأندرويد يفشل بـ «Unexpected header: Content-Type»"
+### Community 745 - ".display_name"
+Cohesion: 0.29
+Nodes (6): إعادة تسمية أي بروفايل، والافتراضي منه، باسم يراه هرمز أيضًا, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع
+
+### Community 746 - "أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة"
+Cohesion: 0.25
+Nodes (7): أوامر «/» في المحرّر، وضغط السياق مع عدّاد النافذة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
+
+### Community 747 - "رفع الصور من الأندرويد يفشل بـ «Unexpected header: Content-Type»"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, رفع الصور من الأندرويد يفشل بـ «Unexpected header: Content-Type»
 
-### Community 718 - "مطابقة اسم مجموعة TestFlight رغم الحروف المخفية"
+### Community 748 - "معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)"
 Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مطابقة اسم مجموعة TestFlight رغم الحروف المخفية
+Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, معرّفات التطبيقات والبناء الموقّع (أندرويد، iOS، ماك)
 
-### Community 719 - "الوارد وإعدادات الشخص نفسه على الجوال (الدفعة 4)"
+### Community 749 - "الوارد وإعدادات الشخص نفسه على الجوال (الدفعة 4)"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, الوارد وإعدادات الشخص نفسه على الجوال (الدفعة 4)
 
-### Community 720 - "إدارة الغرف على الجوال (الدفعة 7)"
+### Community 750 - "إدارة الغرف على الجوال (الدفعة 7)"
 Cohesion: 0.25
 Nodes (7): إدارة الغرف على الجوال (الدفعة 7), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
 
-### Community 721 - "المهام على الجوال — الجزء الثاني: قائمة التحقق والتعليقات والمشاريع والتحديد الجماعي"
+### Community 751 - "الجدولة على الجوال: إنشاء وتعديل وحذف، محرر التوقيت، السجل صفحة بصفحة، ومهام الوكيل"
+Cohesion: 0.25
+Nodes (7): التسليم والخطوة التالية, الجدولة على الجوال: إنشاء وتعديل وحذف، محرر التوقيت، السجل صفحة بصفحة، ومهام الوكيل, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
+
+### Community 752 - "المهام على الجوال — الجزء الثاني: قائمة التحقق والتعليقات والمشاريع والتحديد الجماعي"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, المهام على الجوال — الجزء الثاني: قائمة التحقق والتعليقات والمشاريع والتحديد الجماعي
 
-### Community 722 - "متابعات الإشعارات: اشتراك المتصفح مع جلسته، حدث حين يسقط الرمز، إثبات الجهاز للمرحّل"
+### Community 753 - "متابعات الإشعارات: اشتراك المتصفح مع جلسته، حدث حين يسقط الرمز، إثبات الجهاز للمرحّل"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, متابعات الإشعارات: اشتراك المتصفح مع جلسته، حدث حين يسقط الرمز، إثبات الجهاز للمرحّل
 
-### Community 723 - "مراقب إصدارات هرمز: لا نتأخر عن هرمز، ولا نُصدر ما ينكسر"
+### Community 754 - "مراقب إصدارات هرمز: لا نتأخر عن هرمز، ولا نُصدر ما ينكسر"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, مراقب إصدارات هرمز: لا نتأخر عن هرمز، ولا نُصدر ما ينكسر
 
-### Community 724 - "أساس اللغات: سجل واحد، رجوع للإنجليزية، لغات تجريبية، وقواعد مساحة مقيسة (المرحلة الأولى)"
-Cohesion: 0.25
-Nodes (7): أساس اللغات: سجل واحد، رجوع للإنجليزية، لغات تجريبية، وقواعد مساحة مقيسة (المرحلة الأولى), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
-
-### Community 725 - "خطوة «أرسل رسالة» في سير العمل: تيليجرام ومحادثة كور هب"
+### Community 755 - "خطوة «أرسل رسالة» في سير العمل: تيليجرام ومحادثة كور هب"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, خطوة «أرسل رسالة» في سير العمل: تيليجرام ومحادثة كور هب
 
-### Community 726 - "محرر سير العمل بشكل n8n: المشغّلات عقد على اللوحة، «+» للخطوة التالية، نافذة لكل خطوة، وحفظ لا يُنسى"
+### Community 756 - "محرر سير العمل بشكل n8n: المشغّلات عقد على اللوحة، «+» للخطوة التالية، نافذة لكل خطوة، وحفظ لا يُنسى"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, محرر سير العمل بشكل n8n: المشغّلات عقد على اللوحة، «+» للخطوة التالية، نافذة لكل خطوة، وحفظ لا يُنسى
 
-### Community 727 - "سير العمل: قائمة التشغيلات والمخرجات لا تخرج عن إطارها"
+### Community 757 - "سير العمل: قائمة التشغيلات والمخرجات لا تخرج عن إطارها"
 Cohesion: 0.25
 Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, سير العمل: قائمة التشغيلات والمخرجات لا تخرج عن إطارها
 
-### Community 728 - "«أرسل رسالة تجريبية» لا يصمت أبدًا، و«استخدم قيم آخر تشغيل» لا يبيّض الصفحة"
+### Community 758 - "«أرسل رسالة تجريبية» لا يصمت أبدًا، و«استخدم قيم آخر تشغيل» لا يبيّض الصفحة"
 Cohesion: 0.25
 Nodes (7): «أرسل رسالة تجريبية» لا يصمت أبدًا، و«استخدم قيم آخر تشغيل» لا يبيّض الصفحة, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, الملفات والتأثير
 
-### Community 729 - "بوابة النماذج، المرحلة الأولى: كل وكيل برمجي يعمل على أي نموذج مضاف في المركز"
+### Community 759 - "روابط المستودع وصفحة التحميل، والإصدارات في الشريط الجانبي و«حول»"
 Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير, بوابة النماذج، المرحلة الأولى: كل وكيل برمجي يعمل على أي نموذج مضاف في المركز
+Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, روابط المستودع وصفحة التحميل، والإصدارات في الشريط الجانبي و«حول»
 
-### Community 730 - "بوابة النماذج، المرحلة الثانية: Gemini CLI وGrok Build وPi، واستدعاء الأدوات لكل وكيل، والجوال، وجودة المنتقي"
+### Community 760 - "اشتراك ChatGPT في الهب يعرض نماذج أقل وأقدم من CLIProxyAPI نفسه"
 Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المشكلة والهدف, الملفات والتأثير, بوابة النماذج، المرحلة الثانية: Gemini CLI وGrok Build وPi، واستدعاء الأدوات لكل وكيل، والجوال، وجودة المنتقي
+Nodes (7): اشتراك ChatGPT في الهب يعرض نماذج أقل وأقدم من CLIProxyAPI نفسه, التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف
 
-### Community 731 - "«افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده"
-Cohesion: 0.25
-Nodes (7): إصدار 1.1.7 (2026-10-02), «افحص الآن» كما يقرؤه CLIProxyAPI، وجملة بدل ردّ المزوّد الخام، وحالة إعادة التشغيل الصحيحة، ولا تنبيه لرد تشاهده, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الملفات والتأثير
-
-### Community 732 - "محادثات القنوات في الاتجاهين: المشرف يكتب في محادثة تيليجرام أو واتساب من كور هب (المرحلة 1)"
-Cohesion: 0.25
-Nodes (7): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, محادثات القنوات في الاتجاهين: المشرف يكتب في محادثة تيليجرام أو واتساب من كور هب (المرحلة 1)
-
-### Community 733 - "Knowledge graph (Graphify)"
+### Community 761 - "Knowledge graph (Graphify)"
 Cohesion: 0.25
 Nodes (7): Knowledge graph (Graphify), Rule for agents, Setup (once per machine), The code-map bot, What is committed, and by whom, Why Graphify, Working with it
 
-### Community 734 - "cli/tsconfig.json"
+### Community 762 - "AionUi"
+Cohesion: 0.25
+Nodes (7): AionUi, الأفكار التي نتبنّاها, الأفكار التي نرفضها ولماذا, روابط, كيف يكتشف الوكلاء ويستخدم ACP (من `packages/desktop/src/common/types/agent/detectedAgent.ts` وREADME), ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
+
+### Community 763 - "cli/tsconfig.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, outDir, rootDir, exclude, extends, include, ../../tsconfig.base.json
 
-### Community 735 - "cli/tsconfig.test.json"
+### Community 764 - "cli/tsconfig.test.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, declaration, noEmit, sourceMap, extends, include, ../../tsconfig.base.json
 
-### Community 737 - "server/tsconfig.json"
+### Community 765 - "harness-ui.d.ts"
+Cohesion: 0.25
+Nodes (7): ButtonVariant, @deepseek-ai/dsh-client-ui-primitives, IconProps, MarkdownLabels, MenuItem, StateDotState, TagTone
+
+### Community 766 - "fake-relay.ts"
+Cohesion: 0.32
+Nodes (6): fakeRelay, FakeRelayMessage, json(), RELAY_PROOF_PREFIX, verifyRelayProof(), relayHub()
+
+### Community 767 - "server/tsconfig.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, outDir, rootDir, exclude, extends, include, ../../tsconfig.base.json
 
-### Community 738 - "ui-tokens/scripts/build.mjs"
+### Community 768 - "ui-tokens/scripts/build.mjs"
 Cohesion: 0.29
 Nodes (5): dist, hexToRgb(), root, themeBlock(), tokens
 
-### Community 766 - ".path"
+### Community 769 - "WorkingDirPicker.tsx"
+Cohesion: 0.50
+Nodes (6): folderName(), PickerProps, shortDir(), WorkingDirPanel(), WorkingDirPicker(), useWorkingDirs()
+
+### Community 799 - ".path"
 Cohesion: 0.29
 Nodes (3): PushService, FirebaseMessagingService, RemoteMessage
 
-### Community 767 - "State"
+### Community 800 - "State"
 Cohesion: 0.29
 Nodes (7): State, CHARSET, CSI, ESC, NORMAL, OSC, OSC_ESC
 
-### Community 768 - "LibraryLine"
+### Community 801 - "LibraryLine"
 Cohesion: 0.29
 Nodes (4): LibraryLine, NONE, OFF, ON
 
-### Community 769 - "UrlRefusal"
-Cohesion: 0.29
-Nodes (4): UrlRefusal, PRIVATE, SCHEME, UNRESOLVABLE
-
-### Community 770 - ".start"
-Cohesion: 0.29
-Nodes (4): Dispatcher, Dispatcher, MockResponse, RecordedRequest
-
-### Community 771 - ".start"
-Cohesion: 0.29
-Nodes (4): Dispatcher, Dispatcher, MockResponse, RecordedRequest
-
-### Community 772 - ".text"
+### Community 803 - ".text"
 Cohesion: 0.29
 Nodes (5): MessageTime, Calendar, Date, Locale, String
 
-### Community 773 - "Saved"
+### Community 804 - "Saved"
 Cohesion: 0.29
 Nodes (6): Saved, nextMessage, restarting, restartNeeded, saved, SettingsSection
 
-### Community 774 - "Parse"
+### Community 805 - "AccountProblem"
+Cohesion: 0.33
+Nodes (6): AccountProblem, googleServices, missing, notJSON, notServiceAccount, AccountProblemError
+
+### Community 806 - "Parse"
 Cohesion: 0.29
 Nodes (7): Parse, charset, csi, escape, ground, osc, oscEscape
 
-### Community 775 - "ADR 0021 — Local mode: the embedded hub, and the Hermes it finds"
-Cohesion: 0.29
-Nodes (6): ADR 0021 — Local mode: the embedded hub, and the Hermes it finds, Alternatives rejected, Amendment (2026-09-27, proposed — owner to confirm): the runtime is shared, the home is not, Consequences, Context, Decision (proposed)
-
-### Community 776 - "ADR 0025 — Programs on this computer, and a hub on a server that reaches them"
+### Community 807 - "ADR 0025 — Programs on this computer, and a hub on a server that reaches them"
 Cohesion: 0.29
 Nodes (6): ADR 0025 — Programs on this computer, and a hub on a server that reaches them, Alternatives rejected, Amends ADR 0022, Consequences, Context, Decision
 
-### Community 777 - "ADR 0026 — Linked hubs: two Core Hubs that know each other, and what they may ask"
+### Community 808 - "ADR 0026 — Linked hubs: two Core Hubs that know each other, and what they may ask"
 Cohesion: 0.29
 Nodes (6): ADR 0026 — Linked hubs: two Core Hubs that know each other, and what they may ask, Alternatives rejected, Consequences, Context, Decision, Threat model
 
-### Community 778 - "أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها"
+### Community 809 - "وحدة «المهام»: المشاريع واللوحة وكل ما يحدث لمهمة"
 Cohesion: 0.29
-Nodes (6): أدوات وكيل هرمز: المهارات و MCP والذاكرة والقنوات — ملفاتٌ لا نملكها, التسليم والخطوة التالية, العقد, الفحوص, المشكلة والهدف, الملفات والتأثير
+Nodes (6): التسليم والخطوة التالية, العقد, الفحوص, المشكلة والهدف, الملفات والتأثير, وحدة «المهام»: المشاريع واللوحة وكل ما يحدث لمهمة
 
-### Community 779 - "تصدير البروفايل واستيراده (المرحلة ٢ من ADR 0014)"
+### Community 810 - "إصلاح أمني: العضو يدخل فقط البروفايلات التي أُعطيها صراحةً"
 Cohesion: 0.29
-Nodes (6): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, تصدير البروفايل واستيراده (المرحلة ٢ من ADR 0014)
+Nodes (6): إصلاح أمني: العضو يدخل فقط البروفايلات التي أُعطيها صراحةً, التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع
 
-### Community 780 - "لوحة المهام: لغة الألوان — إطار لكل مرحلة، زر الترقية، شريط الانتظار، والأرشيف خلف «منتهية»"
+### Community 811 - "لوحة المهام: لغة الألوان — إطار لكل مرحلة، زر الترقية، شريط الانتظار، والأرشيف خلف «منتهية»"
 Cohesion: 0.29
 Nodes (6): التسليم والخطوة التالية, العقد, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, لوحة المهام: لغة الألوان — إطار لكل مرحلة، زر الترقية، شريط الانتظار، والأرشيف خلف «منتهية»
 
-### Community 781 - "الهب يقلع مهما كان في المجلد: لا فحص للوكلاء أثناء تركيب الـAPI"
+### Community 812 - "إسناد المهمة يشغّل الوكيل فعلًا (المرحلة الأولى)"
 Cohesion: 0.29
-Nodes (6): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, الملفات والتأثير, الهب يقلع مهما كان في المجلد: لا فحص للوكلاء أثناء تركيب الـAPI
+Nodes (6): إسناد المهمة يشغّل الوكيل فعلًا (المرحلة الأولى), التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف
 
-### Community 782 - "الويب: «مهمة جديدة» تفتح نافذة كاملة بدل حقل العنوان وحده"
+### Community 813 - "تبويب «المسار» (Trajectory) لكل محادثة"
 Cohesion: 0.29
-Nodes (6): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, الويب: «مهمة جديدة» تفتح نافذة كاملة بدل حقل العنوان وحده
+Nodes (6): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, تبويب «المسار» (Trajectory) لكل محادثة
 
-### Community 783 - "knowledge"
+### Community 814 - "knowledge"
 Cohesion: 0.29
 Nodes (6): journal_entry (scoped), knowledge, knowledge_note (scoped), Not stored, Queries the clients need, Search
 
-### Community 784 - "updates"
+### Community 815 - "updates"
 Cohesion: 0.29
 Nodes (6): channel_subscription (global), Not stored, Queries the clients need, release_channel (global), release (global), updates
 
-### Community 785 - "assistant-ui"
+### Community 816 - "assistant-ui"
 Cohesion: 0.29
 Nodes (6): assistant-ui, لماذا لم نتبنَّه (الآن), ما الذي يناسبنا فعلًا فيه, ما جرّبناه قبل القرار (لا تخمين), ماذا يفعل, متى نعيد النظر
 
-### Community 786 - "Multica"
+### Community 817 - "Multica"
 Cohesion: 0.29
 Nodes (6): Multica, الأفكار التي نرفضها ولماذا, الشروط الإضافية (Part I) كما هي في الملف, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
 
-### Community 787 - "pull_request_template.md"
+### Community 818 - "Gemini Desktop's native protocol — keeping one conversation (research, 2026-10-24)"
+Cohesion: 0.29
+Nodes (6): Checked again with the hub's own code, Continuing a conversation, Gemini Desktop's native protocol — keeping one conversation (research, 2026-10-24), Limitations found, The account's modes (`GetUserStatus`), What the server frames carry (`ProcessQuery`)
+
+### Community 819 - "pull_request_template.md"
 Cohesion: 0.29
 Nodes (6): Checklist / قائمة التحقق, Decision / القرار, Evidence / الدليل, Issue / البلاغ, Problem / المشكلة, Risks and rollback / المخاطر والرجوع
 
-### Community 788 - "languages.schema.json"
+### Community 820 - "languages.schema.json"
 Cohesion: 0.29
 Nodes (6): additionalProperties, $id, required, $schema, title, type
 
-### Community 790 - "مذكرة داخلية"
+### Community 821 - "مذكرة داخلية"
 Cohesion: 0.29
 Nodes (6): التفاصيل, الخلاصة, الخلفية, المرفقات, المطلوب, مذكرة داخلية
 
-### Community 791 - "Memo"
+### Community 822 - "Memo"
 Cohesion: 0.29
 Nodes (6): Attachments, Background, Details, Memo, Request, Summary
 
-### Community 793 - "prove-reply-files.sh"
+### Community 823 - "avatar.routes.test.ts"
+Cohesion: 0.33
+Nodes (5): boot(), Hub, PNG, AgentAvatarMime, sniffAvatarMime()
+
+### Community 825 - "prove-reply-files.sh"
 Cohesion: 0.48
 Nodes (5): check(), hub(), json(), reply(), prove-reply-files.sh script
 
-### Community 794 - "server/tsconfig.test.json"
+### Community 826 - "server/tsconfig.test.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, noEmit, rootDir, extends, include, ../../tsconfig.base.json
 
-### Community 795 - "scripts"
+### Community 827 - "scripts"
 Cohesion: 0.29
 Nodes (7): scripts, build, dev, preview, test, test:e2e, typecheck
 
-### Community 797 - "VendorLogo.tsx"
+### Community 828 - "VendorLogo.tsx"
 Cohesion: 0.38
 Nodes (4): VENDOR_LOGO_PATHS, LOGO_OF_PRESET, OWN_ENDPOINT, VendorLogo()
 
-### Community 798 - "RecognitionSupportCallback"
+### Community 829 - "Card.tsx"
+Cohesion: 0.33
+Nodes (6): Card(), cardClass(), CardFooter(), CardHeader(), CardPadding, CardTone
+
+### Community 830 - "Toast.tsx"
+Cohesion: 0.33
+Nodes (5): Live, ToastContext, ToastRequest, ToastTone, useToast()
+
+### Community 832 - "RecognitionSupportCallback"
 Cohesion: 0.33
 Nodes (4): askRecognizer(), RecognitionSupportCallback, recognizerLanguages(), RecognitionSupport
 
-### Community 799 - "Open"
+### Community 833 - "TriggerProblem"
+Cohesion: 0.33
+Nodes (6): problemText(), TriggerProblem, Cron, Every, When, Zone
+
+### Community 834 - "Open"
 Cohesion: 0.33
 Nodes (6): act(), Skill, New, Open, SkillSheet, ToolNote
 
-### Community 800 - "ChannelSendRefusal"
-Cohesion: 0.53
-Nodes (5): Channel, ChannelSendRefusal, HubError, Other, Unavailable
+### Community 835 - ".catalogueNotes"
+Cohesion: 0.47
+Nodes (5): CatalogueNote, Failed, Fallback, FromAccount, Refreshing
 
-### Community 802 - ".saved"
-Cohesion: 0.53
-Nodes (5): Key, Project, Sandbox, Saved, Team
-
-### Community 803 - ".start"
+### Community 837 - ".start"
 Cohesion: 0.33
 Nodes (4): Dispatcher, MockResponse, RecordedRequest, Dispatcher
 
-### Community 805 - ".write"
-Cohesion: 0.33
-Nodes (3): ChannelField, ProfileSettingsCompression, credentials
+### Community 840 - ".testThePalettesAreTheTokens"
+Cohesion: 0.53
+Nodes (3): Double, String, TokensTests
 
-### Community 806 - "ADR 0001 — Server stack"
+### Community 841 - "ADR 0001 — Server stack"
 Cohesion: 0.33
 Nodes (5): ADR 0001 — Server stack, Alternatives rejected, Consequences, Context, Decision
 
-### Community 807 - "ADR 0002 — How agents connect"
+### Community 842 - "ADR 0002 — How agents connect"
 Cohesion: 0.33
 Nodes (5): ADR 0002 — How agents connect, Alternatives rejected, Consequences, Context, Decision
 
-### Community 808 - "ADR 0008 — How the hub reaches Hermes: a supervised child, over its API server"
+### Community 843 - "ADR 0008 — How the hub reaches Hermes: a supervised child, over its API server"
 Cohesion: 0.33
 Nodes (5): ADR 0008 — How the hub reaches Hermes: a supervised child, over its API server, Alternatives rejected, Consequences, Context, Decision
 
-### Community 809 - "ADR 0012 — A provider Hermes has no slug for still reaches it, or the hub refuses out loud"
+### Community 844 - "Decision"
+Cohesion: 0.33
+Nodes (6): 1. The hub owns one credential store, 2. One key, many provider rows: the credential family, 3. Propagation is the hub's job, per agent kind, 4. Overrides stay possible; inheriting is the default, 5. Direction of dependency, Decision
+
+### Community 845 - "ADR 0012 — A provider Hermes has no slug for still reaches it, or the hub refuses out loud"
 Cohesion: 0.33
 Nodes (5): ADR 0012 — A provider Hermes has no slug for still reaches it, or the hub refuses out loud, Alternatives rejected, Consequences, Context, Decision
 
-### Community 810 - "ADR 0014 — A workspace is a Hermes profile"
+### Community 846 - "ADR 0014 — A workspace is a Hermes profile"
 Cohesion: 0.33
 Nodes (5): ADR 0014 — A workspace is a Hermes profile, Alternatives rejected, Consequences, Context, Stages
 
-### Community 811 - "ADR 0017 — The product is named Core Hub"
-Cohesion: 0.33
-Nodes (5): ADR 0017 — The product is named Core Hub, Alternatives rejected, Consequences, Context, Decision
-
-### Community 812 - "ADR 0018 — Core Hub is licensed under the Apache License 2.0"
+### Community 847 - "ADR 0018 — Core Hub is licensed under the Apache License 2.0"
 Cohesion: 0.33
 Nodes (5): ADR 0018 — Core Hub is licensed under the Apache License 2.0, Alternatives rejected, Consequences, Context, Decision
 
-### Community 813 - "ADR 0020 — The desktop app is an Electron shell around the bundled web client"
+### Community 848 - "ADR 0020 — The desktop app is an Electron shell around the bundled web client"
 Cohesion: 0.33
 Nodes (5): ADR 0020 — The desktop app is an Electron shell around the bundled web client, Alternatives rejected, Consequences, Context, Decision (proposed)
 
-### Community 814 - "ADR 0022 — The desktop app's local helper: an MCP server for this computer, off by default"
+### Community 849 - "ADR 0022 — The desktop app's local helper: an MCP server for this computer, off by default"
 Cohesion: 0.33
 Nodes (5): ADR 0022 — The desktop app's local helper: an MCP server for this computer, off by default, Alternatives rejected, Context, Decision (proposed), Threat model
 
-### Community 815 - "ADR 0023 — Desktop installers, and an update check that only tells"
+### Community 850 - "ADR 0023 — Desktop installers, and an update check that only tells"
 Cohesion: 0.33
 Nodes (5): ADR 0023 — Desktop installers, and an update check that only tells, Alternatives rejected, Context, Decision (proposed), Measured (2026-09-25, version 0.0.0)
 
-### Community 816 - "بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها"
+### Community 851 - "الملفات التي غيّرها كل تشغيل، مع الفروق"
 Cohesion: 0.33
-Nodes (5): التسليم والخطوة التالية, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, بطاقات الأجهزة في «اتصالات الأجهزة»، وإعداد مرسِلات الإشعارات من ملفاتها
+Nodes (5): التسليم والخطوة التالية, القرار والموافقات, المخاطر والرجوع, المشكلة والهدف, الملفات التي غيّرها كل تشغيل، مع الفروق
 
-### Community 817 - "المهام على الجوال — الجزء الأول: تفاصيل المهمة والإنشاء والتعديل والحذف والإيقاف والإسناد"
+### Community 852 - "شجرة عمل git لكل مهمة، و`auto_start` (المهام، المرحلة الثانية)"
+Cohesion: 0.33
+Nodes (5): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, شجرة عمل git لكل مهمة، و`auto_start` (المهام، المرحلة الثانية)
+
+### Community 853 - "أدوات المحادثة في تطبيقَي الجوال (الدفعة 1)"
+Cohesion: 0.33
+Nodes (5): أدوات المحادثة في تطبيقَي الجوال (الدفعة 1), التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف
+
+### Community 854 - "رؤية المحادثة في تطبيقَي الجوال (الدفعة 6)"
+Cohesion: 0.33
+Nodes (5): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, رؤية المحادثة في تطبيقَي الجوال (الدفعة 6)
+
+### Community 855 - "المهام على الجوال — الجزء الأول: تفاصيل المهمة والإنشاء والتعديل والحذف والإيقاف والإسناد"
 Cohesion: 0.33
 Nodes (5): التسليم والخطوة التالية, الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, المشكلة والهدف, المهام على الجوال — الجزء الأول: تفاصيل المهمة والإنشاء والتعديل والحذف والإيقاف والإسناد
 
-### Community 818 - "صفحة MCP للوكلاء البرمجيين، وتثبيت بلا `--version`، وخطأ الوكيل يقول السبب"
+### Community 856 - "فحص سير عمل جديد قبل تسميته"
 Cohesion: 0.33
-Nodes (5): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, صفحة MCP للوكلاء البرمجيين، وتثبيت بلا `--version`، وخطأ الوكيل يقول السبب
+Nodes (5): التسليم والخطوة التالية, العقد (ما تغيّر في packages/contracts، أو «لا شيء»), الفحوص (الأوامر ونواتجها الفعلية), المخاطر والرجوع, فحص سير عمل جديد قبل تسميته
 
-### Community 819 - "القرار والموافقات"
+### Community 857 - "agenthub"
 Cohesion: 0.33
-Nodes (6): التجربة الحية الثانية (preview.41): لماذا يفشل Claude Code وحده على Gemini، والحساب الذي يبرّد نفسه, القرار والموافقات, «رجوع إلى المحادثات» و«رجوع إلى الوكلاء» في أسفل الشريط الجانبي (DECISIONS §151), رفض المزوّد كما هو: لا سعة وحدّ عابر ليسا حصة منتهية؛ والمحادثة تسمع ما تفعله البوابة (DECISIONS §148، الفرع fix/gateway-gemini-claude-code), لا تنبيه على الجوال لرد تشاهده (DECISIONS §149), نسختان لـmacOS: Apple Silicon وIntel (DECISIONS §152)
+Nodes (5): agenthub, الأفكار التي نرفضها ولماذا, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
 
-### Community 820 - "Claw-Kanban"
+### Community 858 - "Claw-Kanban"
 Cohesion: 0.33
 Nodes (5): Claw-Kanban, الأفكار التي نرفضها ولماذا, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
 
-### Community 821 - "Hubcode"
+### Community 859 - "clawboard"
+Cohesion: 0.33
+Nodes (5): clawboard, الأفكار التي نرفضها ولماذا, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
+
+### Community 860 - "Hubcode"
 Cohesion: 0.33
 Nodes (5): Hubcode, الأفكار التي نرفضها ولماذا, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
 
-### Community 822 - "Proliferate"
+### Community 861 - "Proliferate"
 Cohesion: 0.33
 Nodes (5): Proliferate, الأفكار التي نرفضها ولماذا, روابط, ما لا نأخذه تحت هذه الرخصة, ماذا يفعل (في خمسة أسطر)
 
-### Community 824 - "Input.tsx"
+### Community 863 - "Button.tsx"
+Cohesion: 0.40
+Nodes (5): Button, buttonClass(), ButtonProps, ButtonSize, ButtonVariant
+
+### Community 864 - "Input.tsx"
 Cohesion: 0.33
 Nodes (5): Input, InputProps, InputSize, Textarea, TextareaProps
 
-### Community 828 - "web/tsconfig.test.json"
+### Community 868 - "web/tsconfig.test.json"
 Cohesion: 0.33
 Nodes (5): compilerOptions, types, extends, include, ./tsconfig.json
 
-### Community 829 - ".prettierrc.json"
+### Community 869 - ".prettierrc.json"
 Cohesion: 0.33
 Nodes (5): endOfLine, printWidth, semi, singleQuote, trailingComma
 
-### Community 830 - "DiffKind"
+### Community 870 - "DiffKind"
 Cohesion: 0.40
 Nodes (5): DiffKind, ADD, CONTEXT, DEL, NOTE
 
-### Community 831 - "ModelsTab"
+### Community 874 - "ModelsTab"
 Cohesion: 0.40
 Nodes (5): ModelsTab, DEFAULTS, IMAGES, PROVIDERS, SPEECH
 
-### Community 832 - "AccountProblem"
-Cohesion: 0.40
-Nodes (5): AccountProblem, GOOGLE_SERVICES, MISSING, NOT_JSON, NOT_SERVICE_ACCOUNT
-
-### Community 833 - "LtrMono"
+### Community 875 - "LtrMono"
 Cohesion: 0.40
 Nodes (5): editingEnd(), androidx, Modifier, LtrMono(), TextUnit
 
-### Community 834 - ".start"
-Cohesion: 0.40
-Nodes (3): Dispatcher, Dispatcher, okhttp3
-
-### Community 836 - "LibraryLine"
-Cohesion: 0.40
-Nodes (4): LibraryLine, none, off, on
-
-### Community 837 - ".line"
+### Community 877 - ".line"
 Cohesion: 0.60
 Nodes (3): AttributedString, Int, TerminalRender
 
-### Community 838 - "Shared models catalogue"
-Cohesion: 0.40
-Nodes (4): Adding or changing a provider's list, Keys, Shared models catalogue, The weekly watcher
-
-### Community 839 - "ADR 0005 — Workspaces (profiles) are a filter, not a tree"
+### Community 878 - "ADR 0005 — Workspaces (profiles) are a filter, not a tree"
 Cohesion: 0.40
 Nodes (4): ADR 0005 — Workspaces (profiles) are a filter, not a tree, Consequences, Context, Decision
 
-### Community 840 - "ADR 0009 — The desktop app has two modes and never bundles Hermes"
-Cohesion: 0.40
-Nodes (4): ADR 0009 — The desktop app has two modes and never bundles Hermes, Consequences, Context, Decision
-
-### Community 841 - "ADR 0012 — Observation is allowed; the clean room is a procedure, not a blindfold"
+### Community 879 - "ADR 0012 — Observation is allowed; the clean room is a procedure, not a blindfold"
 Cohesion: 0.40
 Nodes (4): ADR 0012 — Observation is allowed; the clean room is a procedure, not a blindfold, Consequences, Context, Decision
 
-### Community 842 - "ADR 0015 — Hermes's dashboard is an internal API, started on demand"
-Cohesion: 0.40
-Nodes (4): ADR 0015 — Hermes's dashboard is an internal API, started on demand, Alternatives rejected, Consequences, Context
-
-### Community 843 - "shadcn/ui"
+### Community 880 - "shadcn/ui"
 Cohesion: 0.40
 Nodes (4): shadcn/ui, الفكرة التي نتبنّاها, ما نرفضه ولماذا, ماذا يفعل (في أربعة أسطر)
 
-### Community 844 - "Closed test feedback log (Google Play)"
+### Community 881 - "Closed test feedback log (Google Play)"
 Cohesion: 0.40
 Nodes (4): Closed test feedback log (Google Play), Feedback from testers, Our own changes during the test, Usage notes
 
-### Community 845 - "languages.json"
+### Community 882 - "languages.json"
 Cohesion: 0.40
 Nodes (4): $comment, $schema, languages, pseudo
 
-### Community 846 - "openapitools.json"
+### Community 883 - "openapitools.json"
 Cohesion: 0.40
 Nodes (4): generator-cli, version, $schema, spaces
 
-### Community 847 - "prove.sh"
+### Community 884 - "dsh"
+Cohesion: 0.40
+Nodes (5): patch, platform, dsh, bundle, client
+
+### Community 885 - "scripts"
+Cohesion: 0.40
+Nodes (5): scripts, build, pack:harness, test, typecheck
+
+### Community 886 - "prove.sh"
 Cohesion: 0.70
 Nodes (3): await_run(), hub(), prove.sh script
 
-### Community 848 - "prove-rooms.sh"
+### Community 887 - "prove-rooms.sh"
 Cohesion: 0.60
 Nodes (3): hub(), json(), prove-rooms.sh script
 
-### Community 851 - "Source"
+### Community 890 - "Argument"
 Cohesion: 0.50
-Nodes (4): Source, AGENT_ESTIMATE, ESTIMATE, REPORTED
+Nodes (4): Argument, NONE, OPTIONAL, REQUIRED
 
-### Community 852 - "DictationPhase"
+### Community 891 - "Kind"
+Cohesion: 0.50
+Nodes (4): Kind, ACTION, HUB, MESSAGE
+
+### Community 892 - "DictationPhase"
 Cohesion: 0.50
 Nodes (4): DictationPhase, IDLE, LISTENING, TRANSCRIBING
 
-### Community 853 - "Modifier"
+### Community 894 - "EveryUnit"
 Cohesion: 0.50
-Nodes (4): EmptyState(), Modifier, Loading(), ProfileBadge()
+Nodes (4): EveryUnit, Days, Hours, Minutes
 
-### Community 854 - "ConnectStep"
-Cohesion: 0.50
-Nodes (4): ConnectStep, HUB, LOGIN, SETUP
-
-### Community 855 - "ProviderMode"
+### Community 895 - "ProviderMode"
 Cohesion: 0.50
 Nodes (4): Alias, Detail, Edit, ProviderMode
 
-### Community 856 - "SpeechPick"
+### Community 896 - "SpeechPick"
 Cohesion: 0.50
 Nodes (4): SpeechPick, LANGUAGE, MODEL, VOICE
 
-### Community 858 - "avatarJpeg"
+### Community 898 - "ScheduleProblem"
+Cohesion: 0.50
+Nodes (4): ScheduleProblem, Agent, Name, Trigger
+
+### Community 899 - ".routeOf"
+Cohesion: 0.50
+Nodes (3): Route, Session, SearchHits
+
+### Community 900 - "avatarJpeg"
 Cohesion: 0.50
 Nodes (4): avatarJpeg(), ByteArray, Uri, ContentResolver
 
-### Community 859 - "Outcome"
-Cohesion: 0.50
-Nodes (4): Outcome, INCOMPLETE, REFUSED, VALID
-
-### Community 860 - "PushSender"
+### Community 901 - "PushSender"
 Cohesion: 0.50
 Nodes (4): BadgeTone, PushSender, stateName(), stateTone()
 
-### Community 862 - "Mode"
-Cohesion: 0.50
-Nodes (4): Assign, Detail, Edit, Mode
-
-### Community 863 - "gradlew"
+### Community 904 - "gradlew"
 Cohesion: 0.83
 Nodes (3): gradlew script, die(), warn()
 
-### Community 865 - "release-assets.d.mts"
+### Community 906 - "release-assets.d.mts"
 Cohesion: 0.67
 Nodes (3): MacOptions, ReleaseAsset, UpdateAsset
 
-### Community 867 - "State"
+### Community 907 - "State"
 Cohesion: 0.50
 Nodes (4): State, connected, connecting, offline
 
-### Community 868 - "Problem"
-Cohesion: 0.50
-Nodes (4): Problem, commandRequired, rowBad, urlBad
-
-### Community 869 - "code"
+### Community 908 - "code"
 Cohesion: 0.50
 Nodes (4): description, pattern, type, code
 
-### Community 870 - "nativeName"
+### Community 909 - "nativeName"
 Cohesion: 0.50
 Nodes (4): description, minLength, type, nativeName
 
-### Community 871 - "SlashMenu.tsx"
+### Community 910 - "exports"
+Cohesion: 0.50
+Nodes (4): exports, ./client, ./package.json, ./screen-consent
+
+### Community 911 - "repository"
+Cohesion: 0.50
+Nodes (4): repository, directory, type, url
+
+### Community 912 - "SlashMenu.tsx"
 Cohesion: 0.67
 Nodes (3): SlashMenu(), SlashMenuItem, slashOptionId()
 
-### Community 873 - "KeyProblem"
+### Community 916 - "statusText"
 Cohesion: 0.67
-Nodes (3): KeyProblem, NOT_A_KEY, NOT_P8
+Nodes (3): AgentStatus, Tone, statusText()
 
-### Community 874 - "PeerPanel"
+### Community 917 - "PeerPanel"
 Cohesion: 0.67
 Nodes (3): PeerPanel, AGENTS, LOG
 
-### Community 875 - "DrawerSegment"
+### Community 918 - "DrawerSegment"
 Cohesion: 0.67
 Nodes (3): DrawerSegment, CHAT, ROOMS
 
-### Community 876 - "numerals"
+### Community 922 - "numerals"
 Cohesion: 0.67
 Nodes (3): description, enum, numerals
 
-### Community 877 - "required"
+### Community 923 - "required"
 Cohesion: 0.67
 Nodes (3): required, description, type
 
-### Community 878 - "status"
+### Community 924 - "status"
 Cohesion: 0.67
 Nodes (3): status, description, enum
 
 ## Knowledge Gaps
-- **7026 isolated node(s):** `singleQuote`, `semi`, `trailingComma`, `printWidth`, `endOfLine` (+7021 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 11258 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **86 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **7566 isolated node(s):** `singleQuote`, `semi`, `trailingComma`, `printWidth`, `endOfLine` (+7561 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 12017 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **103 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `القرار والموافقات` connect `AgentsTwoOps` to `AppModel`, `AppGraph`, `.system`, `.listOf`, `test`, `hermes-webhooks.ts`, `EngineScope`, `HubError`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Why does `AppModel` connect `AppModel` to `String`, `RealtimeClient`, `AgentSettingsEditPage`, `SendTargetsForm`, `String`, `CoreHubClient`, `NoticeView`, `WorkflowStepPage`, `.l10n`, `NewChatScreen`, `String`, `QRCameraController`, `ChannelConversationModel`, `HubFailure`, `ChatInsightModel`, `PushCenter`, `McpOAuthRow`, `Equatable`, `MainContent`, `View`, `DestinationID`, `WorkflowTriggersSection`, `WorkflowEditRules`, `RoomModel`, `FilesPage`, `ScheduleDetailView`, `AgentCard`, `.body`, `PeopleNativePage`, `TriggerCard`, `ModelsDefaultsTab`, `AgentChannelsLinkPage`, `.dismiss`, `Identifiable`, `LocationRequests`, `TaskDetailView`, `.body`, `TerminalModel`, `AgentsTwoOps`, `L10n`, `.body`, `FormField`, `.describe`, `McpEditorSheet`, `PushRegistrar`, `AsyncContent`, `LocalNotices`, `Composer`, `XCTestCase`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
-- **Why does `requireWorkspace()` connect `HubError` to `modules/index.ts`, `notify/index.ts`, `rooms/index.ts`, `audit/index.ts`, `terminal/index.ts`, `agents/index.ts`, `tasks/index.ts`, `models/service.ts`, `updates/index.ts`, `إصلاح عاجل: ترويسة البروفايل اختيارية في عمليات الـwebhooks الصادرة`, `helpers.ts`, `AgentsTwoOps`, `schedules/index.ts`, `knowledge/index.ts`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
-- **Are the 295 inferred relationships involving `AppModel` (e.g. with `AttachmentHandOff` and `DeviceSettings`) actually correct?**
-  _`AppModel` has 295 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `القرار والموافقات` connect `.system` to `.listOf`, `.createWebhook`, `Hub.kt`, `HubError`, `AppGraph`, `EngineScope`, `AppModel`, `hermes-webhooks.ts`?**
+  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Why does `AppModel` connect `AppModel` to `AgentCardActions`, `AgentSkillsPage`, `TaskDetailView`, `SenderSetupView`, `NoticeView`, `ProviderDetailView`, `Equatable`, `.l10n`, `String`, `AgentSettingsEditPage`, `ProviderProbeSection`, `PushCenter`, `View`, `RealtimeClient`, `CoreHubClient`, `XCTestCase`, `QRCameraController`, `HubFailure`, `.row`, `WorkflowTriggersSection`, `WorkflowStepPage`, `ModelsDefaultsTab`, `MainContent`, `Identifiable`, `ChatInsightModel`, `AgentMemoryPage`, `.testSendTargetsAreAddedAndRemovedAndAnUnknownPlatformIsKept`, `RoomModel`, `StatusPill`, `.body`, `Hashable`, `SessionListModel`, `.system`, `Color`, `L10n`, `ChipButtonStyle`, `String`, `WorkspacesPage`, `LocationRequests`, `TerminalModel`, `.describe`, `TriggerCard`, `FormField`, `Composer`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Why does `requireWorkspace()` connect `HubError` to `knowledge/index.ts`, `audit/index.ts`, `helpers.ts`, `agents/index.ts`, `.createWebhook`, `.system`, `fastify`, `requireSqlite`, `schedules/index.ts`, `models/service.ts`, `tasks/index.ts`, `ModuleDb`, `newUlid`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
+- **Are the 294 inferred relationships involving `AppModel` (e.g. with `AttachmentHandOff` and `DeviceSettings`) actually correct?**
+  _`AppModel` has 294 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `singleQuote`, `semi`, `trailingComma` to the rest of the system?**
-  _7026 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `ref_vitest` be split into smaller, more focused modules?**
-  _Cohesion score 0.007616022815659839 - nodes in this community are weakly interconnected._
-- **Should `modules/index.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.008631380833972118 - nodes in this community are weakly interconnected._
+  _7566 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `react-router` be split into smaller, more focused modules?**
+  _Cohesion score 0.006823827954237704 - nodes in this community are weakly interconnected._
+- **Should `helpers.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.009051932367149759 - nodes in this community are weakly interconnected._
