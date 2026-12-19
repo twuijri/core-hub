@@ -11,7 +11,9 @@ name: Publish release
 #   - the update feeds latest.yml, latest-mac.yml, latest-linux.yml and the blockmaps the apps
 #     update from (DECISIONS §109); `collect` refuses a feed that names a file the release does
 #     not carry under that very name;
-#   - the signed Android APK — android-signed.yml.
+#   - the signed Android APK — android-signed.yml;
+#   - the DeepSeek Harness plugin's tarball (core-hub-dsh-plugin-<version>.tgz) — the dsh-plugin
+#     job; npm gets the same version, staged, from dsh-plugin-npm.yml on the same tag.
 # One workflow with job dependencies rather than workflow_run: the release job starts only when
 # every build of this same run succeeded, for this tag's commit, and reads their artifacts
 # directly. The server image (release.yml) and iOS (ios-signed.yml → TestFlight) still run on
@@ -106,9 +108,59 @@ jobs:
       keep_artifacts: true
     secrets: inherit
 
+  # The DeepSeek Harness plugin's tarball (packages/dsh-plugin, ADR 0033): the file a harness
+  # installs offline. npm gets its own build of the same tag from dsh-plugin-npm.yml. A tag whose
+  # code predates the plugin's packer builds nothing, and its release has no plugin file.
+  dsh-plugin:
+    name: DeepSeek Harness plugin
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.ref }}
+      - name: Does this tag have the plugin's packer
+        id: has
+        env:
+          TAG: ${{ needs.resolve.outputs.tag }}
+        run: |
+          if [ -f packages/dsh-plugin/scripts/pack.mjs ]; then
+            echo "plugin=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$TAG predates the npm-ready plugin: its release has no plugin file."
+            echo "plugin=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Enable pnpm
+        if: steps.has.outputs.plugin == 'true'
+        run: corepack enable
+      - uses: actions/setup-node@v4
+        if: steps.has.outputs.plugin == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.has.outputs.plugin == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Build and pack
+        if: steps.has.outputs.plugin == 'true'
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          set -euo pipefail
+          pnpm --filter @core-hub/dsh-plugin pack:harness
+          test -f "packages/dsh-plugin/core-hub-dsh-plugin-$VERSION.tgz"
+      # Not `corehub-*`: the release job's collector reads those artifacts as the apps' files.
+      - uses: actions/upload-artifact@v4
+        if: steps.has.outputs.plugin == 'true'
+        with:
+          name: dsh-plugin-tgz
+          path: packages/dsh-plugin/core-hub-dsh-plugin-${{ needs.resolve.outputs.version }}.tgz
+          if-no-files-found: error
+          retention-days: 14
+
   publish:
     name: GitHub release
-    needs: [resolve, desktop, macos, android]
+    needs: [resolve, desktop, macos, android, dsh-plugin]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -173,6 +225,24 @@ jobs:
             collect || { echo "::error::the release is missing files (above); nothing was published"; exit 1; }
           fi
           ls -l "$RUNNER_TEMP/release" | tee -a "$GITHUB_STEP_SUMMARY"
+      # The DeepSeek Harness plugin, when this tag's code packs it (the dsh-plugin job above).
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: dsh-plugin-tgz
+          path: ${{ runner.temp }}/dsh-plugin
+      - name: The DeepSeek Harness plugin file
+        run: |
+          set -euo pipefail
+          if git cat-file -e "$TAG:packages/dsh-plugin/scripts/pack.mjs" 2>/dev/null; then
+            file="$RUNNER_TEMP/dsh-plugin/core-hub-dsh-plugin-$VERSION.tgz"
+            if [ ! -f "$file" ]; then
+              gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name dsh-plugin-tgz --dir "$RUNNER_TEMP/dsh-plugin"
+            fi
+            test -f "$file" || { echo "::error::the plugin file is missing; nothing was published"; exit 1; }
+            cp "$file" "$RUNNER_TEMP/release/"
+            ls -l "$file" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       # The merged pull requests since the previous version tag, as GitHub lists them, kept short
       # under an English heading with the downloads and the SmartScreen step.
       - name: Release notes

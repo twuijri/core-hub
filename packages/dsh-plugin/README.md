@@ -1,8 +1,8 @@
 # Core Hub for DeepSeek Harness
 
-`@corehub/dsh-plugin` links [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+`@core-hub/dsh-plugin` links [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 (`dsh`, MIT, developer preview) on your computer to your Core Hub server
-([ADR 0033](../../docs/adr/0033-deepseek-harness-plugin.md)):
+([ADR 0033](https://github.com/twuijri/core-hub/blob/main/docs/adr/0033-deepseek-harness-plugin.md)):
 
 - **The hub's models in the harness.** A "Core Hub" provider in the harness's model picker,
   served by the hub's model gateway (its external entrance). Provider keys never leave the hub.
@@ -24,38 +24,66 @@ It lives beside the Core Hub desktop app; it does not replace it (ADR 0033 §7).
 The harness refuses to install the plugin into any other version. A newer harness is tried and
 the range widened by a change record (`docs/changes/`), never by hope.
 
+**0.2.3-alpha.4 is not supported yet** (tried 2026-12-09): the plugin loads there and its page
+answers, but the harness removed `ctx.tools.definitions()` (tool executors became tool registries
+in 0.2.3-alpha.2), which the plugin uses to list an MCP server's tools for the hub (`apps`). It
+needs porting to `ctx.tools.getAll()` before the range grows.
+
 ## Install
 
-1. Build the package (from the repository root):
+The plugin is on npm as **`@core-hub/dsh-plugin`** (one version with every Core Hub release;
+[docs/RELEASING.md](https://github.com/twuijri/core-hub/blob/main/docs/RELEASING.md)).
+
+1. Add it to a harness profile by its name, either on the harness's **Plugins** page
+   (**Install**, then type `@core-hub/dsh-plugin`) or with the harness CLI:
 
    ```sh
-   pnpm install
-   pnpm --filter @corehub/dsh-plugin pack:harness
-   ```
-
-   This writes `packages/dsh-plugin/corehub-dsh-plugin-<version>.tgz`: self-contained (the
-   contract client and Socket.IO are bundled; only the harness's own Schemastery is shared).
-
-2. Add it to a harness profile with the harness CLI:
-
-   ```sh
-   dsh plugin --profile web add ./packages/dsh-plugin/corehub-dsh-plugin-1.1.10.tgz
+   dsh plugin --profile web add @core-hub/dsh-plugin
    ```
 
    Use the profile you run (`web` for `dsh web`). The DeepSeek Harness desktop app keeps its own
    reserved profile (`desktop`) and manages its plugins with its bundled CLI; install there the
    same way with that CLI and `--profile desktop` (not tried yet — see Limits).
 
-3. Restart the harness. `/corehub` now answers in the chat, and the plugin's page is on the
-   harness's **Plugins** page (open `@corehub/dsh-plugin`; the same page sits behind the
+2. Restart the harness if it asks. `/corehub` now answers in the chat, and the plugin's page is
+   on the harness's **Plugins** page (open `@core-hub/dsh-plugin`; the same page sits behind the
    **Configure** control of its `corehub` row).
 
-   To install a newer build of the same version, remove the plugin first (`dsh plugin --profile
-   <profile> remove @corehub/dsh-plugin`, or **Uninstall** on its page): a harness with live
-   reload refuses to install over an installed package. The link survives (it is in the profile's
-   `corehub/` folder).
+**Updates.** Installed by name, the plugin updates like the harness's other plugins: when a
+newer version is on npm, its Plugins page offers **Update** (the harness checks the registry).
+The harness installs only a version whose `engines.dsh` names the harness you run (below), so
+after a harness update the plugin may wait for a Core Hub release that supports it.
 
-To remove it: `dsh plugin --profile <profile> remove @corehub/dsh-plugin`. Run `/corehub unlink`
+**Without npm (offline).** Core Hub releases on GitHub carry the same package as a file,
+`core-hub-dsh-plugin-<version>.tgz` (from the first release after 1.1.11); or build it from this
+repository:
+
+```sh
+pnpm install
+pnpm --filter @core-hub/dsh-plugin pack:harness   # writes packages/dsh-plugin/core-hub-dsh-plugin-<version>.tgz
+dsh plugin --profile web add ./packages/dsh-plugin/core-hub-dsh-plugin-1.1.11.tgz
+```
+
+The tarball is self-contained (the contract client and Socket.IO are bundled; only the harness's
+own Schemastery is shared) and its `package.json` has no development dependencies. A plugin added
+from a file is not updated by the harness: to install a newer file, remove the plugin first
+(`dsh plugin --profile <profile> remove @core-hub/dsh-plugin`, or **Uninstall** on its page) — a
+harness with live reload refuses to install over an installed package — then add the new file.
+
+**Installed earlier from a `corehub-dsh-plugin-<version>.tgz` file?** That package was called
+`@corehub/dsh-plugin`; it is now `@core-hub/dsh-plugin` (the `corehub` scope on npm belongs to
+someone else). Remove the old one once, then install the new one by name:
+
+```sh
+dsh plugin --profile web remove @corehub/dsh-plugin
+dsh plugin --profile web add @core-hub/dsh-plugin
+```
+
+The link survives: it lives in the profile's `corehub/` folder (`link.json`), which neither
+command touches, and the plugin's row keeps the id `corehub`, so its settings in the profile's
+`cordis.patch.yml` apply again. Do not install both: each inserts the `corehub` row.
+
+To remove it: `dsh plugin --profile <profile> remove @core-hub/dsh-plugin`. Run `/corehub unlink`
 first if you also want the hub to forget this computer's token.
 
 ## The Core Hub page
@@ -197,9 +225,9 @@ Hub page.
 ## Development
 
 ```sh
-pnpm --filter @corehub/dsh-plugin typecheck
-pnpm --filter @corehub/dsh-plugin test        # vitest, the pure logic
-pnpm --filter @corehub/dsh-plugin build       # dist/index.js, dist/client.js, dist/screen-consent.js
+pnpm --filter @core-hub/dsh-plugin typecheck
+pnpm --filter @core-hub/dsh-plugin test        # vitest, the pure logic
+pnpm --filter @core-hub/dsh-plugin build       # dist/index.js, dist/client.js, dist/screen-consent.js
 ```
 
 The plugin imports none of the harness's runtime packages: `src/host.ts` writes down the small

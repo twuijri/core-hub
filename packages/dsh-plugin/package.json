@@ -1,8 +1,23 @@
 {
-  "name": "@corehub/dsh-plugin",
+  "name": "@core-hub/dsh-plugin",
   "version": "1.1.11",
   "description": "Core Hub plugin for DeepSeek Harness: links the harness to a Core Hub, gives it the hub's models, answers the hub's device requests and talks to the hub's agent (ADR 0033).",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/twuijri/core-hub.git",
+    "directory": "packages/dsh-plugin"
+  },
+  "homepage": "https://github.com/twuijri/core-hub/tree/main/packages/dsh-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/twuijri/core-hub/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "core-hub"
+  ],
   "type": "module",
   "main": "dist/index.js",
   "exports": {
@@ -16,6 +31,9 @@
     "cordis.patch.yml",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "dsh": "0.2.2-rc.5"
   },
@@ -31,7 +49,7 @@
     "typecheck": "pnpm --filter @corehub/contracts build && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json && tsc --noEmit -p tsconfig.test.json",
     "build": "pnpm --filter @corehub/contracts build && node scripts/build.mjs",
     "test": "pnpm --filter @corehub/contracts build && vitest run",
-    "pack:harness": "pnpm build && pnpm pack"
+    "pack:harness": "pnpm build && node scripts/pack.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/schemastery": "~3.19.0"
