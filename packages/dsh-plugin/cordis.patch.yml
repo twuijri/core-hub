@@ -4,4 +4,4 @@
 # address and the person's token) is never written here (see README).
 - insert:
     - id: corehub
-      name: '@corehub/dsh-plugin'
+      name: '@core-hub/dsh-plugin'
