@@ -38,6 +38,7 @@ import {
 } from '../../../tests/unit/helpers.js';
 import { hermesPythonRunner } from '../agents/index.js';
 import { parseEnv } from './dotenv.js';
+import { CODEX_IMAGES } from './images.js';
 import { CODEX_CLIENT_VERSION, codexClientVersion, liveModels } from './live-models.js';
 import { hermesSignInRuntime, type DashboardRequest } from './sign-in.js';
 
@@ -54,6 +55,15 @@ function python(): string | null {
   return null;
 }
 const PY = python();
+/** Pillow is in the image's Python, not in every developer's. */
+const PILLOW = (() => {
+  try {
+    execFileSync(PY!, ['-c', 'import PIL'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+})();
 const SCRIPT = fileURLToPath(
   new URL('../../../skill-library/image-generate/scripts/image_api.py', import.meta.url),
 );
@@ -126,6 +136,8 @@ let base = '';
 const seen: Seen[] = [];
 let work = '';
 let stubs = '';
+/** Chat models the backend stopped serving. */
+const retiredHosts = new Set<string>();
 
 const bearerOf = (seenHeaders: Seen['headers']) =>
   String(seenHeaders.authorization ?? '').replace(/^Bearer /, '');
@@ -183,6 +195,12 @@ beforeAll(async () => {
         if (account === 'acct-free') {
           return json(403, {
             error: { message: 'Image generation is not available on your current plan.' },
+          });
+        }
+        const host = String((JSON.parse(body) as { model?: string }).model);
+        if (retiredHosts.has(host)) {
+          return json(400, {
+            detail: `The '${host}' model is not supported when using Codex with a ChatGPT account.`,
           });
         }
         response.setHeader('content-type', 'text/event-stream');
@@ -553,7 +571,7 @@ describe.skipIf(!PY)('image_api.py draws through the subscription (§84)', () =>
     expect(call?.headers['chatgpt-account-id']).toBe('acct-pro');
     const body = JSON.parse(call!.body) as Record<string, unknown>;
     expect(body).toMatchObject({
-      model: 'gpt-5.5',
+      model: CODEX_IMAGES.hosts[0],
       stream: true,
       store: false,
       tools: [
@@ -590,6 +608,79 @@ describe.skipIf(!PY)('image_api.py draws through the subscription (§84)', () =>
     };
     expect(cutBody.tools[0]!.background).toBe('transparent');
   });
+
+  it('moves to the next chat model when the one carrying the tool was retired', async () => {
+    const hostsAsked = () =>
+      seen
+        .filter((entry) => entry.url === '/codex/responses')
+        .map((entry) => (JSON.parse(entry.body) as { model: string }).model);
+    const draw = (env: Record<string, string> = {}) =>
+      runScript(['generate', '--prompt', 'a red fox', '--out', path.join(work, 'hosts')], {
+        STUB_TOKEN: PRO,
+        ...env,
+      });
+    const [first, second] = CODEX_IMAGES.hosts;
+    try {
+      retiredHosts.add(first!);
+      seen.length = 0;
+      expect((await draw()).code).toBe(0);
+      expect(hostsAsked()).toEqual([first, second]);
+
+      // An override that was retired does not stop the drawing either.
+      retiredHosts.add('gpt-old');
+      seen.length = 0;
+      expect((await draw({ COREHUB_IMAGE_CODEX_HOST: 'gpt-old' })).code).toBe(0);
+      expect(hostsAsked()).toEqual(['gpt-old', first, second]);
+
+      // None left: the message carries the backend's reason, not only the status.
+      CODEX_IMAGES.hosts.forEach((host) => retiredHosts.add(host));
+      const none = await draw();
+      expect(none.code).not.toBe(0);
+      expect(none.out).toMatchObject({ ok: false, status: 400 });
+      expect(none.raw).toContain('is not supported when using Codex');
+    } finally {
+      retiredHosts.clear();
+    }
+  });
+
+  it.skipIf(!PILLOW)(
+    'sends a phone photo the backend can take, upright and in proportion',
+    async () => {
+      const photo = path.join(work, 'phone.jpg');
+      // 48 megapixels, stored on its side as phones do (EXIF orientation 6).
+      execFileSync(PY!, [
+        '-c',
+        `import sys
+from PIL import Image
+exif = Image.Exif(); exif[0x0112] = 6
+Image.new("RGB", (8064, 4536), (90, 20, 20)).save(sys.argv[1], exif=exif)`,
+        photo,
+      ]);
+      const before = readFileSync(photo);
+      seen.length = 0;
+      const result = await runScript(
+        ['edit', '--image', photo, '--prompt', 'warmer', '--out', path.join(work, 'phone')],
+        { STUB_TOKEN: PRO },
+      );
+      expect(result.code).toBe(0);
+      const body = JSON.parse(seen.find((entry) => entry.url === '/codex/responses')!.body) as {
+        input: { content: { image_url?: string }[] }[];
+      };
+      const sent = path.join(work, 'sent.jpg');
+      writeFileSync(
+        sent,
+        Buffer.from(body.input[0]!.content[1]!.image_url!.split(',')[1]!, 'base64'),
+      );
+      const size = execFileSync(
+        PY!,
+        ['-c', 'import sys; from PIL import Image; print(*Image.open(sys.argv[1]).size)', sent],
+        { encoding: 'utf8' },
+      );
+      expect(size.trim()).toBe('1728 3072');
+      // The person's file is never touched.
+      expect(readFileSync(photo).equals(before)).toBe(true);
+    },
+  );
 
   it('refreshes once on a 401 and draws', async () => {
     const log = path.join(work, 'draw-auth.log');

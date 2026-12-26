@@ -2235,7 +2235,7 @@ export class ModelsService {
           if (listed.models.includes(image)) continue;
           models.push({
             key: image,
-            label: `${image} via ChatGPT (through ${CODEX_IMAGES.host})`,
+            label: `${image} via ChatGPT`,
             kind: 'chat',
             capabilities: ['image_output'],
           });

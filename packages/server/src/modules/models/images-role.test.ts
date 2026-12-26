@@ -565,6 +565,8 @@ describe.skipIf(!PY)("models: the hub's Hermes image backend draws with the chos
         image_config: { aspect_ratio: '1:1' },
       });
       // The edit carries the source image to the model.
+      // … and keeps its shape: "portrait" is only the tool's guess, so no ratio is sent.
+      expect(JSON.parse(seen[1]!.body)).not.toHaveProperty('image_config');
       expect(seen[1]!.body).toContain('data:image/png;base64,');
       expect(JSON.stringify(drawn)).not.toContain('proxy-key');
 

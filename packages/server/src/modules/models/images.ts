@@ -98,8 +98,11 @@ export const CODEX_IMAGES = {
     'gpt-image-2',
     'gpt-image-1.5',
   ],
-  /** The chat model that carries the tool call (fixed in `image_api.py`). */
-  host: 'gpt-5.5',
+  /**
+   * The chat models that may carry the tool call, tried in order by `image_api.py`
+   * (`CODEX_HOSTS`) after the profile's own subscription model: OpenAI retires them.
+   */
+  hosts: ['gpt-6.2-sol', 'gpt-6-sol', 'gpt-5.5'],
 } as const;
 
 /** A name the image tool could take: `gpt-image-…` or `chatgpt-image-…`, nothing else. */
