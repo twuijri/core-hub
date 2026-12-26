@@ -2529,7 +2529,8 @@ plans, not Free, against the plan's Codex usage). Proposed, owner to confirm:
   which providers the Images role may take a model from; the subscription is the one signed-in
   provider that does, and only with that model (§72 is amended: it refused every signed-in one).
 - **The skills and Hermes's tool draw with it** through `image_api.py`'s new `codex` protocol:
-  `POST {base}/responses`, streamed, the chat model `gpt-5.5` carrying the tool (`model`,
+  `POST {base}/responses`, streamed, a chat model the plan still serves carrying the tool (first
+  `gpt-5.5`; since 2026-12-26 a list tried in order, because OpenAI retired that one) (`model`,
   `size`, `output_format: png`, `background: transparent` for a cut-out), no `tool_choice` (the
   backend reads it as a function name and refuses it), the source images as `input_image` parts
   for an edit; the picture is the last finished `image_generation_call` result. The PNG lands in

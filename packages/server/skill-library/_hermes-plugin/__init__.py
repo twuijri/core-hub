@@ -113,8 +113,10 @@ class CoreHubImageProvider(ImageGenProvider):
             drawn = api.draw(
                 prompt,
                 sources=sources[:4],
-                aspect=RATIOS[aspect],
-                size=SIZES[aspect] if SIZED.search(model) else None,
+                # An edit keeps its source's shape: the tool sends an aspect even when nobody
+                # asked for one, and "landscape" would reframe a portrait photo.
+                aspect=None if image_url else RATIOS[aspect],
+                size=SIZES[aspect] if SIZED.search(model) and not image_url else None,
                 get=_secret,
             )
         except api.Refusal as refusal:

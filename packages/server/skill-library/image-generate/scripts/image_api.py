@@ -69,7 +69,16 @@ NOT_CHOSEN = (
 # The Images API families that take `background: transparent` (OpenAI's gpt-image).
 TRANSPARENT_CAPABLE = re.compile(r"(^|[/:._-])(gpt-image|chatgpt-image)", re.I)
 # The chat model that carries the `image_generation` tool on the Codex backend.
-CODEX_HOST = os.environ.get("COREHUB_IMAGE_CODEX_HOST", "gpt-5.5")
+# OpenAI retires these; a retired one answers `model_not_found` and the next one is tried.
+CODEX_HOST_ENV = "COREHUB_IMAGE_CODEX_HOST"
+CODEX_HOSTS = ("gpt-6.2-sol", "gpt-6-sol", "gpt-5.5")
+# The image API counts a source in 32-pixel patches and refuses more than this many.
+MAX_PATCHES = 30000
+PATCH = 32
+# An oversized photo is brought to this long edge: the backend answers about 1672 pixels.
+FIT_EDGE = 3072
+# Phones take 200-megapixel photos; Pillow refuses those by default.
+MAX_PIXELS = 260_000_000
 CODEX_INSTRUCTIONS = (
     "Fulfil the request by calling the image_generation tool exactly once. "
     "Do not answer with text instead of an image."
@@ -113,6 +122,7 @@ def resolve(args, environ: Mapping[str, str] | None = None) -> dict:
         "base": base.rstrip("/"),
         "model": model,
         "key": env(ENV["key"]),
+        "host": env(CODEX_HOST_ENV),
     }
 
 
@@ -436,12 +446,102 @@ def codex_refusal(status: int, detail: str) -> Refusal:
             return Refusal("image_not_in_plan", NOT_IN_PLAN, status=status, detail=message[:500])
     if status == 429:
         return Refusal("usage_limit", "the ChatGPT plan's Codex usage limit was reached; try later", status=status, detail=message[:500])
-    return Refusal("api_error", f"the Codex backend answered HTTP {status}", status=status, detail=message[:500])
+    # The reason goes in the message too: Hermes's tool shows the agent nothing else.
+    return Refusal("api_error", f"the Codex backend answered HTTP {status}: {message[:300]}", status=status, detail=message[:500])
+
+
+def codex_hosts(cfg: dict) -> list[str]:
+    """The chat models to carry the tool, in order: the override, the profile's own chat model
+    when it is the subscription's, then the known ones."""
+    hosts = [cfg.get("host") or os.environ.get(CODEX_HOST_ENV)]
+    try:
+        from hermes_cli.config import load_config
+
+        chat = load_config().get("model")
+        if isinstance(chat, dict) and chat.get("provider") == "openai-codex":
+            hosts.append(chat.get("default"))
+    except Exception:  # noqa: BLE001 - not inside Hermes's Python: the known hosts are enough
+        pass
+    hosts.extend(CODEX_HOSTS)
+    return list(dict.fromkeys(host.strip() for host in hosts if isinstance(host, str) and host.strip()))
+
+
+def host_gone(refusal: Refusal, host: str) -> bool:
+    """True when the backend refused the carrying chat model itself, not the picture."""
+    detail = str(refusal.extra.get("detail") or "").lower()
+    return host.lower() in detail and ("not supported" in detail or "not found" in detail or "does not exist" in detail)
+
+
+def fit_source(path: Path, folder: str) -> Path:
+    """The source as the image API takes it. A photo over the patch limit is made smaller, and
+    one that is rotated by EXIF or tagged with a wide-gamut profile is written upright in sRGB,
+    because the answer carries neither. A format the API does not take (HEIC from an iPhone,
+    TIFF …) is written as JPEG or PNG. Anything else is sent as it is."""
+    try:
+        import io
+
+        from PIL import Image, ImageCms, ImageOps
+    except ImportError:
+        return path
+    try:
+        import pillow_heif
+
+        pillow_heif.register_heif_opener()
+    except ImportError:
+        pass
+    limit = Image.MAX_IMAGE_PIXELS
+    try:
+        Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+        with Image.open(path) as image:
+            # A phone's HDR photo is an MPO: a JPEG whose second frame is only its gain map.
+            if getattr(image, "is_animated", False) and image.format != "MPO":
+                return path
+            width, height = image.size
+            patches = -(-width // PATCH) * -(-height // PATCH)
+            turned = image.getexif().get(0x0112, 1) not in (0, 1)
+            icc = image.info.get("icc_profile")
+            wide = False
+            if icc and image.mode == "RGB":
+                profile = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+                wide = "srgb" not in ImageCms.getProfileDescription(profile).lower()
+            known = image.format in ("JPEG", "MPO", "PNG", "WEBP", "GIF")
+            if known and patches <= MAX_PATCHES and not turned and not wide:
+                return path
+            if patches > MAX_PATCHES:
+                # A JPEG is decoded at a fraction of its size, which spares the memory.
+                image.draft(None, (FIT_EDGE, FIT_EDGE))
+                image.thumbnail((FIT_EDGE, FIT_EDGE), Image.LANCZOS)
+            fitted = image.convert(image.mode if image.mode in ("RGB", "RGBA") else "RGBA" if "transparency" in image.info else "RGB")
+            if wide:
+                fitted = ImageCms.profileToProfile(fitted, profile, ImageCms.createProfile("sRGB"))
+            # The turn is read from the opened file's EXIF, which `convert` keeps.
+            fitted = ImageOps.exif_transpose(fitted)
+            fitted.info.pop("icc_profile", None)
+            alpha = fitted.mode == "RGBA"
+            target = Path(folder) / f"fit-{uuid.uuid4().hex[:8]}.{'png' if alpha else 'jpg'}"
+            fitted.save(target, **({} if alpha else {"quality": 95, "subsampling": 0, "exif": b""}))
+            return target
+    except Exception:  # noqa: BLE001 - a file Pillow cannot read is the backend's to judge
+        return path
+    finally:
+        Image.MAX_IMAGE_PIXELS = limit
 
 
 def codex_draw(cfg: dict, prompt: str, sources: list[Path], size: str | None, background: str | None) -> list[bytes]:
-    """One picture through the subscription: a streamed /responses call with the
-    image_generation tool; 401 once more with a token Hermes refreshes."""
+    """One picture through the subscription, with the first chat model it still serves."""
+    hosts = codex_hosts(cfg)
+    for position, host in enumerate(hosts):
+        try:
+            return codex_request(cfg, host, prompt, sources, size, background)
+        except Refusal as refusal:
+            if position + 1 == len(hosts) or not host_gone(refusal, host):
+                raise
+    raise Refusal("no_image", "no chat model to carry the image tool")
+
+
+def codex_request(cfg: dict, host: str, prompt: str, sources: list[Path], size: str | None, background: str | None) -> list[bytes]:
+    """A streamed /responses call with the image_generation tool; 401 once more with a token
+    Hermes refreshes."""
     content: list = [{"type": "input_text", "text": prompt}]
     content += [{"type": "input_image", "image_url": data_uri(path)} for path in sources]
     tool: dict = {"type": "image_generation", "model": cfg["model"], "output_format": "png"}
@@ -450,7 +550,7 @@ def codex_draw(cfg: dict, prompt: str, sources: list[Path], size: str | None, ba
     if background:
         tool["background"] = background
     payload = {
-        "model": CODEX_HOST,
+        "model": host,
         "instructions": CODEX_INSTRUCTIONS,
         "input": [{"type": "message", "role": "user", "content": content}],
         # No `tool_choice`: the backend reads it as a function name and refuses a hosted tool;
@@ -555,6 +655,27 @@ def call(
     """One request to the chosen model: `generate`, `edit` or `vary`. The library entry the
     Hermes backend uses; `run` below is the command line around it."""
     n = max(1, min(n, 4))
+    if sources and mask is None and cfg["provider"] in ("codex", "compatible"):
+        # A mask must stay the size of its image, so a masked edit is sent as it came.
+        with tempfile.TemporaryDirectory(prefix="corehub-fit-") as folder:
+            fitted = [fit_source(path, folder) for path in sources]
+            return send(cfg, command, prompt, fitted, n, size, aspect, quality, background, None)
+    return send(cfg, command, prompt, sources, n, size, aspect, quality, background, mask)
+
+
+def send(
+    cfg: dict,
+    command: str,
+    prompt: str,
+    sources: list[Path],
+    n: int,
+    size: str | None,
+    aspect: str | None,
+    quality: str | None,
+    background: str | None,
+    mask: Path | None,
+) -> tuple[list[bytes], str | None]:
+    """The request itself, in the provider's protocol."""
     if cfg["provider"] == "codex":
         return codex_call(cfg, command, prompt, sources, n, size, aspect, background)
     if cfg["provider"] in ("gemini", "chat"):
@@ -693,7 +814,8 @@ def draw(
     """For the Hermes backend: one image, as bytes. `get` reads a variable through Hermes's
     secret scope (a profile's `.env` before the process environment); absent, the
     environment is read."""
-    values = {name: (get(name) if get else os.environ.get(name)) or "" for name in ENV.values()}
+    names = (*ENV.values(), CODEX_HOST_ENV)
+    values = {name: (get(name) if get else os.environ.get(name)) or "" for name in names}
     cfg = resolve(argparse.Namespace(provider=None, base_url=None, model=None), values)
     with tempfile.TemporaryDirectory(prefix="corehub-image-") as folder:
         paths = [materialize(ref, folder) for ref in (sources or [])]

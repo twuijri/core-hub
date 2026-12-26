@@ -75,6 +75,7 @@ transparent pixels mark the area to change (Images-API models).
 | change part of the picture | `edit` with a precise instruction; a mask when only one area may change |
 | same subject, new style | `edit` with "Redraw this image as …" |
 | a few alternatives | `vary` (`--n` up to 4) |
+| color grade, relight, lens look | see "Grading a photograph": one model edit with a prompt written for this photo |
 | remove a background (photo) | `remove-bg`; if it answers `"transparent": false`, run its `next` step |
 | remove a plain background | `image-convert transparent-bg` alone — no model needed |
 
@@ -89,6 +90,37 @@ transparent pixels mark the area to change (Images-API models).
   with a `next` command: run `image-convert`'s `transparent-bg` on that file (replace
   `<image-convert skill_dir>` with that skill's folder from `skill_view("image-convert")`). That
   bundled step clears the flat colour locally, with no model.
+
+## Grading a photograph
+
+Color grading, relighting, a cinematic look, a lens look («تلوين»، «إضاءة سينمائية»، «عدسة») is
+one edit by the image model, on the original photo:
+
+1. **Look at the photo first.** Note its light sources, main subject, dark areas, dominant colors and
+   materials, and anyone or any text in it. If the person already accepted a look earlier in the
+   conversation, that look is the standard.
+2. **Turn the request into what should be seen in this photo.** The name of a style means nothing to the
+   image model; describe the result, naming things that are really there:
+   - LIGHT: which lamps, windows or signs glow and how much; what stays clearly lit; what falls darker.
+   - COLOR: the shadow tint, the highlights, and each main material (velvet, wood, stone, skin). Say
+     what must stay neutral.
+   - CONTRAST: how much deeper or softer than the original, with detail kept in the shadows.
+   - LENS: focal length and aperture, what is sharp and what is gently soft.
+   - PRESERVE: every object, person, face, text, position, framing and aspect ratio as in the original;
+     nothing added, removed, moved, cropped or zoomed.
+   - AVOID: orange cast, crushed blacks, HDR look, heavy vignette, artificial blur.
+   Keep it to about 200 words. Do not pile a second, general "enhance" prompt on top: it weakens the look.
+3. **Call `image_generate` once** with `image_url` = the original file as it was received. Do not shrink,
+   convert or pre-grade it: the backend fits large, rotated, wide-gamut and HEIC photos by itself.
+4. **Compare with the original**, then deliver the model's image itself. If an object, a face or the framing
+   changed, or the look is clearly too weak or too strong, correct that one point in the prompt and edit
+   the original once more. Never edit an already edited image again unless the person asks for it.
+5. **If the tool fails**, say so with the reason it gave. Do not deliver a local (Pillow, OpenCV) grade in
+   its place unless the person agrees.
+
+The model answers at about 1.5 megapixels whatever the size of the photo. When the person needs the full
+resolution or exactly the original pixels, say this first and offer to transfer the approved look onto the
+original pixels as a second step.
 
 ## Procedure
 
